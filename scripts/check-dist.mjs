@@ -36,6 +36,23 @@ for (const { url, html } of pages) {
   )
   assert(html.includes('property="og:title"'), `${ctx}: missing og:title`)
   assert(sitemap.includes(`<loc>${site}${url}</loc>`), `${ctx}: not in sitemap`)
+  // Structured data parses and names the company with the same @id everywhere
+  const graphs = [
+    ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
+  ].map(([, json]) => JSON.parse(json))
+  const nodes = graphs.flatMap((g) => g["@graph"] ?? [g])
+  const orgs = nodes.filter((n) => n["@type"] === "ProfessionalService")
+  assert.equal(orgs.length, 1, `${ctx}: expected one company node`)
+  assert.equal(orgs[0]["@id"], `${site}/#organization`, `${ctx}: company @id`)
+}
+
+const llms = readFileSync(join(dist, "llms.txt"), "utf8")
+assert(llms.startsWith("# Kaizencode"), "llms.txt: missing title")
+for (const { url } of pages.filter((p) => p.url !== "/404/")) {
+  assert(
+    llms.includes(`(${site}${url})`) || url === "/en/",
+    `llms.txt: no link to ${url}`
+  )
 }
 
 // Every English page has a Spanish twin that points back at it

@@ -218,7 +218,7 @@ export const caseStudy = {
     "case.jovi.title":
       "Diseño web para coctelería en Cuenca: caso Taberna Jovi",
     "case.jovi.description":
-      "Rediseño y desarrollo de la web de Taberna Jovi, coctelería del casco antiguo de Cuenca desde 1977: nueva imagen, carta siempre actualizada y mejor posicionamiento en Google.",
+      "Nueva web para Taberna Jovi, coctelería del casco antiguo de Cuenca desde 1977: nueva imagen, carta siempre al día y mejor posicionamiento en Google.",
     "case.jovi.heading": "Nueva web para una coctelería histórica de Cuenca",
     "case.jovi.intro":
       "Taberna Jovi es un pub de estilo británico en el casco antiguo de Cuenca, abierto desde 1977 y conocido por su coctelería clásica. Diseñamos y desarrollamos su nueva web, y llevamos años trabajando con ellos.",
@@ -251,7 +251,7 @@ export const caseStudy = {
     "case.jovi.value.3":
       "Una relación que continúa: años después, seguimos cuidando su web.",
     "case.agora.title":
-      "Material didáctico generado con IA para una academia: Academia Ágora",
+      "Material didáctico con IA para una academia: Academia Ágora",
     "case.agora.description":
       "Web con recursos online y un proceso con IA para la Academia Ágora de Cuenca: apuntes, ejercicios y exámenes se generan automáticamente, en la web y en PDF.",
     "case.agora.heading":
@@ -285,9 +285,9 @@ export const caseStudy = {
       "Cuéntanos qué material te quita tiempo y diseñamos un proceso que lo cree por ti.",
     "case.agora.cta.subject": "Automatizar mi contenido",
     "case.albinana.title":
-      "Automatización con n8n para la web de una farmacia: Farmacia Albiñana",
+      "Automatización con n8n para una farmacia: Farmacia Albiñana",
     "case.albinana.description":
-      "Web y automatización con n8n para la Farmacia Albiñana de Bétera (Valencia): la farmacia publica artículos de blog y ofertas enviando un mensaje de Telegram o un email.",
+      "Web y automatización con n8n para la Farmacia Albiñana de Bétera (Valencia): publica artículos y ofertas con un mensaje de Telegram o un email.",
     "case.albinana.heading":
       "Una web que se actualiza con un mensaje de Telegram o un email",
     "case.albinana.intro":

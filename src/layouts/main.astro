@@ -3,7 +3,7 @@ import "@/styles/global.css"
 import { ClientRouter } from "astro:transitions"
 import { ui, languages, defaultLang, type Lang } from "@/i18n/ui"
 import { getAlternatePath } from "@/i18n/utils"
-import { team } from "@/lib/team"
+import { cities, cityRegions, team } from "@/lib/team"
 import { Header } from "@/components/custom/header"
 import { GravityStarsBackground } from "@/components/animate-ui/components/backgrounds/gravity-stars"
 
@@ -11,12 +11,18 @@ export interface Props {
   lang?: Lang
   title?: string
   description?: string
+  // Breadcrumb trail for structured data, home first (absolute URLs)
+  breadcrumbs?: { name: string; url: string }[]
+  // Extra structured data about the page (e.g. a Service or an Article)
+  schema?: Record<string, unknown>[]
 }
 
 const {
   lang = defaultLang,
   title,
   description = "Software & e-commerce studio building custom solutions, beautiful websites, and scalable e-commerce platforms.",
+  breadcrumbs = [],
+  schema = [],
 } = Astro.props
 
 const siteName = "Kaizencode"
@@ -49,8 +55,101 @@ const ogLocaleMap: Record<Lang, string> = { en: "en_US", es: "es_ES" }
 const ogLocale = ogLocaleMap[lang]
 const ogLocaleAlt = lang === "en" ? ogLocaleMap["es"] : ogLocaleMap["en"]
 
+// Cloudflare Web Analytics: no cookies, so no consent banner. Its beacon
+// follows ClientRouter navigations on its own. Production builds only, so
+// local visits never count. The token is public: it ships in every page
+const cloudflareAnalyticsToken = ""
+const loadAnalytics = import.meta.env.PROD && cloudflareAnalyticsToken !== ""
+
 // Google reads the site name from the WebSite data on the home page
 const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "/en/"
+
+// Structured data: one graph per page. The company is the same entity on
+// every page (same @id, same data); what changes is the page around it
+const organizationId = `${siteOrigin}/#organization`
+const websiteId = `${siteOrigin}/#website`
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": organizationId,
+      name: siteName,
+      alternateName: brandVariants,
+      url: `${siteOrigin}/`,
+      // Google wants a raster logo, at least 112px and square
+      logo: `${siteOrigin}${basePath}favicon/web-app-manifest-512x512.png`,
+      image: ogImageUrl,
+      description: ui[lang]["site.description"],
+      email: "contact@kaizencode.es",
+      // One partner lives in each city (see team.ts)
+      address: team.map(({ city }) => ({
+        "@type": "PostalAddress",
+        addressLocality: ui[lang][`city.${city}`],
+        addressRegion: cityRegions[city],
+        addressCountry: "ES",
+      })),
+      areaServed: [
+        { "@type": "Country", name: "España" },
+        ...cities.map((city) => ({
+          "@type": "City",
+          name: ui.es[`city.${city}`],
+        })),
+      ],
+      knowsLanguage: ["es", "en"],
+      sameAs: [
+        "https://www.instagram.com/kaizencode/",
+        "https://www.google.com/maps?cid=18208347427046395086",
+      ],
+      founder: team.map(({ nameKey, linkedin }) => ({
+        "@type": "Person",
+        name: ui[lang][nameKey],
+        sameAs: [linkedin],
+      })),
+    },
+    ...(isHome
+      ? [
+          {
+            "@type": "WebSite",
+            "@id": websiteId,
+            name: siteName,
+            alternateName: brandVariants,
+            url: `${siteOrigin}/`,
+            inLanguage: ["es", "en"],
+            publisher: { "@id": organizationId },
+          },
+        ]
+      : []),
+    {
+      "@type": "WebPage",
+      "@id": `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: resolvedTitle,
+      description,
+      inLanguage: lang,
+      isPartOf: { "@id": websiteId },
+      about: { "@id": organizationId },
+      ...(breadcrumbs.length > 1
+        ? { breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` } }
+        : {}),
+    },
+    ...(breadcrumbs.length > 1
+      ? [
+          {
+            "@type": "BreadcrumbList",
+            "@id": `${canonicalUrl}#breadcrumb`,
+            itemListElement: breadcrumbs.map(({ name, url }, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name,
+              item: url,
+            })),
+          },
+        ]
+      : []),
+    ...schema,
+  ],
+}
 ---
 
 <!doctype html>
@@ -180,54 +279,21 @@ const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "/en/"
       })()
     </script>
 
+    {loadAnalytics && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cloudflareAnalyticsToken })}
+      />
+    )}
+
     <!-- Structured data -->
     <script
       is:inline
       type="application/ld+json"
-      set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "@id": `${siteOrigin}/#organization`,
-        name: "Kaizencode",
-        alternateName: brandVariants,
-        url: siteOrigin,
-        logo: `${siteOrigin}${basePath}favicon/favicon.svg`,
-        image: ogImageUrl,
-        description,
-        email: "contact@kaizencode.es",
-        areaServed: [
-          { "@type": "Country", name: "España" },
-          { "@type": "City", name: "Cuenca" },
-          { "@type": "City", name: "Valencia" },
-          { "@type": "City", name: "Málaga" },
-        ],
-        sameAs: [
-          "https://www.instagram.com/kaizencode/",
-          "https://www.google.com/maps?cid=18208347427046395086",
-        ],
-        founder: team.map(({ nameKey, linkedin }) => ({
-          "@type": "Person",
-          name: ui[lang][nameKey],
-          sameAs: [linkedin],
-        })),
-      })}
+      set:html={JSON.stringify(structuredData)}
     />
-    {isHome && (
-      <script
-        is:inline
-        type="application/ld+json"
-        set:html={JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          "@id": `${siteOrigin}/#website`,
-          name: siteName,
-          alternateName: brandVariants,
-          url: `${siteOrigin}/`,
-          inLanguage: ["es", "en"],
-          publisher: { "@id": `${siteOrigin}/#organization` },
-        })}
-      />
-    )}
   </head>
   <body>
     <a

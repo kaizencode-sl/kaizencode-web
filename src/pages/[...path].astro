@@ -6,8 +6,9 @@ import WebDesignContent from "@/components/custom/web-design-content.astro"
 import AutomationContent from "@/components/custom/automation-content.astro"
 import EcommerceContent from "@/components/custom/ecommerce-content.astro"
 import CaseStudyContent from "@/components/custom/case-study-content.astro"
-import { languages, type Lang } from "@/i18n/ui"
+import { languages, type Lang, type UiKey } from "@/i18n/ui"
 import { localizePath, useTranslations } from "@/i18n/utils"
+import { caseStudies } from "@/lib/case-studies"
 import { pages } from "@/lib/pages"
 
 export const getStaticPaths = (() =>
@@ -24,9 +25,81 @@ export const getStaticPaths = (() =>
 
 const { lang, path, page } = Astro.props
 const t = useTranslations(lang)
+
+// Structured data about what this page offers, for search engines and AI
+const site = Astro.site?.origin ?? ""
+const url = `${site}${localizePath(lang, path)}`
+const organization = { "@id": `${site}/#organization` }
+const services: Record<string, { name: UiKey; summary: UiKey }> = {
+  "/diseno-web/": {
+    name: "service.web.title",
+    summary: "service.web.description",
+  },
+  "/automatizacion-ia/": {
+    name: "service.custom.title",
+    summary: "service.custom.description",
+  },
+  "/tiendas-online/": {
+    name: "service.ecommerce.title",
+    summary: "service.ecommerce.description",
+  },
+}
+const service = services[path]
+const caseStudy = page.slug && caseStudies[page.slug]
+
+const crumbName = page.city
+  ? t(`city.${page.city}.heading`)
+  : caseStudy
+    ? t(caseStudy.name)
+    : service && t(service.name)
+const breadcrumbs = crumbName
+  ? [
+      { name: t("breadcrumb.home"), url: `${site}${localizePath(lang, "/")}` },
+      { name: crumbName, url },
+    ]
+  : []
+
+const schema: Record<string, unknown>[] = []
+if (service || page.city) {
+  schema.push({
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: page.city
+      ? t(`city.${page.city}.heading`)
+      : service && t(service.name),
+    description: t(page.description),
+    url,
+    provider: organization,
+    areaServed: page.city
+      ? { "@type": "City", name: t(`city.${page.city}`) }
+      : { "@type": "Country", name: "España" },
+    inLanguage: lang,
+  })
+}
+if (caseStudy) {
+  schema.push({
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: t(caseStudy.heading),
+    description: t(page.description),
+    url,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    image: `${site}/og/og-image.png`,
+    inLanguage: lang,
+    author: organization,
+    publisher: organization,
+    about: { "@type": "Thing", name: t(caseStudy.name) },
+  })
+}
 ---
 
-<Layout lang={lang} title={t(page.title)} description={t(page.description)}>
+<Layout
+  lang={lang}
+  title={t(page.title)}
+  description={t(page.description)}
+  breadcrumbs={breadcrumbs}
+  schema={schema}
+>
   {page.slug && <CaseStudyContent lang={lang} slug={page.slug} />}
   {page.city && <WebDesignContent lang={lang} city={page.city} />}
   {path === "/" && <HomeContent lang={lang} />}
