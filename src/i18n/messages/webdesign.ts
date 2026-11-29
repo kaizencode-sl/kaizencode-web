@@ -6,14 +6,14 @@ export const webdesign = {
     "city.cuenca.title":
       "Software development, websites and AI in Cuenca | Kaizencode",
     "city.cuenca.description":
-      "Websites, online stores, iOS apps and AI automation for businesses in Cuenca. Meet Omar, one of our partners, in person in the city, with the whole team working on your project.",
+      "Websites, online stores, iOS apps and AI automation for businesses in Cuenca. Meet Omar, one of our partners, in person.",
     "city.cuenca.heading": "Software development, websites and AI in Cuenca",
     "city.cuenca.intro":
       "Omar, one of the three Kaizencode partners, lives in Cuenca. If your business is in the city or anywhere in the province, you can meet in person to explain what you need: a website, an online store, an iPhone app or an AI agent that takes repetitive work off your plate. We know the city well: we built the website for Taberna Jovi, in the old town, and for Ágora, a maths academy, we built the website that ranks first on Google and the iOS app they use to run the academy day to day.",
     "city.valencia.title":
       "Software development, websites and AI in Valencia | Kaizencode",
     "city.valencia.description":
-      "Websites, online stores, iOS apps and AI automation for businesses in Valencia and its metropolitan area. Meet José María, one of our partners, in person, with the whole team working on your project.",
+      "Websites, online stores, iOS apps and AI automation for businesses in Valencia. Meet José María, one of our partners, in person.",
     "city.valencia.heading":
       "Software development, websites and AI in Valencia",
     "city.valencia.intro":
@@ -21,7 +21,7 @@ export const webdesign = {
     "city.malaga.title":
       "Software development, websites and AI in Málaga | Kaizencode",
     "city.malaga.description":
-      "Websites, online stores, iOS apps and AI automation for businesses in Málaga and the Costa del Sol, including multilingual projects for international customers. Meet Misha, one of our partners, in person.",
+      "Multilingual websites, online stores, iOS apps and AI automation for businesses in Málaga and the Costa del Sol. Meet Misha in person.",
     "city.malaga.heading": "Software development, websites and AI in Málaga",
     "city.malaga.intro":
       "Misha, one of the three Kaizencode partners, lives in Málaga. If your business is in Málaga or on the Costa del Sol, you can meet in person to explain what you need: a multilingual website, an online store, an iPhone app or an AI agent that answers customers and handles repetitive tasks for you.",
@@ -79,6 +79,8 @@ export const webdesign = {
       "Bilingual, Google-optimized website for a pharmacy and orthopaedics store in Bétera (Valencia).",
     "webdesign.projects.jovi":
       "Cocktail bar in the old town of Cuenca since 1977, with its menu, gallery and opening hours in Spanish and English.",
+    "webdesign.projects.lasercom":
+      "Laser cutting and engraving workshop in Valencia since 2007. A new website that keeps the pages that ranked on Google, updated from WhatsApp with a photo.",
     "webdesign.faq.title": "Frequently asked questions",
     "webdesign.faq.1.q": "How long does it take to build a website?",
     "webdesign.faq.1.a":
@@ -103,21 +105,21 @@ export const webdesign = {
     "city.cuenca.title":
       "Desarrollo de software, webs e IA en Cuenca | Kaizencode",
     "city.cuenca.description":
-      "Webs, tiendas online, apps para iOS y automatización con IA para negocios de Cuenca. Reúnete en persona con Omar, uno de nuestros socios, con todo el equipo trabajando en tu proyecto.",
+      "Webs, tiendas online, apps para iOS y automatización con IA para negocios de Cuenca. Reúnete en persona con Omar, uno de nuestros socios.",
     "city.cuenca.heading": "Desarrollo de software, webs e IA en Cuenca",
     "city.cuenca.intro":
       "Omar, uno de los tres socios de Kaizencode, vive en Cuenca. Si tu negocio está en la ciudad o en la provincia, podéis veros en persona para que le cuentes lo que necesitas: una web, una tienda online, una app para iPhone o un agente de IA que haga por ti el trabajo repetitivo. Conocemos bien la ciudad: hicimos la web de la Taberna Jovi, en el casco antiguo, y para la academia de matemáticas Ágora hicimos la web que aparece la primera en Google y la app para iOS con la que gestionan la academia cada día.",
     "city.valencia.title":
       "Desarrollo de software, webs e IA en Valencia | Kaizencode",
     "city.valencia.description":
-      "Webs, tiendas online, apps para iOS y automatización con IA para negocios de Valencia y su área metropolitana. Reúnete en persona con José María, uno de nuestros socios, con todo el equipo trabajando en tu proyecto.",
+      "Webs, tiendas online, apps para iOS y automatización con IA para negocios de Valencia. Reúnete en persona con José María, uno de nuestros socios.",
     "city.valencia.heading": "Desarrollo de software, webs e IA en Valencia",
     "city.valencia.intro":
       "José María, uno de los tres socios de Kaizencode, vive en Valencia. Si tu negocio está en la ciudad o en el área metropolitana, podéis veros en persona para que le cuentes lo que necesitas: una web, una tienda online, una app para iPhone o un agente de IA que haga por ti el trabajo repetitivo. Hemos trabajado con negocios de la zona, como la Farmacia Ortopedia Albiñana de Bétera, y mantenemos tiendas B2B de distribuidores nacionales.",
     "city.malaga.title":
       "Desarrollo de software, webs e IA en Málaga | Kaizencode",
     "city.malaga.description":
-      "Webs, tiendas online, apps para iOS y automatización con IA para negocios de Málaga y la Costa del Sol, también multiidioma para clientes internacionales. Reúnete en persona con Misha, uno de nuestros socios.",
+      "Webs multiidioma, tiendas online, apps para iOS y automatización con IA para negocios de Málaga y la Costa del Sol. Reúnete en persona con Misha.",
     "city.malaga.heading": "Desarrollo de software, webs e IA en Málaga",
     "city.malaga.intro":
       "Misha, uno de los tres socios de Kaizencode, vive en Málaga. Si tu negocio está en Málaga o en la Costa del Sol, podéis veros en persona para que le cuentes lo que necesitas: una web multiidioma, una tienda online, una app para iPhone o un agente de IA que atienda a tus clientes y se encargue de las tareas repetitivas.",
@@ -174,6 +176,8 @@ export const webdesign = {
       "Web en dos idiomas y optimizada para Google de una farmacia y ortopedia en Bétera (Valencia).",
     "webdesign.projects.jovi":
       "Coctelería del casco antiguo de Cuenca desde 1977, con su carta, galería y horarios en español e inglés.",
+    "webdesign.projects.lasercom":
+      "Taller de corte y grabado láser en Valencia desde 2007. Una web nueva que conserva las páginas que posicionaban en Google y se actualiza desde WhatsApp con una foto.",
     "webdesign.faq.title": "Preguntas frecuentes",
     "webdesign.faq.1.q": "¿Cuánto se tarda en hacer una web?",
     "webdesign.faq.1.a":

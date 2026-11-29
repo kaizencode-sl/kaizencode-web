@@ -120,6 +120,14 @@ const webProjects: Project[] = [
     caseHref: localizePath(lang, caseStudyPath("jovi")),
   },
   {
+    slug: "lasercom",
+    name: t("project.lasercom"),
+    type: t("project.lasercom.type"),
+    text: t("webdesign.projects.lasercom"),
+    href: "https://lasercom.es/",
+    caseHref: localizePath(lang, caseStudyPath("lasercom")),
+  },
+  {
     slug: "albinana",
     name: t("project.albinana"),
     type: t("project.albinana.type"),
@@ -144,12 +152,12 @@ const centauro: Project = {
   href: "https://shop.centauro.es/",
   caseHref: localizePath(lang, caseStudyPath("centauro")),
 }
-const [agora, jovi, albinana] = webProjects
+const [agora, jovi, lasercom, albinana] = webProjects
 // Local work first; Málaga has none yet, so lead with the B2B store and the app
 const projects: Project[] = {
   none: webProjects,
   cuenca: [appAgora, agora, jovi],
-  valencia: [albinana, centauro, appAgora],
+  valencia: [lasercom, albinana, centauro],
   malaga: [centauro, appAgora, albinana],
 }[city ?? "none"]
 

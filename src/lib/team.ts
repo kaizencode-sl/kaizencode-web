@@ -4,6 +4,13 @@ export const cities = ["cuenca", "valencia", "malaga"] as const
 
 export type City = (typeof cities)[number]
 
+// Autonomous community of each city, for the address in structured data
+export const cityRegions: Record<City, string> = {
+  cuenca: "Castilla-La Mancha",
+  valencia: "Comunidad Valenciana",
+  malaga: "Andalucía",
+}
+
 export const team = [
   {
     nameKey: "about.member.omar",

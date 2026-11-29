@@ -4,7 +4,12 @@ import { ui, defaultLang, type Lang, type UiKey } from "./ui"
 const spanishOnlyPath = /^\/desarrollo-software-[^/]+\/?$/
 
 // Sections whose slug changes in English (Spanish path → English path)
-const englishSlugs: [string, string][] = [["/proyectos/", "/projects/"]]
+const englishSlugs: [string, string][] = [
+  ["/proyectos/", "/projects/"],
+  ["/diseno-web/", "/web-design/"],
+  ["/automatizacion-ia/", "/ai-automation/"],
+  ["/tiendas-online/", "/online-stores/"],
+]
 
 export function getLangFromUrl(url: URL): Lang {
   const first = url.pathname.split("/").filter(Boolean)[0]

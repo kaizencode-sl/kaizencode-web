@@ -18,15 +18,9 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    sitemap({
-      i18n: {
-        defaultLocale: "es",
-        locales: {
-          en: "en-US",
-          es: "es-ES",
-        },
-      },
-    }),
+    // No hreflang here: every page declares its alternates in <head>, and the
+    // sitemap's i18n option can't pair pages whose English slug differs
+    sitemap(),
   ],
   // Spanish used to live under /es/ — keep those URLs working
   redirects: {
@@ -39,6 +33,10 @@ export default defineConfig({
     "/diseno-web-cuenca": "/desarrollo-software-cuenca/",
     "/diseno-web-malaga": "/desarrollo-software-malaga/",
     "/diseno-web-valencia": "/desarrollo-software-valencia/",
+    // English service pages used to keep their Spanish slugs
+    "/en/diseno-web": "/en/web-design/",
+    "/en/automatizacion-ia": "/en/ai-automation/",
+    "/en/tiendas-online": "/en/online-stores/",
   },
   i18n: {
     locales: ["en", "es"],
