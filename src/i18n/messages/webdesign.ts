@@ -79,6 +79,8 @@ export const webdesign = {
       "Bilingual, Google-optimized website for a pharmacy and orthopaedics store in Bétera (Valencia).",
     "webdesign.projects.jovi":
       "Cocktail bar in the old town of Cuenca since 1977, with its menu, gallery and opening hours in Spanish and English.",
+    "webdesign.projects.lasercom":
+      "Laser cutting and engraving workshop in Valencia since 2007. A new website that keeps the pages that ranked on Google, updated from WhatsApp with a photo.",
     "webdesign.faq.title": "Frequently asked questions",
     "webdesign.faq.1.q": "How long does it take to build a website?",
     "webdesign.faq.1.a":
@@ -174,6 +176,8 @@ export const webdesign = {
       "Web en dos idiomas y optimizada para Google de una farmacia y ortopedia en Bétera (Valencia).",
     "webdesign.projects.jovi":
       "Coctelería del casco antiguo de Cuenca desde 1977, con su carta, galería y horarios en español e inglés.",
+    "webdesign.projects.lasercom":
+      "Taller de corte y grabado láser en Valencia desde 2007. Una web nueva que conserva las páginas que posicionaban en Google y se actualiza desde WhatsApp con una foto.",
     "webdesign.faq.title": "Preguntas frecuentes",
     "webdesign.faq.1.q": "¿Cuánto se tarda en hacer una web?",
     "webdesign.faq.1.a":

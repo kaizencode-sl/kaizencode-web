@@ -52,6 +52,50 @@ export const caseStudy = {
       "A menu that’s visible and up to date, in Spanish and English.",
     "case.jovi.value.3":
       "A relationship that goes on: years later, we’re still looking after their website.",
+    "case.lasercom.title":
+      "Web design for a laser workshop in Valencia: Lasercom",
+    "case.lasercom.description":
+      "New website for Lasercom, a laser workshop in Riba-roja de Túria (Valencia): a design of its own, quotes over WhatsApp and a bot that publishes new work from a photo.",
+    "case.lasercom.heading": "A new website for a laser workshop in Valencia",
+    "case.lasercom.intro":
+      "Lasercom has been cutting, engraving and marking with laser in Riba-roja de Túria (Valencia) since 2007, for both individuals and industry. We designed and built its new website, moved it to its own domain, lasercom.es, and built a WhatsApp bot so the workshop can update it with a photo.",
+    "case.lasercom.sector": "Industry · laser cutting and engraving",
+    "case.lasercom.services": "Design, development, SEO, WhatsApp bot",
+    "case.lasercom.since": "2026",
+    "case.lasercom.challenge.1":
+      "Their old WordPress site was run by an outside agency, with a monthly fee for hosting and maintenance. It already ranked first on Google for searches like “grabados laser”, but it looked dated and made it hard to ask for a quote from a phone.",
+    "case.lasercom.challenge.2":
+      "The goal was to change everything without losing what already worked: keep the Google rankings, show real work, turn more visits into quote requests and let the workshop keep its website and Google profile up to date without depending on anyone.",
+    "case.lasercom.work.design.title": "A design of its own",
+    "case.lasercom.work.design.text":
+      "A design built from scratch around the workshop: dark steel, one laser red and a hero film of the laser at work. Every service has its own page, with real pieces from the workshop.",
+    "case.lasercom.work.quote.title": "Quotes in one tap",
+    "case.lasercom.work.quote.text":
+      "A quote builder that writes the message for the customer and opens WhatsApp or email, with phone and WhatsApp always at hand on mobile.",
+    "case.lasercom.work.seo.title": "A migration that keeps Google",
+    "case.lasercom.work.seo.text":
+      "We kept every URL that ranked, added material guides and moved the domain step by step. Each release has to pass Google Lighthouse checks before it goes live.",
+    "case.lasercom.work.bot.title": "Updated from WhatsApp",
+    "case.lasercom.work.bot.text":
+      "The workshop takes a photo of a finished piece and sends it to a WhatsApp bot. AI writes the job, improves the photo and shows a preview; one tap on “Publish” puts it on the website. With a voice note or a text they change opening hours or contact details, and the bot also posts the pieces and hours on their Google Business Profile.",
+    "case.lasercom.screens.title": "The bot in action",
+    "case.lasercom.screens.note": "A real conversation with the Lasercom bot.",
+    "case.lasercom.screens.video":
+      "Video of a job sent over WhatsApp and published on the website",
+    "case.lasercom.screens.photos":
+      "Photos of engraved pieces sent to the bot over WhatsApp",
+    "case.lasercom.screens.preview":
+      "The bot replies with a preview of the website and asks to publish",
+    "case.lasercom.screens.published":
+      "Confirmation that the job is published on the website",
+    "case.lasercom.value.1":
+      "A website that shows what the workshop can do, in Spanish and English.",
+    "case.lasercom.value.2":
+      "Asking for a quote takes a WhatsApp message, not a form.",
+    "case.lasercom.value.3":
+      "The pages that brought customers from Google are still there, now with more content.",
+    "case.lasercom.value.4":
+      "New work, opening hours and Google posts go up from WhatsApp, with no one in between.",
     "case.agora.title":
       "AI-generated study materials for an academy: Ágora Academy",
     "case.agora.description":
@@ -250,6 +294,50 @@ export const caseStudy = {
       "Una carta visible y actualizada, en español y en inglés.",
     "case.jovi.value.3":
       "Una relación que continúa: años después, seguimos cuidando su web.",
+    "case.lasercom.title":
+      "Diseño web para un taller láser en Valencia: caso Lasercom",
+    "case.lasercom.description":
+      "Nueva web para Lasercom, taller láser en Riba-roja de Túria (Valencia): diseño propio, presupuestos por WhatsApp y un bot que publica trabajos nuevos con una foto.",
+    "case.lasercom.heading": "Nueva web para un taller láser en Valencia",
+    "case.lasercom.intro":
+      "Lasercom corta, graba y marca con láser en Riba-roja de Túria (Valencia) desde 2007, tanto para particulares como para la industria. Diseñamos y desarrollamos su nueva web, la llevamos a su propio dominio, lasercom.es, y creamos un bot de WhatsApp para que el taller la actualice con una foto.",
+    "case.lasercom.sector": "Industria · corte y grabado láser",
+    "case.lasercom.services": "Diseño, desarrollo, SEO, bot de WhatsApp",
+    "case.lasercom.since": "2026",
+    "case.lasercom.challenge.1":
+      "Su antigua web en WordPress la gestionaba una agencia externa, con una cuota mensual de alojamiento y mantenimiento. Ya salía la primera en Google en búsquedas como «grabados laser», pero se veía anticuada y pedir presupuesto desde el móvil era complicado.",
+    "case.lasercom.challenge.2":
+      "El objetivo era cambiarlo todo sin perder lo que ya funcionaba: mantener el posicionamiento en Google, enseñar trabajos reales, convertir más visitas en peticiones de presupuesto y que el taller pueda mantener al día su web y su perfil de Google sin depender de nadie.",
+    "case.lasercom.work.design.title": "Un diseño propio",
+    "case.lasercom.work.design.text":
+      "Un diseño hecho desde cero alrededor del taller: acero oscuro, un único rojo láser y un vídeo del láser trabajando en portada. Cada servicio tiene su propia página, con piezas reales del taller.",
+    "case.lasercom.work.quote.title": "Presupuestos en un toque",
+    "case.lasercom.work.quote.text":
+      "Un configurador de presupuestos que redacta el mensaje por el cliente y abre WhatsApp o el correo, con el teléfono y WhatsApp siempre a mano en el móvil.",
+    "case.lasercom.work.seo.title": "Una migración que conserva Google",
+    "case.lasercom.work.seo.text":
+      "Mantuvimos todas las URL que posicionaban, añadimos guías de materiales y cambiamos el dominio paso a paso. Cada versión tiene que pasar las pruebas de Google Lighthouse antes de publicarse.",
+    "case.lasercom.work.bot.title": "Se actualiza desde WhatsApp",
+    "case.lasercom.work.bot.text":
+      "En el taller hacen una foto a una pieza terminada y se la mandan a un bot de WhatsApp. La IA redacta el trabajo, mejora la foto y enseña una vista previa; con un toque en «Publicar» aparece en la web. Con una nota de voz o un texto cambian los horarios o los datos de contacto, y el bot también publica las piezas y los horarios en su perfil de Google.",
+    "case.lasercom.screens.title": "El bot en acción",
+    "case.lasercom.screens.note": "Conversación real con el bot de Lasercom.",
+    "case.lasercom.screens.video":
+      "Vídeo de un trabajo enviado por WhatsApp y publicado en la web",
+    "case.lasercom.screens.photos":
+      "Fotos de piezas grabadas enviadas al bot por WhatsApp",
+    "case.lasercom.screens.preview":
+      "El bot responde con una vista previa de la web y pregunta si publicar",
+    "case.lasercom.screens.published":
+      "Confirmación de que el trabajo está publicado en la web",
+    "case.lasercom.value.1":
+      "Una web que enseña lo que sabe hacer el taller, en español y en inglés.",
+    "case.lasercom.value.2":
+      "Pedir presupuesto es mandar un WhatsApp, no rellenar un formulario.",
+    "case.lasercom.value.3":
+      "Las páginas que traían clientes desde Google siguen ahí, ahora con más contenido.",
+    "case.lasercom.value.4":
+      "Los trabajos nuevos, los horarios y las publicaciones en Google se suben desde WhatsApp, sin intermediarios.",
     "case.agora.title":
       "Material didáctico con IA para una academia: Academia Ágora",
     "case.agora.description":

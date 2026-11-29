@@ -1,7 +1,7 @@
 import type { UiKey } from "@/i18n/ui"
 
 export type CaseStudySlug =
-  "centauro" | "jovi" | "albinana" | "agora" | "app-agora"
+  "centauro" | "jovi" | "albinana" | "agora" | "app-agora" | "lasercom"
 
 export interface CaseStudy {
   name: UiKey
@@ -25,6 +25,9 @@ export interface CaseStudy {
   cta: { title: UiKey; text: UiKey; button: UiKey; subject: UiKey }
   // Optional gallery of phone screens: a looping video and screenshots under /projects/<slug>/
   screens?: {
+    // Defaults to the app wording ("Inside the app", "test data")
+    title?: UiKey
+    note?: UiKey
     video?: { src: string; poster: string; label: UiKey }
     images: { src: string; alt: UiKey }[]
   }
@@ -129,6 +132,88 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
       subject: "webdesign.cta.subject",
     },
     services: [{ href: "/diseno-web/", label: "case.webdesign.link" }],
+  },
+  lasercom: {
+    name: "project.lasercom",
+    title: "case.lasercom.title",
+    description: "case.lasercom.description",
+    heading: "case.lasercom.heading",
+    intro: "case.lasercom.intro",
+    site: "https://lasercom.es/",
+    visit: "case.visit.web",
+    facts: [
+      { label: "case.facts.client", value: "project.lasercom" },
+      { label: "case.facts.sector", value: "case.lasercom.sector" },
+      {
+        label: "case.facts.location",
+        value: { text: "Riba-roja de Túria (Valencia)" },
+      },
+      {
+        label: "case.facts.platform",
+        value: { text: "Astro · WhatsApp · Gemini · Google Business Profile" },
+      },
+      { label: "case.facts.services", value: "case.lasercom.services" },
+      { label: "case.facts.since", value: "case.lasercom.since" },
+    ],
+    challenge: ["case.lasercom.challenge.1", "case.lasercom.challenge.2"],
+    work: [
+      {
+        title: "case.lasercom.work.design.title",
+        text: "case.lasercom.work.design.text",
+      },
+      {
+        title: "case.lasercom.work.quote.title",
+        text: "case.lasercom.work.quote.text",
+      },
+      {
+        title: "case.lasercom.work.seo.title",
+        text: "case.lasercom.work.seo.text",
+      },
+      {
+        title: "case.lasercom.work.bot.title",
+        text: "case.lasercom.work.bot.text",
+      },
+    ],
+    screens: {
+      title: "case.lasercom.screens.title",
+      note: "case.lasercom.screens.note",
+      video: {
+        src: "/projects/lasercom/bot.mp4",
+        poster: "/projects/lasercom/bot-poster.webp",
+        label: "case.lasercom.screens.video",
+      },
+      images: [
+        {
+          src: "/projects/lasercom/photos.webp",
+          alt: "case.lasercom.screens.photos",
+        },
+        {
+          src: "/projects/lasercom/preview.webp",
+          alt: "case.lasercom.screens.preview",
+        },
+        {
+          src: "/projects/lasercom/published.webp",
+          alt: "case.lasercom.screens.published",
+        },
+      ],
+    },
+    valueTitle: "case.value.title",
+    value: [
+      "case.lasercom.value.1",
+      "case.lasercom.value.2",
+      "case.lasercom.value.3",
+      "case.lasercom.value.4",
+    ],
+    cta: {
+      title: "webdesign.cta.title",
+      text: "webdesign.cta.text",
+      button: "webdesign.cta.button",
+      subject: "webdesign.cta.subject",
+    },
+    services: [
+      { href: "/diseno-web/", label: "case.webdesign.link" },
+      { href: "/automatizacion-ia/", label: "case.automation.link" },
+    ],
   },
   albinana: {
     name: "project.albinana",

@@ -162,7 +162,7 @@ const screens = study.screens
     )}
 
     {screens && (
-      <WideSection title={t("case.screens.title")}>
+      <WideSection title={t(screens.title ?? "case.screens.title")}>
         <ul class="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4">
           {screens.video && (
             <li class="w-[68%] shrink-0 snap-center sm:w-auto">
@@ -197,7 +197,7 @@ const screens = study.screens
           ))}
         </ul>
         <p class="mt-4 text-xs text-muted-foreground">
-          {t("case.screens.note")}
+          {t(screens.note ?? "case.screens.note")}
         </p>
       </WideSection>
     )}

@@ -34,6 +34,7 @@ export const site = {
     "project.agora": "Ágora Academy",
     "project.albinana": "Albiñana Pharmacy",
     "project.jovi": "Taberna Jovi",
+    "project.lasercom": "Lasercom",
     "folder.projects": "projects",
     "hero3.stat.experience": "10+",
     "hero3.stat.experience.label": "years experience",
@@ -84,6 +85,10 @@ export const site = {
     "project.jovi.description":
       "Website for a cocktail bar in the old town of Cuenca, open since 1977: menu, gallery and how to get there, in Spanish and English.",
     "project.jovi.tags": "Hospitality,multilingual,digital menu",
+    "project.lasercom.type": "Laser workshop",
+    "project.lasercom.description":
+      "New website for a laser cutting and engraving workshop in Riba-roja de Túria (Valencia), built to rank on Google, plus a WhatsApp bot that publishes new work from a photo.",
+    "project.lasercom.tags": "Industry,SEO,WhatsApp bot",
     "project.image.alt": "Screenshot of the website for",
     "project.visit": "Visit website",
     "project.case": "Read the case study",
@@ -150,6 +155,7 @@ export const site = {
     "statement.text": "No templates. You talk to the people who build it.",
     "project.centauro.result": "2+ years of ongoing support",
     "project.jovi.result": "3+ years working together",
+    "project.lasercom.result": "New work goes up from WhatsApp with a photo",
     "project.albinana.result": "Bilingual site built to rank on Google",
     "project.appAgora.result": "The whole academy in a native iPhone app",
     "project.agora.result": "First on Google for maths academies in Cuenca",
@@ -189,6 +195,7 @@ export const site = {
     "project.agora": "Academia Ágora",
     "project.albinana": "Farmacia Albiñana",
     "project.jovi": "Taberna Jovi",
+    "project.lasercom": "Lasercom",
     "folder.projects": "proyectos",
     "hero3.stat.experience": "10+",
     "hero3.stat.experience.label": "años de experiencia",
@@ -238,6 +245,10 @@ export const site = {
     "project.jovi.description":
       "Web para una coctelería del casco antiguo de Cuenca abierta desde 1977: carta, galería y cómo llegar, en español e inglés.",
     "project.jovi.tags": "Hostelería,multiidioma,carta digital",
+    "project.lasercom.type": "Taller láser",
+    "project.lasercom.description":
+      "Nueva web para un taller de corte y grabado láser en Riba-roja de Túria (Valencia), pensada para posicionar en Google, y un bot de WhatsApp que publica trabajos nuevos con una foto.",
+    "project.lasercom.tags": "Industria,SEO,bot de WhatsApp",
     "project.image.alt": "Captura de la web de",
     "project.visit": "Ver web",
     "project.case": "Ver caso de estudio",
@@ -304,6 +315,8 @@ export const site = {
     "statement.text": "Sin plantillas. Hablas con quien lo construye.",
     "project.centauro.result": "Más de 2 años de soporte continuo",
     "project.jovi.result": "Más de 3 años trabajando juntos",
+    "project.lasercom.result":
+      "Suben trabajos nuevos desde WhatsApp con una foto",
     "project.albinana.result":
       "Web en dos idiomas pensada para aparecer en Google",
     "project.appAgora.result": "Toda la academia en una app nativa de iPhone",
