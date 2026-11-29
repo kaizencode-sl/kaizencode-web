@@ -324,9 +324,6 @@ export function initAnimations() {
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
 
-    animateServicesStack()
-    animateTravellingType()
-
     // Every block of a .reveal section (and each card of a [data-stagger]
     // grid) rises into place once it enters, in a stagger with whatever
     // enters alongside it. Blocks already on screen at load play right after
@@ -380,16 +377,6 @@ export function initAnimations() {
     }
   })
 
-  initProjectIndex()
-  mm.add("(prefers-reduced-motion: no-preference)", animateProcess)
-  mm.add("(prefers-reduced-motion: no-preference)", animateCharTitles)
-  mm.add("(prefers-reduced-motion: no-preference)", animateProjectIndex)
-  mm.add("(hover: none)", lightRowsOnTouch)
-  mm.add("(prefers-reduced-motion: no-preference)", () =>
-    gsap.utils.toArray<HTMLElement>("[data-rows]").forEach(animateRows)
-  )
-  mm.add("(prefers-reduced-motion: no-preference)", animateStatement)
-
   gsap.fromTo(
     document.documentElement,
     { "--scroll-progress": 0 },
@@ -400,15 +387,43 @@ export function initAnimations() {
     }
   )
 
-  // Webfonts change heights after first layout
-  document.fonts.ready.then(() => {
+  // Everything below the fold is set up afterwards, one piece per task, so
+  // the first screen isn't held behind one long task (each SplitText and
+  // ScrollTrigger measures the layout). Nothing here is on screen at load
+  const motion = "(prefers-reduced-motion: no-preference)"
+  const later = [
+    () => mm.add(motion, animateServicesStack),
+    () => mm.add(motion, animateTravellingType),
+    initProjectIndex,
+    () => mm.add(motion, animateProjectIndex),
+    () => mm.add("(hover: none)", lightRowsOnTouch),
+    () => mm.add(motion, animateProcess),
+    () => mm.add(motion, animateCharTitles),
+    () =>
+      mm.add(motion, () =>
+        gsap.utils.toArray<HTMLElement>("[data-rows]").forEach(animateRows)
+      ),
+    () => mm.add(motion, animateStatement),
+  ]
+  let cancelled = false
+  const nextTask = () => new Promise((resolve) => setTimeout(resolve, 0))
+  void (async () => {
+    for (const step of later) {
+      await nextTask()
+      if (cancelled) return
+      step()
+    }
+    // Webfonts change heights after first layout
+    await document.fonts.ready
+    if (cancelled) return
     ScrollTrigger.refresh()
     // After a ClientRouter swap the browser's own hash scroll runs before
     // reveal/layout settles, so land on the target once it's stable
     if (location.hash) document.querySelector(location.hash)?.scrollIntoView()
-  })
+  })()
 
   return () => {
+    cancelled = true
     mm.revert()
     ScrollTrigger.getAll().forEach((t) => t.kill())
   }

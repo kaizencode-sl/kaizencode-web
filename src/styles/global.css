@@ -205,11 +205,12 @@
     transform: translateY(-100%);
   }
 }
+/* Opacity and transform only, so it runs on the compositor even while
+   scripts start up (a filter would tie every frame to the main thread) */
 @keyframes hero-in {
   from {
     opacity: 0;
     transform: translateY(18px);
-    filter: blur(6px);
   }
 }
 
