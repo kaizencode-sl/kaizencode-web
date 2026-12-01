@@ -3,6 +3,7 @@ import type { GetStaticPaths } from "astro"
 import Layout from "@/layouts/main.astro"
 import HomeContent from "@/components/custom/home-content.astro"
 import WebDesignContent from "@/components/custom/web-design-content.astro"
+import SectorContent from "@/components/custom/sector-content.astro"
 import AutomationContent from "@/components/custom/automation-content.astro"
 import EcommerceContent from "@/components/custom/ecommerce-content.astro"
 import CaseStudyContent from "@/components/custom/case-study-content.astro"
@@ -49,24 +50,40 @@ const caseStudy = page.slug && caseStudies[page.slug]
 
 const crumbName = page.city
   ? t(`city.${page.city}.heading`)
-  : caseStudy
-    ? t(caseStudy.name)
-    : service && t(service.name)
-const breadcrumbs = crumbName
+  : page.sector
+    ? t(`sector.${page.sector}.label`)
+    : caseStudy
+      ? t(caseStudy.name)
+      : service && t(service.name)
+const breadcrumbs = page.sector
   ? [
       { name: t("breadcrumb.home"), url: `${site}${localizePath(lang, "/")}` },
-      { name: crumbName, url },
+      {
+        name: t("service.web.title"),
+        url: `${site}${localizePath(lang, "/diseno-web/")}`,
+      },
+      { name: t(`sector.${page.sector}.label`), url },
     ]
-  : []
+  : crumbName
+    ? [
+        {
+          name: t("breadcrumb.home"),
+          url: `${site}${localizePath(lang, "/")}`,
+        },
+        { name: crumbName, url },
+      ]
+    : []
 
 const schema: Record<string, unknown>[] = []
-if (service || page.city) {
+if (service || page.city || page.sector) {
   schema.push({
     "@type": "Service",
     "@id": `${url}#service`,
     name: page.city
       ? t(`city.${page.city}.heading`)
-      : service && t(service.name),
+      : page.sector
+        ? t(`sector.${page.sector}.heading`)
+        : service && t(service.name),
     description: t(page.description),
     url,
     provider: organization,
@@ -102,6 +119,7 @@ if (caseStudy) {
 >
   {page.slug && <CaseStudyContent lang={lang} slug={page.slug} />}
   {page.city && <WebDesignContent lang={lang} city={page.city} />}
+  {page.sector && <SectorContent lang={lang} sector={page.sector} />}
   {path === "/" && <HomeContent lang={lang} />}
   {path === "/diseno-web/" && <WebDesignContent lang={lang} />}
   {path === "/automatizacion-ia/" && <AutomationContent lang={lang} />}

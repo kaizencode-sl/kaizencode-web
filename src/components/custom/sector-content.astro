@@ -1,0 +1,224 @@
+---
+import { buttonVariants } from "@/components/ui/button"
+import ContactSection from "@/components/custom/contact-section.astro"
+import PageHero from "@/components/custom/page-hero.astro"
+import WideSection from "@/components/custom/wide-section.astro"
+import FeatureRows from "@/components/custom/feature-rows.astro"
+import ProjectIndex from "@/components/custom/project-index.astro"
+import ProcessSteps from "@/components/custom/process-steps.astro"
+import FaqSection from "@/components/custom/faq-section.astro"
+import { BackToTop } from "@/components/custom/back-to-top"
+import SiteFooter from "@/components/custom/site-footer.astro"
+import { ArrowRight } from "lucide-react"
+import { localizePath, useTranslations } from "@/i18n/utils"
+import { type Lang } from "@/i18n/ui"
+import { caseStudyPath } from "@/lib/case-studies"
+import { sectorPath, sectors, type Sector } from "@/lib/sectors"
+
+export interface Props {
+  lang: Lang
+  sector: Sector
+}
+
+const { lang, sector } = Astro.props
+const t = useTranslations(lang)
+const backHref = localizePath(lang, "/diseno-web/")
+
+const includes = ([1, 2, 3, 4] as const).map((n) => ({
+  title: t(`sector.${sector}.includes.${n}.title`),
+  text: t(`sector.${sector}.includes.${n}.text`),
+}))
+
+const steps = [
+  t("webdesign.process.1"),
+  t("webdesign.process.2"),
+  t("webdesign.process.3"),
+  t("webdesign.process.4"),
+]
+
+type Project = {
+  slug: string
+  name: string
+  type: string
+  text: string
+  href?: string
+  caseHref: string
+  alt?: string
+}
+
+const allProjects: Record<string, Project> = {
+  jovi: {
+    slug: "jovi",
+    name: t("project.jovi"),
+    type: t("project.jovi.type"),
+    text: t("webdesign.projects.jovi"),
+    href: "https://www.tabernajovi.es/",
+    caseHref: localizePath(lang, caseStudyPath("jovi")),
+  },
+  agora: {
+    slug: "agora",
+    name: t("project.agora"),
+    type: t("project.agora.type"),
+    text: t("webdesign.projects.agora"),
+    href: "https://www.agoraacademy.es/",
+    caseHref: localizePath(lang, caseStudyPath("agora")),
+  },
+  "app-agora": {
+    slug: "app-agora",
+    name: t("project.appAgora"),
+    type: t("project.appAgora.type"),
+    text: t("project.appAgora.description"),
+    caseHref: localizePath(lang, caseStudyPath("app-agora")),
+    alt: t("project.appAgora.image.alt"),
+  },
+  albinana: {
+    slug: "albinana",
+    name: t("project.albinana"),
+    type: t("project.albinana.type"),
+    text: t("webdesign.projects.albinana"),
+    href: "https://www.farmaciaalbinana.es/",
+    caseHref: localizePath(lang, caseStudyPath("albinana")),
+  },
+  lasercom: {
+    slug: "lasercom",
+    name: t("project.lasercom"),
+    type: t("project.lasercom.type"),
+    text: t("webdesign.projects.lasercom"),
+    href: "https://lasercom.es/",
+    caseHref: localizePath(lang, caseStudyPath("lasercom")),
+  },
+  centauro: {
+    slug: "centauro",
+    name: t("project.centauro"),
+    type: t("project.centauro.type"),
+    text: t("project.centauro.description"),
+    href: "https://shop.centauro.es/",
+    caseHref: localizePath(lang, caseStudyPath("centauro")),
+  },
+}
+
+// Only work that belongs to the sector: an unrelated project here reads as filler
+const projectsBySector: Record<Sector, Project[]> = {
+  restaurantes: [allProjects.jovi],
+  academias: [allProjects.agora, allProjects["app-agora"]],
+  farmacias: [allProjects.albinana],
+  talleres: [allProjects.lasercom, allProjects.centauro],
+}
+const projects = projectsBySector[sector]
+
+const faqs = ([1, 2, 3] as const).map((n) => ({
+  q: t(`sector.${sector}.faq.${n}.q`),
+  a: t(`sector.${sector}.faq.${n}.a`),
+}))
+
+const otherSectors = sectors
+  .filter((s) => s !== sector)
+  .map((s) => ({
+    label: t(`sector.${s}.label`),
+    href: localizePath(lang, sectorPath(s)),
+  }))
+
+const cta = {
+  title: `sector.${sector}.cta.title`,
+  text: `sector.${sector}.cta.text`,
+  button: `sector.${sector}.cta.button`,
+  subject: `sector.${sector}.cta.subject`,
+} as const
+
+const mailto = `mailto:contact@kaizencode.es?subject=${encodeURIComponent(t(cta.subject))}`
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+}
+---
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(faqSchema)}
+/>
+<div class="relative mx-auto flex min-h-svh max-w-6xl flex-col px-6">
+  <main
+    id="main-content"
+    class="flex flex-1 flex-col gap-16 py-10 md:gap-24 md:py-16 [&_section[id]]:scroll-mt-24"
+  >
+    <PageHero
+      back={{ href: backHref, label: t("sector.back") }}
+      badge={`${t("sector.badge")} · ${t(`sector.${sector}.label`)}`}
+      heading={t(`sector.${sector}.heading`)}
+      intro={t(`sector.${sector}.intro`)}
+    >
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={mailto}
+          class={buttonVariants({
+            size: "lg",
+            className: "h-auto min-h-11 shrink px-6 py-2 whitespace-normal",
+          })}
+        >
+          {t(cta.button)}
+          <ArrowRight className="size-4" />
+        </a>
+        <a
+          href="#projects"
+          class={buttonVariants({
+            variant: "outline",
+            size: "lg",
+            className:
+              "h-auto min-h-11 shrink border-foreground/20 px-6 py-2 whitespace-normal",
+          })}
+        >
+          {t("hero.cta.secondary")}
+        </a>
+      </div>
+    </PageHero>
+
+    <FeatureRows title={t("sector.includes.title")} items={includes} />
+
+    <section id="projects">
+      <ProjectIndex
+        lang={lang}
+        title={t("sector.projects.title")}
+        projects={projects.map(({ text, ...project }) => ({
+          ...project,
+          result: text,
+        }))}
+      />
+    </section>
+
+    <ProcessSteps
+      lang={lang}
+      title={t("webdesign.process.title")}
+      steps={steps}
+    />
+
+    <FaqSection title={t("sector.faq.title")} faqs={faqs} />
+
+    <WideSection title={t("sector.others.title")}>
+      <ul class="border-b border-border">
+        {otherSectors.map(({ label, href }) => (
+          <li class="group relative flex items-center justify-between gap-6 border-t border-border py-5">
+            <a
+              href={href}
+              class="text-2xl font-semibold tracking-tight transition-[translate] duration-500 ease-out after:absolute after:inset-0 group-hover:translate-x-2 lg:text-3xl"
+            >
+              {label}
+            </a>
+            <ArrowRight className="size-5 text-muted-foreground" />
+          </li>
+        ))}
+      </ul>
+    </WideSection>
+
+    <ContactSection lang={lang} {...cta} />
+
+    <SiteFooter lang={lang} />
+  </main>
+</div>
+<BackToTop client:idle label={t("a11y.top")} />

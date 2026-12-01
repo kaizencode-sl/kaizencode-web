@@ -3,6 +3,7 @@ import { type Lang } from "@/i18n/ui"
 import { localizePath, useTranslations as translator } from "@/i18n/utils"
 import { caseStudies } from "@/lib/case-studies"
 import { pages } from "@/lib/pages"
+import { sectorPath, sectors } from "@/lib/sectors"
 import { cityPath, team } from "@/lib/team"
 
 // /llms.txt (llmstxt.org): a plain summary of the site for AI assistants and
@@ -25,6 +26,10 @@ export const GET: APIRoute = ({ site }) => {
       "",
       page("/"),
       ...services.map(page),
+      "",
+      `## ${en ? "Web design by sector" : "Diseño web por sector"}`,
+      "",
+      ...sectors.map((sector) => page(sectorPath(sector))),
       "",
       `## ${en ? "Case studies" : "Casos de estudio"}`,
       "",

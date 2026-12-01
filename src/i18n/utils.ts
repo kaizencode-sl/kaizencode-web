@@ -6,6 +6,10 @@ const spanishOnlyPath = /^\/desarrollo-software-[^/]+\/?$/
 // Sections whose slug changes in English (Spanish path → English path)
 const englishSlugs: [string, string][] = [
   ["/proyectos/", "/projects/"],
+  ["/diseno-web-restaurantes/", "/web-design-restaurants/"],
+  ["/diseno-web-academias/", "/web-design-academies/"],
+  ["/diseno-web-farmacias/", "/web-design-pharmacies/"],
+  ["/diseno-web-talleres/", "/web-design-workshops/"],
   ["/diseno-web/", "/web-design/"],
   ["/automatizacion-ia/", "/ai-automation/"],
   ["/tiendas-online/", "/online-stores/"],

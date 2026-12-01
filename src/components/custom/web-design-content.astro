@@ -14,6 +14,7 @@ import { localizePath, useTranslations } from "@/i18n/utils"
 import { type Lang } from "@/i18n/ui"
 import { cities, cityPath, team, type City } from "@/lib/team"
 import { caseStudyPath } from "@/lib/case-studies"
+import { sectorPath, sectors } from "@/lib/sectors"
 
 export interface Props {
   lang: Lang
@@ -34,6 +35,12 @@ const intro = city ? t(`city.${city}.intro`) : t("webdesign.intro")
 const otherLocations = cities
   .filter((c) => c !== city)
   .map((c) => ({ label: t(`city.${c}`), href: cityPath(c) }))
+
+const sectorLinks = sectors.map((sector) => ({
+  label: t(`sector.${sector}.label`),
+  summary: t(`sector.${sector}.summary`),
+  href: localizePath(lang, sectorPath(sector)),
+}))
 
 const includes: {
   title: string
@@ -295,6 +302,27 @@ const faqSchema = {
     </section>
 
     <FaqSection title={t("webdesign.faq.title")} faqs={faqs} />
+
+    {!city && (
+      <WideSection title={t("sector.list.title")}>
+        <ul class="border-b border-border">
+          {sectorLinks.map(({ label, summary, href }) => (
+            <li class="group relative flex items-center justify-between gap-6 border-t border-border py-5">
+              <div class="flex flex-col gap-1">
+                <a
+                  href={href}
+                  class="text-2xl font-semibold tracking-tight transition-[translate] duration-500 ease-out after:absolute after:inset-0 group-hover:translate-x-2 lg:text-3xl"
+                >
+                  {label}
+                </a>
+                <p class="max-w-2xl text-sm text-muted-foreground">{summary}</p>
+              </div>
+              <ArrowRight className="size-5 shrink-0 text-muted-foreground" />
+            </li>
+          ))}
+        </ul>
+      </WideSection>
+    )}
 
     {otherLocations.length > 0 && (
       <WideSection title={t("city.others.title")}>

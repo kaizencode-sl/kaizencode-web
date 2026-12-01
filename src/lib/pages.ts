@@ -1,4 +1,5 @@
 import { caseStudies, type CaseStudySlug } from "@/lib/case-studies"
+import { sectorPath, sectors, type Sector } from "@/lib/sectors"
 import { cities, type City } from "@/lib/team"
 import type { UiKey } from "@/i18n/ui"
 
@@ -8,6 +9,7 @@ export type Page = {
   title: UiKey
   description: UiKey
   city?: City
+  sector?: Sector
   slug?: CaseStudySlug
 }
 export const pages: Record<string, Page> = {
@@ -24,6 +26,16 @@ export const pages: Record<string, Page> = {
     title: "ecommerce.title",
     description: "ecommerce.description",
   },
+  ...Object.fromEntries(
+    sectors.map((sector) => [
+      sectorPath(sector),
+      {
+        title: `sector.${sector}.title`,
+        description: `sector.${sector}.description`,
+        sector,
+      },
+    ])
+  ),
   ...Object.fromEntries(
     cities.map((city) => [
       `/desarrollo-software-${city}/`,
