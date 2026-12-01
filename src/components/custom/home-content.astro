@@ -14,6 +14,7 @@ import { ExternalLink, ArrowRight, Quote, MapPin } from "lucide-react"
 import { localizePath, useTranslations } from "@/i18n/utils"
 import { team, cityPath } from "@/lib/team"
 import { caseStudyPath } from "@/lib/case-studies"
+import { guidePath } from "@/lib/guides"
 import { type Lang } from "@/i18n/ui"
 
 export interface Props {
@@ -169,7 +170,14 @@ const members = team.map(({ nameKey, roleKey, city, linkedin, avatar }) => ({
 }))
 
 const faqs = [
-  { q: t("faq.price.q"), a: t("faq.price.a") },
+  {
+    q: t("faq.price.q"),
+    a: t("faq.price.a"),
+    link: {
+      href: localizePath(lang, guidePath("cuanto-cuesta-una-pagina-web")),
+      label: t("faq.price.link"),
+    },
+  },
   { q: t("faq.code.q"), a: t("faq.code.a") },
   { q: t("faq.maintenance.q"), a: t("faq.maintenance.a") },
   { q: t("faq.remote.q"), a: t("faq.remote.a") },

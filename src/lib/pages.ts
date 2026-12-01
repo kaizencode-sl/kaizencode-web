@@ -1,4 +1,5 @@
 import { caseStudies, type CaseStudySlug } from "@/lib/case-studies"
+import { guidePath, guides, guidesPath, type Guide } from "@/lib/guides"
 import { sectorPath, sectors, type Sector } from "@/lib/sectors"
 import { cities, type City } from "@/lib/team"
 import type { UiKey } from "@/i18n/ui"
@@ -10,6 +11,7 @@ export type Page = {
   description: UiKey
   city?: City
   sector?: Sector
+  guide?: Guide
   slug?: CaseStudySlug
 }
 export const pages: Record<string, Page> = {
@@ -33,6 +35,17 @@ export const pages: Record<string, Page> = {
         title: `sector.${sector}.title`,
         description: `sector.${sector}.description`,
         sector,
+      },
+    ])
+  ),
+  [guidesPath]: { title: "guides.title", description: "guides.description" },
+  ...Object.fromEntries(
+    guides.map((guide) => [
+      guidePath(guide),
+      {
+        title: `guide.${guide}.title`,
+        description: `guide.${guide}.description`,
+        guide,
       },
     ])
   ),

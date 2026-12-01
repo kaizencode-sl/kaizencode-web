@@ -1,0 +1,59 @@
+---
+import { Card } from "@/components/ui/card"
+import { CalendarClock, Hammer, Repeat } from "lucide-react"
+import { useTranslations } from "@/i18n/utils"
+import { type Lang } from "@/i18n/ui"
+
+// What a website costs, split by when you pay it: the build once, the
+// maintenance every month and the domain every year
+export interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+
+const columns = [
+  {
+    icon: Hammer,
+    title: t("visual.cost.once"),
+    items: ([1, 2, 3, 4, 5] as const).map((n) => t(`visual.cost.once.${n}`)),
+  },
+  {
+    icon: Repeat,
+    title: t("visual.cost.monthly"),
+    items: ([1, 2, 3, 4] as const).map((n) => t(`visual.cost.monthly.${n}`)),
+  },
+]
+---
+
+<div class="grid gap-4 sm:grid-cols-2">
+  {columns.map(({ icon: Icon, title, items }) => (
+    <Card className="px-5">
+      <p class="flex items-center gap-2 text-base font-semibold">
+        <Icon className="size-5 text-muted-foreground" aria-hidden="true" />
+        {title}
+      </p>
+      <ol class="flex flex-col">
+        {items.map((item, i) => (
+          <li class="flex items-baseline gap-3 border-t border-border/50 py-2.5 text-sm">
+            <span class="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            {item}
+          </li>
+        ))}
+      </ol>
+    </Card>
+  ))}
+  <Card size="sm" className="flex-row items-center gap-3 px-5 sm:col-span-2">
+    <CalendarClock
+      className="size-5 shrink-0 text-muted-foreground"
+      aria-hidden="true"
+    />
+    <p class="text-sm">
+      <span class="font-semibold">{t("visual.cost.yearly")}:</span>{" "}
+      <span class="text-muted-foreground">{t("visual.cost.yearly.text")}</span>
+    </p>
+  </Card>
+</div>

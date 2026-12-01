@@ -1,0 +1,47 @@
+---
+import { ArrowRight } from "lucide-react"
+import WideSection from "@/components/custom/wide-section.astro"
+import { localizePath, useTranslations } from "@/i18n/utils"
+import { type Lang } from "@/i18n/ui"
+import { guidePath, guides, type Guide } from "@/lib/guides"
+
+// The list of guides, with each one's summary: the guides index, and a
+// closing block on service pages and on other guides
+export interface Props {
+  lang: Lang
+  title: string
+  exclude?: Guide
+  // Show only these guides, in this order
+  only?: Guide[]
+}
+
+const { lang, title, exclude, only } = Astro.props
+const t = useTranslations(lang)
+
+const links = (only ?? guides)
+  .filter((guide) => guide !== exclude)
+  .map((guide) => ({
+    label: t(`guide.${guide}.label`),
+    summary: t(`guide.${guide}.description`),
+    href: localizePath(lang, guidePath(guide)),
+  }))
+---
+
+<WideSection title={title}>
+  <ul class="border-b border-border">
+    {links.map(({ label, summary, href }) => (
+      <li class="group relative flex items-center justify-between gap-6 border-t border-border py-5">
+        <div class="flex flex-col gap-1">
+          <a
+            href={href}
+            class="text-2xl font-semibold tracking-tight transition-[translate] duration-500 ease-out after:absolute after:inset-0 group-hover:translate-x-2 lg:text-3xl"
+          >
+            {label}
+          </a>
+          <p class="max-w-2xl text-sm text-muted-foreground">{summary}</p>
+        </div>
+        <ArrowRight className="size-5 shrink-0 text-muted-foreground" />
+      </li>
+    ))}
+  </ul>
+</WideSection>

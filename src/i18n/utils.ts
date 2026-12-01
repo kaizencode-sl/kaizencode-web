@@ -1,4 +1,5 @@
 import { ui, defaultLang, type Lang, type UiKey } from "./ui"
+import { guideEnglishSlugs, guidePath, guides } from "@/lib/guides"
 
 // Local landings that only exist in Spanish (e.g. /desarrollo-software-cuenca/)
 const spanishOnlyPath = /^\/desarrollo-software-[^/]+\/?$/
@@ -6,6 +7,11 @@ const spanishOnlyPath = /^\/desarrollo-software-[^/]+\/?$/
 // Sections whose slug changes in English (Spanish path → English path)
 const englishSlugs: [string, string][] = [
   ["/proyectos/", "/projects/"],
+  ...guides.map((guide): [string, string] => [
+    guidePath(guide),
+    `/guides/${guideEnglishSlugs[guide]}/`,
+  ]),
+  ["/guias/", "/guides/"],
   ["/diseno-web-restaurantes/", "/web-design-restaurants/"],
   ["/diseno-web-academias/", "/web-design-academies/"],
   ["/diseno-web-farmacias/", "/web-design-pharmacies/"],

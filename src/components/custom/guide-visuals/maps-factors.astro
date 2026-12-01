@@ -1,0 +1,36 @@
+---
+import { Card } from "@/components/ui/card"
+import { Award, MapPin, Search } from "lucide-react"
+import { useTranslations } from "@/i18n/utils"
+import { type Lang } from "@/i18n/ui"
+
+// The three things Google says it ranks local results by
+export interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+
+const factors = [
+  { icon: Search, n: 1 },
+  { icon: MapPin, n: 2 },
+  { icon: Award, n: 3 },
+] as const
+---
+
+<ul class="grid gap-4 sm:grid-cols-3" data-stagger>
+  {factors.map(({ icon: Icon, n }) => (
+    <li>
+      <Card size="sm" className="h-full px-4">
+        <p class="flex items-center gap-2 text-base font-semibold">
+          <Icon className="size-5 text-muted-foreground" aria-hidden="true" />
+          {t(`visual.factors.${n}.title`)}
+        </p>
+        <p class="text-sm text-muted-foreground">
+          {t(`visual.factors.${n}.text`)}
+        </p>
+      </Card>
+    </li>
+  ))}
+</ul>

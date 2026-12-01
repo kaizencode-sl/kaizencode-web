@@ -1,0 +1,75 @@
+---
+import { Card } from "@/components/ui/card"
+import { Check, X } from "lucide-react"
+import { useTranslations } from "@/i18n/utils"
+import { type Lang } from "@/i18n/ui"
+
+// Two samples of the same button, one failing and one passing WCAG AA
+// contrast (ratios computed for these exact greys), and a keyboard focus ring.
+// The samples are SVG images so the failing one is not read as a real page
+// contrast error by audits
+export interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+const ratio = (value: number) =>
+  `${value.toLocaleString(lang === "es" ? "es-ES" : "en-GB")}:1`
+
+const samples = [
+  { fg: "#6b6b6b", bg: "#4a4a4a", ratio: 1.7, pass: false },
+  { fg: "#fafafa", bg: "#262626", ratio: 14.5, pass: true },
+]
+---
+
+<div class="grid gap-4 sm:grid-cols-3">
+  {samples.map(({ fg, bg, ratio: value, pass }) => (
+    <Card size="sm" className="items-start px-4">
+      <svg
+        viewBox="0 0 168 40"
+        class="h-10 w-42 max-w-full"
+        role="img"
+        aria-label={`${t("visual.contrast.sample")} (${ratio(value)})`}
+      >
+        <rect width="168" height="40" rx="18" fill={bg} />
+        <text
+          x="84"
+          y="25"
+          text-anchor="middle"
+          fill={fg}
+          font-size="14"
+          font-weight="600"
+          font-family="inherit"
+        >
+          {t("visual.contrast.sample")}
+        </text>
+      </svg>
+      <p class="flex items-center gap-2 text-sm">
+        {pass ? (
+          <Check className="size-4" aria-hidden="true" />
+        ) : (
+          <X className="size-4 text-muted-foreground" aria-hidden="true" />
+        )}
+        <span class="font-semibold tabular-nums">{ratio(value)}</span>
+        <span class="text-muted-foreground">
+          {t(pass ? "visual.contrast.pass" : "visual.contrast.fail")}
+        </span>
+      </p>
+    </Card>
+  ))}
+  <Card size="sm" className="items-start px-4">
+    <span class="flex flex-wrap items-center gap-3">
+      <kbd class="shrink-0 rounded-md px-2 py-1 font-mono text-[11px] text-muted-foreground ring-1 ring-foreground/20">
+        {t("visual.contrast.key")}
+      </kbd>
+      <span class="rounded-[18px] bg-primary px-5 whitespace-nowrap py-2.5 text-sm font-semibold text-primary-foreground ring-3 ring-foreground/40 ring-offset-2 ring-offset-background">
+        {t("visual.contrast.sample")}
+      </span>
+    </span>
+    <p class="text-sm text-muted-foreground">{t("visual.contrast.focus")}</p>
+  </Card>
+  <p class="text-sm text-muted-foreground sm:col-span-3">
+    {t("visual.contrast.min")}
+  </p>
+</div>

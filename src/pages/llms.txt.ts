@@ -2,6 +2,7 @@ import type { APIRoute } from "astro"
 import { type Lang } from "@/i18n/ui"
 import { localizePath, useTranslations as translator } from "@/i18n/utils"
 import { caseStudies } from "@/lib/case-studies"
+import { guidePath, guides, guidesPath } from "@/lib/guides"
 import { pages } from "@/lib/pages"
 import { sectorPath, sectors } from "@/lib/sectors"
 import { cityPath, team } from "@/lib/team"
@@ -30,6 +31,11 @@ export const GET: APIRoute = ({ site }) => {
       `## ${en ? "Web design by sector" : "Diseño web por sector"}`,
       "",
       ...sectors.map((sector) => page(sectorPath(sector))),
+      "",
+      `## ${en ? "Guides" : "Guías"}`,
+      "",
+      page(guidesPath),
+      ...guides.map((guide) => page(guidePath(guide))),
       "",
       `## ${en ? "Case studies" : "Casos de estudio"}`,
       "",

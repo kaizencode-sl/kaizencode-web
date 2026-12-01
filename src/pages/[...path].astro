@@ -7,9 +7,12 @@ import SectorContent from "@/components/custom/sector-content.astro"
 import AutomationContent from "@/components/custom/automation-content.astro"
 import EcommerceContent from "@/components/custom/ecommerce-content.astro"
 import CaseStudyContent from "@/components/custom/case-study-content.astro"
+import GuideContent from "@/components/custom/guide-content.astro"
+import GuidesIndexContent from "@/components/custom/guides-index-content.astro"
 import { languages, type Lang, type UiKey } from "@/i18n/ui"
 import { localizePath, useTranslations } from "@/i18n/utils"
 import { caseStudies } from "@/lib/case-studies"
+import { guideMeta, guidesPath } from "@/lib/guides"
 import { pages } from "@/lib/pages"
 
 export const getStaticPaths = (() =>
@@ -55,24 +58,39 @@ const crumbName = page.city
     : caseStudy
       ? t(caseStudy.name)
       : service && t(service.name)
-const breadcrumbs = page.sector
-  ? [
-      { name: t("breadcrumb.home"), url: `${site}${localizePath(lang, "/")}` },
-      {
-        name: t("service.web.title"),
-        url: `${site}${localizePath(lang, "/diseno-web/")}`,
-      },
-      { name: t(`sector.${page.sector}.label`), url },
-    ]
-  : crumbName
-    ? [
-        {
-          name: t("breadcrumb.home"),
-          url: `${site}${localizePath(lang, "/")}`,
-        },
-        { name: crumbName, url },
-      ]
-    : []
+const homeCrumb = {
+  name: t("breadcrumb.home"),
+  url: `${site}${localizePath(lang, "/")}`,
+}
+const guidesCrumb = {
+  name: t("guides.badge"),
+  url: `${site}${localizePath(lang, guidesPath)}`,
+}
+const breadcrumbs = page.guide
+  ? [homeCrumb, guidesCrumb, { name: t(`guide.${page.guide}.label`), url }]
+  : path === guidesPath
+    ? [homeCrumb, guidesCrumb]
+    : page.sector
+      ? [
+          {
+            name: t("breadcrumb.home"),
+            url: `${site}${localizePath(lang, "/")}`,
+          },
+          {
+            name: t("service.web.title"),
+            url: `${site}${localizePath(lang, "/diseno-web/")}`,
+          },
+          { name: t(`sector.${page.sector}.label`), url },
+        ]
+      : crumbName
+        ? [
+            {
+              name: t("breadcrumb.home"),
+              url: `${site}${localizePath(lang, "/")}`,
+            },
+            { name: crumbName, url },
+          ]
+        : []
 
 const schema: Record<string, unknown>[] = []
 if (service || page.city || page.sector) {
@@ -91,6 +109,23 @@ if (service || page.city || page.sector) {
       ? { "@type": "City", name: t(`city.${page.city}`) }
       : { "@type": "Country", name: "España" },
     inLanguage: lang,
+  })
+}
+if (page.guide) {
+  const { updated } = guideMeta[page.guide]
+  schema.push({
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: t(`guide.${page.guide}.heading`),
+    description: t(page.description),
+    url,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    image: `${site}/og/og-image.png`,
+    datePublished: updated,
+    dateModified: updated,
+    inLanguage: lang,
+    author: organization,
+    publisher: organization,
   })
 }
 if (caseStudy) {
@@ -120,6 +155,8 @@ if (caseStudy) {
   {page.slug && <CaseStudyContent lang={lang} slug={page.slug} />}
   {page.city && <WebDesignContent lang={lang} city={page.city} />}
   {page.sector && <SectorContent lang={lang} sector={page.sector} />}
+  {page.guide && <GuideContent lang={lang} guide={page.guide} />}
+  {path === guidesPath && <GuidesIndexContent lang={lang} />}
   {path === "/" && <HomeContent lang={lang} />}
   {path === "/diseno-web/" && <WebDesignContent lang={lang} />}
   {path === "/automatizacion-ia/" && <AutomationContent lang={lang} />}

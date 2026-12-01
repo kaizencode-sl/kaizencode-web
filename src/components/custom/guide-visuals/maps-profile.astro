@@ -1,0 +1,115 @@
+---
+import { Card } from "@/components/ui/card"
+import {
+  CalendarCheck,
+  Globe,
+  ImageIcon,
+  Navigation,
+  Phone,
+  Star,
+} from "lucide-react"
+import { useTranslations } from "@/i18n/utils"
+import { type Lang } from "@/i18n/ui"
+
+// A made-up business profile, drawn in the site's own greys (not Google's
+// look), with numbered markers on the five things section 3 asks you to fill
+export interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+
+const actions = [
+  { icon: Navigation, label: t("visual.maps.directions") },
+  { icon: Phone, label: t("visual.maps.call") },
+  { icon: Globe, label: t("visual.maps.website") },
+  { icon: CalendarCheck, label: t("visual.maps.book") },
+]
+const legend = ([1, 2, 3, 4, 5] as const).map((n) =>
+  t(`visual.maps.legend.${n}`)
+)
+const marker =
+  "inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-foreground font-mono text-[11px] font-semibold text-background tabular-nums"
+---
+
+<div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_12rem] sm:items-center">
+  <Card className="gap-4 px-5" aria-label={t("visual.maps.example")}>
+    <div class="relative grid grid-cols-3 gap-1.5" aria-hidden="true">
+      {[0, 1, 2].map((i) => (
+        <div
+          class:list={[
+            "flex aspect-[4/3] items-center justify-center bg-foreground/8 text-muted-foreground",
+            i === 0 && "rounded-l-xl",
+            i === 2 && "rounded-r-xl",
+          ]}
+        >
+          <ImageIcon className="size-5" />
+        </div>
+      ))}
+      <span class:list={[marker, "absolute top-2 right-2"]}>5</span>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <p class="text-xl font-bold tracking-tight">{t("visual.maps.name")}</p>
+      <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+        <span class="font-semibold tabular-nums">
+          {t("visual.maps.rating")}
+        </span>
+        <span class="flex" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map(() => (
+            <Star className="size-3.5 fill-current" />
+          ))}
+        </span>
+        <span class="text-muted-foreground">{t("visual.maps.reviews")}</span>
+        <span class="text-muted-foreground">·</span>
+        <span>{t("visual.maps.category")}</span>
+        <span class={marker} aria-hidden="true">
+          1
+        </span>
+      </p>
+      <p class="flex flex-wrap items-center gap-x-2 text-sm">
+        <span class="font-semibold">{t("visual.maps.open")}</span>
+        <span class="text-muted-foreground">· {t("visual.maps.closes")}</span>
+        <span class={marker} aria-hidden="true">
+          2
+        </span>
+      </p>
+    </div>
+
+    <div class="relative grid grid-cols-4 gap-2 border-y border-border/50 py-3">
+      {actions.map(({ icon: Icon, label }) => (
+        <span class="flex flex-col items-center gap-1.5 text-center text-[11px] text-muted-foreground">
+          <span class="flex size-9 items-center justify-center rounded-full ring-1 ring-foreground/15">
+            <Icon className="size-4 text-foreground" aria-hidden="true" />
+          </span>
+          {label}
+        </span>
+      ))}
+      <span
+        class:list={[marker, "absolute -top-2.5 right-0"]}
+        aria-hidden="true"
+      >
+        3
+      </span>
+    </div>
+
+    <p class="flex items-center gap-2 text-sm text-muted-foreground">
+      {t("visual.maps.services")}
+      <span class={marker} aria-hidden="true">
+        4
+      </span>
+    </p>
+  </Card>
+
+  <ol class="flex flex-col gap-3 text-sm">
+    {legend.map((item, i) => (
+      <li class="flex items-center gap-3">
+        <span class={marker} aria-hidden="true">
+          {i + 1}
+        </span>
+        {item}
+      </li>
+    ))}
+  </ol>
+</div>

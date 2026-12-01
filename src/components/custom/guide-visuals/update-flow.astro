@@ -1,0 +1,21 @@
+---
+import AutomationFlow from "@/components/custom/automation-flow.astro"
+import { useTranslations } from "@/i18n/utils"
+import { type Lang } from "@/i18n/ui"
+
+// The Farmacia Albiñana workflow from the automation page, as the worked
+// example of "how it works"
+export interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+---
+
+<figure class="flex flex-col gap-3">
+  <AutomationFlow lang={lang} />
+  <figcaption class="text-sm text-muted-foreground">
+    {t("visual.flow.caption")}
+  </figcaption>
+</figure>

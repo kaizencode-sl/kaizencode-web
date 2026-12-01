@@ -1,0 +1,34 @@
+---
+import CostSplit from "./cost-split.astro"
+import CostRanges from "./cost-ranges.astro"
+import MapsProfile from "./maps-profile.astro"
+import MapsFactors from "./maps-factors.astro"
+import A11yTimeline from "./a11y-timeline.astro"
+import A11yContrast from "./a11y-contrast.astro"
+import UpdateFlow from "./update-flow.astro"
+import UpdateLasercom from "./update-lasercom.astro"
+import { type Lang } from "@/i18n/ui"
+import { type GuideVisual } from "@/lib/guides"
+
+// Picks the illustration a guide section asks for in guideMeta
+export interface Props {
+  lang: Lang
+  visual: GuideVisual
+}
+
+const { lang, visual } = Astro.props
+const Visual = {
+  "cost-split": CostSplit,
+  "cost-ranges": CostRanges,
+  "maps-profile": MapsProfile,
+  "maps-factors": MapsFactors,
+  "a11y-timeline": A11yTimeline,
+  "a11y-contrast": A11yContrast,
+  "update-flow": UpdateFlow,
+  "update-lasercom": UpdateLasercom,
+}[visual]
+---
+
+<div class="reveal mt-4">
+  <Visual lang={lang} />
+</div>

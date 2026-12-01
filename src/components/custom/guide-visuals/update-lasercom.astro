@@ -1,0 +1,92 @@
+---
+import { useTranslations } from "@/i18n/utils"
+import { type Lang, type UiKey } from "@/i18n/ui"
+
+// The real Lasercom bot in three phone screens: the chat, the preview and the
+// published job. The video has no controls, so it stays paused with reduced
+// motion (see the script below)
+export interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+
+const screens: {
+  step: UiKey
+  alt: UiKey
+  src: string
+  video?: string
+}[] = [
+  {
+    step: "visual.lasercom.1",
+    alt: "case.lasercom.screens.video",
+    src: "/projects/lasercom/bot-poster.webp",
+    video: "/projects/lasercom/bot.mp4",
+  },
+  {
+    step: "visual.lasercom.2",
+    alt: "case.lasercom.screens.preview",
+    src: "/projects/lasercom/preview.webp",
+  },
+  {
+    step: "visual.lasercom.3",
+    alt: "case.lasercom.screens.published",
+    src: "/projects/lasercom/published.webp",
+  },
+]
+const media =
+  "aspect-[1206/2622] w-full rounded-[1.5rem] border border-border/50 bg-muted object-cover"
+---
+
+<figure class="flex flex-col gap-3">
+  <ol class="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:snap-none sm:overflow-visible sm:px-0">
+    {screens.map(({ step, alt, src, video }, i) => (
+      <li class="flex w-[62%] shrink-0 snap-center flex-col gap-3 sm:w-auto">
+        <p class="flex items-baseline gap-2 text-sm font-semibold">
+          <span class="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          {t(step)}
+        </p>
+        {video ? (
+          <video
+            src={video}
+            poster={src}
+            aria-label={t(alt)}
+            width="1206"
+            height="2622"
+            autoplay
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            preload="metadata"
+            class:list={[media, "pointer-events-none"]}
+          />
+        ) : (
+          <img
+            src={src}
+            alt={t(alt)}
+            width="1206"
+            height="2622"
+            loading="lazy"
+            decoding="async"
+            class={media}
+          />
+        )}
+      </li>
+    ))}
+  </ol>
+  <figcaption class="text-sm text-muted-foreground">
+    {t("visual.lasercom.caption")}
+  </figcaption>
+</figure>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+      document
+        .querySelectorAll("video[autoplay]")
+        .forEach((v) => (v as HTMLVideoElement).pause())
+  })
+</script>

@@ -5,6 +5,7 @@ export const site = {
       "We design and build websites, online stores and custom software for businesses all over Spain. Our own code, no templates, and direct contact with the developers.",
     "nav.projects": "Our projects",
     "nav.services": "Services",
+    "nav.guides": "Guides",
     "nav.about": "About us",
     "hero.badge": "Software & e-commerce studio",
     "hero.heading":
@@ -103,6 +104,7 @@ export const site = {
     "faq.price.q": "How much does a website cost?",
     "faq.price.a":
       "Every project is different, so we do not work with fixed rates. We talk to you, understand what you need and prepare a detailed, personalised quote, no strings attached.",
+    "faq.price.link": "What a website costs, explained in our guide",
     "faq.code.q": "Do you use WordPress or templates?",
     "faq.code.a":
       "No. We code every website from scratch, so it is faster, more secure and does not depend on plugins that need constant updates. And if you need it, you can still edit texts and images yourself.",
@@ -166,6 +168,7 @@ export const site = {
       "Diseñamos y programamos webs, tiendas online y software a medida para negocios de toda España. Código propio, sin plantillas, y trato directo con los desarrolladores.",
     "nav.projects": "Nuestros proyectos",
     "nav.services": "Servicios",
+    "nav.guides": "Guías",
     "nav.about": "Sobre nosotros",
     "hero.badge": "Estudio de software y e-commerce",
     "hero.heading": "Webs y tiendas online que traen clientes a tu negocio",
@@ -262,6 +265,7 @@ export const site = {
     "faq.price.q": "¿Cuánto cuesta una web?",
     "faq.price.a":
       "Cada proyecto es distinto, así que no trabajamos con tarifas cerradas. Hablamos contigo, entendemos lo que necesitas y te preparamos un presupuesto personalizado y detallado, sin compromiso.",
+    "faq.price.link": "Te explicamos de qué depende en nuestra guía",
     "faq.code.q": "¿Usáis WordPress o plantillas?",
     "faq.code.a":
       "No. Programamos cada web desde cero, así que es más rápida, más segura y no depende de plugins que hay que ir actualizando. Y aun así, si lo necesitas, podrás editar los textos y las imágenes tú mismo.",

@@ -1,0 +1,209 @@
+---
+import ContactSection from "@/components/custom/contact-section.astro"
+import PageHero from "@/components/custom/page-hero.astro"
+import WideSection from "@/components/custom/wide-section.astro"
+import FaqSection from "@/components/custom/faq-section.astro"
+import GuideLinks from "@/components/custom/guide-links.astro"
+import { BackToTop } from "@/components/custom/back-to-top"
+import SiteFooter from "@/components/custom/site-footer.astro"
+import GuideVisual from "@/components/custom/guide-visuals/guide-visual.astro"
+import { Card } from "@/components/ui/card"
+import { ArrowRight, Square } from "lucide-react"
+import { localizePath, useTranslations } from "@/i18n/utils"
+import { type Lang } from "@/i18n/ui"
+import { guideMeta, guidesPath, type Guide } from "@/lib/guides"
+import { pages } from "@/lib/pages"
+
+export interface Props {
+  lang: Lang
+  guide: Guide
+}
+
+const { lang, guide } = Astro.props
+const t = useTranslations(lang)
+const meta = guideMeta[guide]
+
+const updated = new Intl.DateTimeFormat(lang === "es" ? "es-ES" : "en-GB", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(new Date(meta.updated))
+
+// Each section's text splits into paragraphs on blank lines; a paragraph made
+// only of "- " lines is a list
+// Every guide has six sections and three questions
+const sections = ([1, 2, 3, 4, 5, 6] as const).map((n) => {
+  const text = t(`guide.${guide}.section.${n}.text`)
+  return {
+    n,
+    number: String(n).padStart(2, "0"),
+    visual: meta.visuals[n],
+    checklist: meta.checklists?.includes(n) ?? false,
+    id: `section-${n}`,
+    title: t(`guide.${guide}.section.${n}.title`),
+    blocks: text.split("\n\n").map((block) => {
+      const lines = block.split("\n")
+      return lines.every((line) => line.startsWith("- "))
+        ? { kind: "list" as const, items: lines.map((line) => line.slice(2)) }
+        : { kind: "text" as const, text: block }
+    }),
+  }
+})
+
+const faqs = ([1, 2, 3] as const).map((n) => ({
+  q: t(`guide.${guide}.faq.${n}.q`),
+  a: t(`guide.${guide}.faq.${n}.a`),
+}))
+
+const related = meta.related.map((path) => {
+  const page = pages[path]!
+  return {
+    label: t(page.title).replace(/ \| Kaizencode$/, ""),
+    href: localizePath(lang, path),
+  }
+})
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+}
+---
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(faqSchema)}
+/>
+<div class="relative mx-auto flex min-h-svh max-w-6xl flex-col px-6">
+  <main
+    id="main-content"
+    class="flex flex-1 flex-col gap-16 py-10 md:gap-24 md:py-16 [&_section[id]]:scroll-mt-24"
+  >
+    <PageHero
+      back={{
+        href: localizePath(lang, guidesPath),
+        label: t("guides.backToList"),
+      }}
+      badge={t("guides.guide")}
+      heading={t(`guide.${guide}.heading`)}
+      intro={t(`guide.${guide}.intro`)}
+    >
+      <p class="text-sm text-muted-foreground">
+        {t("guides.updated")}: <time datetime={meta.updated}>{updated}</time>
+      </p>
+    </PageHero>
+
+    <article class="ml-[calc(50%-50vw)] grid w-screen gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:gap-8 lg:px-16">
+      <nav
+        aria-labelledby="guide-toc"
+        class="self-start lg:sticky lg:top-24 lg:col-span-3"
+      >
+        <p
+          id="guide-toc"
+          class="font-mono text-xs tracking-widest text-muted-foreground uppercase"
+        >
+          {t("guides.toc")}
+        </p>
+        <ol class="mt-4 flex flex-col gap-2 border-l border-border pl-4 text-sm">
+          {sections.map(({ id, title, number }) => (
+            <li>
+              <a
+                href={`#${id}`}
+                class="flex gap-2 text-muted-foreground transition-colors hover:text-foreground pointer-coarse:py-1.5"
+              >
+                <span class="shrink-0 font-mono text-xs tabular-nums opacity-60">
+                  {number}
+                </span>
+                {title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="flex min-w-0 flex-col gap-16 lg:col-span-8">
+        <Card className="max-w-2xl gap-3 px-6 py-6">
+          <h2 class="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+            {t("guides.summary")}
+          </h2>
+          <p class="text-base sm:text-lg">{t(`guide.${guide}.summary`)}</p>
+        </Card>
+
+        {sections.map(({ id, number, title, blocks, visual, checklist }) => (
+          <section id={id} class="flex flex-col gap-4">
+            <h2 class="flex max-w-2xl items-baseline gap-3 text-2xl font-semibold tracking-tight text-balance lg:text-3xl">
+              <span class="shrink-0 font-mono text-sm font-normal text-muted-foreground tabular-nums">
+                {number}
+              </span>
+              {title}
+            </h2>
+            {blocks.map((block) =>
+              block.kind === "list" && checklist ? (
+                <Card className="max-w-2xl gap-0 px-5 py-2">
+                  <p class="sr-only">{t("guides.checklist")}</p>
+                  <ul>
+                    {block.items.map((item) => (
+                      <li class="flex gap-3 border-t border-border/50 py-3 text-base first:border-0 sm:text-lg">
+                        <Square
+                          className="mt-1 size-4 shrink-0 text-muted-foreground"
+                          aria-hidden="true"
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              ) : block.kind === "list" ? (
+                <ul class="flex max-w-2xl list-disc flex-col gap-2 pl-5 text-base text-foreground/80 marker:text-muted-foreground sm:text-lg">
+                  {block.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="max-w-2xl text-base text-foreground/80 sm:text-lg">
+                  {block.text}
+                </p>
+              )
+            )}
+            {visual && <GuideVisual lang={lang} visual={visual} />}
+          </section>
+        ))}
+      </div>
+    </article>
+
+    <FaqSection title={t("guides.faq.title")} faqs={faqs} />
+
+    <WideSection title={t("guides.related.title")}>
+      <ul class="border-b border-border">
+        {related.map(({ label, href }) => (
+          <li class="group relative flex items-center justify-between gap-6 border-t border-border py-5">
+            <a
+              href={href}
+              class="text-2xl font-semibold tracking-tight transition-[translate] duration-500 ease-out after:absolute after:inset-0 group-hover:translate-x-2 lg:text-3xl"
+            >
+              {label}
+            </a>
+            <ArrowRight className="size-5 shrink-0 text-muted-foreground" />
+          </li>
+        ))}
+      </ul>
+    </WideSection>
+
+    <GuideLinks lang={lang} title={t("guides.list.title")} exclude={guide} />
+
+    <ContactSection
+      lang={lang}
+      title="guides.cta.title"
+      text="guides.cta.text"
+      button="guides.cta.button"
+      subject="guides.cta.subject"
+    />
+
+    <SiteFooter lang={lang} />
+  </main>
+</div>
+<BackToTop client:idle label={t("a11y.top")} />

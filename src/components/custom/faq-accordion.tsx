@@ -1,5 +1,6 @@
 import * as React from "react"
 import { gsap } from "gsap"
+import { ArrowRight } from "lucide-react"
 import {
   Accordion,
   AccordionContent,
@@ -7,8 +8,15 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 
+export interface Faq {
+  q: string
+  a: string
+  // Optional "read more" link under the answer
+  link?: { href: string; label: string }
+}
+
 interface FaqAccordionProps {
-  faqs: { q: string; a: string }[]
+  faqs: Faq[]
 }
 
 // shadcn Accordion with GSAP opening and closing the panels. Panels are always
@@ -82,7 +90,7 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
       onValueChange={setOpen}
       className="rounded-none border-x-0 border-y border-border"
     >
-      {faqs.map(({ q, a }, i) => {
+      {faqs.map(({ q, a, link }, i) => {
         const value = `faq-${i}`
         return (
           <AccordionItem
@@ -101,6 +109,15 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
               className="max-w-3xl px-0 text-base text-muted-foreground lg:text-lg"
             >
               {a}
+              {link && (
+                <a
+                  href={link.href}
+                  className="mt-3 flex w-fit items-center gap-1.5 text-foreground underline-offset-4 hover:underline pointer-coarse:min-h-11"
+                >
+                  {link.label}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+              )}
             </AccordionContent>
           </AccordionItem>
         )

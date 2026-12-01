@@ -6,6 +6,7 @@ import WideSection from "@/components/custom/wide-section.astro"
 import FeatureRows from "@/components/custom/feature-rows.astro"
 import ProcessSteps from "@/components/custom/process-steps.astro"
 import FaqSection from "@/components/custom/faq-section.astro"
+import GuideLinks from "@/components/custom/guide-links.astro"
 import { BackToTop } from "@/components/custom/back-to-top"
 import AutomationFlow from "@/components/custom/automation-flow.astro"
 import SiteFooter from "@/components/custom/site-footer.astro"
@@ -137,6 +138,12 @@ const faqSchema = {
     />
 
     <FaqSection title={t("webdesign.faq.title")} faqs={faqs} />
+
+    <GuideLinks
+      lang={lang}
+      title={t("guides.list.short")}
+      only={["actualizar-web-desde-whatsapp", "como-salir-en-google-maps"]}
+    />
 
     <ContactSection
       lang={lang}

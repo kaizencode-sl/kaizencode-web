@@ -12,6 +12,8 @@ import { ThemeProvider } from "next-themes"
 import { ThemeTogglerButton } from "@/components/custom/theme-toggler-button"
 import { LanguageSelector } from "@/components/custom/language-selector"
 import { ui, defaultLang, type Lang } from "@/i18n/ui"
+import { localizePath } from "@/i18n/utils"
+import { guidesPath } from "@/lib/guides"
 
 interface HeaderProps {
   lang?: Lang
@@ -31,6 +33,7 @@ export function Header({ lang = defaultLang, path }: HeaderProps) {
   const navLinks = [
     { label: t("nav.projects"), href: `${homeHref}#projects` },
     { label: t("nav.services"), href: `${homeHref}#services` },
+    { label: t("nav.guides"), href: localizePath(lang, guidesPath) },
     { label: t("nav.about"), href: `${homeHref}#about` },
     { label: t("nav.contact"), href: `${homeHref}#contacto` },
   ]

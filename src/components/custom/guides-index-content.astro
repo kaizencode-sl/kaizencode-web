@@ -1,0 +1,43 @@
+---
+import ContactSection from "@/components/custom/contact-section.astro"
+import PageHero from "@/components/custom/page-hero.astro"
+import GuideLinks from "@/components/custom/guide-links.astro"
+import { BackToTop } from "@/components/custom/back-to-top"
+import SiteFooter from "@/components/custom/site-footer.astro"
+import { localizePath, useTranslations } from "@/i18n/utils"
+import { type Lang } from "@/i18n/ui"
+
+export interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+---
+
+<div class="relative mx-auto flex min-h-svh max-w-6xl flex-col px-6">
+  <main
+    id="main-content"
+    class="flex flex-1 flex-col gap-16 py-10 md:gap-24 md:py-16 [&_section[id]]:scroll-mt-24"
+  >
+    <PageHero
+      back={{ href: localizePath(lang, "/"), label: t("guides.back") }}
+      badge={t("guides.badge")}
+      heading={t("guides.heading")}
+      intro={t("guides.intro")}
+    />
+
+    <GuideLinks lang={lang} title={t("guides.list.title")} />
+
+    <ContactSection
+      lang={lang}
+      title="guides.cta.title"
+      text="guides.cta.text"
+      button="guides.cta.button"
+      subject="guides.cta.subject"
+    />
+
+    <SiteFooter lang={lang} />
+  </main>
+</div>
+<BackToTop client:idle label={t("a11y.top")} />

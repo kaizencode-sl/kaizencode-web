@@ -7,6 +7,7 @@ import FeatureRows from "@/components/custom/feature-rows.astro"
 import ProjectIndex from "@/components/custom/project-index.astro"
 import ProcessSteps from "@/components/custom/process-steps.astro"
 import FaqSection from "@/components/custom/faq-section.astro"
+import GuideLinks from "@/components/custom/guide-links.astro"
 import { BackToTop } from "@/components/custom/back-to-top"
 import SiteFooter from "@/components/custom/site-footer.astro"
 import { ExternalLink, MapPin, ArrowRight } from "lucide-react"
@@ -323,6 +324,8 @@ const faqSchema = {
         </ul>
       </WideSection>
     )}
+
+    {!city && <GuideLinks lang={lang} title={t("guides.list.short")} />}
 
     {otherLocations.length > 0 && (
       <WideSection title={t("city.others.title")}>
