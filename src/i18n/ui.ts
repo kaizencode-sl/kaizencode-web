@@ -6,6 +6,7 @@ import { caseStudy } from "./messages/case"
 import { demo } from "./messages/demo"
 import { sectorMessages } from "./messages/sectors"
 import { guideMessages } from "./messages/guides"
+import { legal } from "./messages/legal"
 
 export const languages = {
   en: "English",
@@ -27,6 +28,7 @@ export const ui = {
     ...demo.en,
     ...sectorMessages.en,
     ...guideMessages.en,
+    ...legal.en,
   },
   es: {
     ...site.es,
@@ -37,6 +39,7 @@ export const ui = {
     ...demo.es,
     ...sectorMessages.es,
     ...guideMessages.es,
+    ...legal.es,
   },
 } as const
 

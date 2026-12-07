@@ -4,6 +4,7 @@ import { localizePath, useTranslations as translator } from "@/i18n/utils"
 import { caseStudies } from "@/lib/case-studies"
 import { guidePath, guides, guidesPath } from "@/lib/guides"
 import { pages } from "@/lib/pages"
+import { company, companyAddress, email, whatsappDisplay } from "@/lib/contact"
 import { sectorPath, sectors } from "@/lib/sectors"
 import { cityPath, team } from "@/lib/team"
 
@@ -41,6 +42,11 @@ export const GET: APIRoute = ({ site }) => {
       "",
       ...Object.keys(caseStudies).map((slug) => page(`/proyectos/${slug}/`)),
       "",
+      "## Legal",
+      "",
+      page("/aviso-legal/"),
+      page("/privacidad/"),
+      "",
       `## ${en ? "Team" : "Equipo"}`,
       "",
       ...team.map(
@@ -65,7 +71,9 @@ export const GET: APIRoute = ({ site }) => {
     "Kaizencode es un estudio de software y e-commerce de España con tres socios desarrolladores en Cuenca, Valencia y Málaga. Hace webs, tiendas online (Shopify y a medida), apps para iPhone y automatizaciones con IA y n8n. Kaizencode is a Spanish software and e-commerce studio; the site is in Spanish and English.",
     "",
     "- Web: https://www.kaizencode.es/ (español), https://www.kaizencode.es/en/ (English)",
-    "- Email: contact@kaizencode.es",
+    `- Email: ${email}`,
+    `- WhatsApp: ${whatsappDisplay}`,
+    `- ${company.legalName}, NIF ${company.taxId}, ${companyAddress}`,
     "- Instagram: https://www.instagram.com/kaizencode/",
     "",
     "## Ciudades",

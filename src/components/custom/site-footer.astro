@@ -1,6 +1,5 @@
 ---
-import { DevelopedByKaizencode } from "@/components/ui/developed-by-kaizencode"
-import { useTranslations } from "@/i18n/utils"
+import { localizePath, useTranslations } from "@/i18n/utils"
 import type { Lang } from "@/i18n/ui"
 
 const { lang } = Astro.props as { lang: Lang }
@@ -11,5 +10,18 @@ const t = useTranslations(lang)
   <span class="text-sm">
     &copy; {new Date().getFullYear()} {t("footer.copyright")}
   </span>
-  <DevelopedByKaizencode lang={lang} />
+  <nav aria-label={t("footer.legal")} class="flex gap-4 text-sm">
+    <a
+      href={localizePath(lang, "/aviso-legal/")}
+      class="underline-offset-4 hover:text-foreground hover:underline pointer-coarse:py-2"
+    >
+      {t("footer.legal")}
+    </a>
+    <a
+      href={localizePath(lang, "/privacidad/")}
+      class="underline-offset-4 hover:text-foreground hover:underline pointer-coarse:py-2"
+    >
+      {t("footer.privacy")}
+    </a>
+  </nav>
 </footer>

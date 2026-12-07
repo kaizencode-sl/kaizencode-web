@@ -13,7 +13,9 @@ export type Page = {
   sector?: Sector
   guide?: Guide
   slug?: CaseStudySlug
+  legal?: LegalPage
 }
+export type LegalPage = "notice" | "privacy"
 export const pages: Record<string, Page> = {
   "/": { title: "site.title", description: "site.description" },
   "/diseno-web/": {
@@ -59,6 +61,16 @@ export const pages: Record<string, Page> = {
       },
     ])
   ),
+  "/aviso-legal/": {
+    title: "legal.notice.title",
+    description: "legal.notice.description",
+    legal: "notice",
+  },
+  "/privacidad/": {
+    title: "legal.privacy.title",
+    description: "legal.privacy.description",
+    legal: "privacy",
+  },
   ...Object.fromEntries(
     Object.entries(caseStudies).map(([slug, s]) => [
       `/proyectos/${slug}/`,

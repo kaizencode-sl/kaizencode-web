@@ -1,6 +1,6 @@
 import { toggleVariants } from "@/components/ui/toggle"
 import { languages, type Lang } from "@/i18n/ui"
-import { getAlternatePath, localizePath } from "@/i18n/utils"
+import { getAlternatePath } from "@/i18n/utils"
 import { cn } from "@/lib/utils"
 
 interface LanguageSelectorProps {
@@ -11,15 +11,18 @@ interface LanguageSelectorProps {
 // Real links, styled like shadcn's joined outline toggle group: switching
 // language is navigation, so it works without JS and opens in a new tab
 export function LanguageSelector({ currentLang, path }: LanguageSelectorProps) {
+  const links = (Object.entries(languages) as [Lang, string][]).map(
+    ([code, label]) => ({ code, label, href: getAlternatePath(path, code) })
+  )
+  // Spanish-only pages (the city landings) have nothing to switch to
+  if (links.some(({ href }) => href === null)) return null
+
   return (
     <div className="flex w-fit rounded-2xl">
-      {(Object.entries(languages) as [Lang, string][]).map(([code, label]) => (
+      {links.map(({ code, label, href }) => (
         <a
           key={code}
-          // Spanish-only city landings fall back to the generic web design page
-          href={
-            getAlternatePath(path, code) ?? localizePath(code, "/diseno-web/")
-          }
+          href={href ?? undefined}
           hrefLang={code}
           lang={code}
           aria-label={`${code.toUpperCase()} – ${label}`}

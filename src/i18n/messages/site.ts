@@ -2,7 +2,7 @@ export const site = {
   en: {
     "site.title": "Kaizencode: web design, online stores & software in Spain",
     "site.description":
-      "We design and build websites, online stores and custom software for businesses all over Spain. Our own code, no templates, and direct contact with the developers.",
+      "We design and build websites, online stores and custom software for businesses all over Spain. No templates, and you talk to the people who build it.",
     "nav.projects": "Our projects",
     "nav.services": "Services",
     "nav.guides": "Guides",
@@ -17,6 +17,8 @@ export const site = {
       "e-commerce solutions,custom software,modern and beautiful webs",
     "hero.carousel.suffix": "",
     "contact.description": "Send us an email at",
+    "contact.whatsapp.button": "Message us on WhatsApp",
+    "contact.whatsapp.message": "Hi, I'd like a quote for a project.",
     "section.projects.title": "What we have built",
     "section.services.title": "How we can help",
     "service.ecommerce.title": "Online stores",
@@ -49,7 +51,7 @@ export const site = {
     "about.member.omar": "Omar",
     "about.member.misha": "Misha",
     "about.member.jose": "José María",
-    "footer.copyright": "kaizencode",
+    "footer.copyright": "Kaizencode",
     "footer.developed.with": "Developed with",
     "footer.developed.by": "by",
     "nav.contact": "Contact",
@@ -165,7 +167,7 @@ export const site = {
   es: {
     "site.title": "Kaizencode: diseño web, tiendas online y software a medida",
     "site.description":
-      "Diseñamos y programamos webs, tiendas online y software a medida para negocios de toda España. Código propio, sin plantillas, y trato directo con los desarrolladores.",
+      "Diseñamos y programamos webs, tiendas online y software a medida para negocios de toda España. Sin plantillas y con trato directo con quien lo programa.",
     "nav.projects": "Nuestros proyectos",
     "nav.services": "Servicios",
     "nav.guides": "Guías",
@@ -179,6 +181,8 @@ export const site = {
       "soluciones e-commerce,software personalizado,webs modernas y atractivas",
     "hero.carousel.suffix": "",
     "contact.description": "Envíanos un correo a",
+    "contact.whatsapp.button": "Escríbenos por WhatsApp",
+    "contact.whatsapp.message": "Hola, me gustaría pedir presupuesto para un proyecto.",
     "section.projects.title": "Lo que hemos hecho",
     "section.services.title": "En qué te ayudamos",
     "service.ecommerce.title": "Tiendas online",
@@ -211,7 +215,7 @@ export const site = {
     "about.member.omar": "Omar",
     "about.member.misha": "Misha",
     "about.member.jose": "José María",
-    "footer.copyright": "kaizencode",
+    "footer.copyright": "Kaizencode",
     "footer.developed.with": "Desarrollado con",
     "footer.developed.by": "por",
     "nav.contact": "Contacto",

@@ -56,12 +56,12 @@ const media =
             aria-label={t(alt)}
             width="1206"
             height="2622"
-            autoplay
+            data-lazy-autoplay
             muted
             loop
             playsinline
             disablepictureinpicture
-            preload="metadata"
+            preload="none"
             class:list={[media, "pointer-events-none"]}
           />
         ) : (
@@ -83,10 +83,7 @@ const media =
   </figcaption>
 </figure>
 <script>
-  document.addEventListener("astro:page-load", () => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches)
-      document
-        .querySelectorAll("video[autoplay]")
-        .forEach((v) => (v as HTMLVideoElement).pause())
-  })
+  import { setupLazyVideos } from "@/lib/lazy-video"
+
+  document.addEventListener("astro:page-load", setupLazyVideos)
 </script>

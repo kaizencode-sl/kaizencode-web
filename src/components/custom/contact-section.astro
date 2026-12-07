@@ -1,8 +1,9 @@
 ---
 import { buttonVariants } from "@/components/ui/button"
-import { Mail } from "lucide-react"
+import { Mail, MessageCircle } from "lucide-react"
 import { useTranslations } from "@/i18n/utils"
 import { type Lang, type UiKey } from "@/i18n/ui"
+import { email, mailtoHref, whatsappHref } from "@/lib/contact"
 
 // The closing contact panel shared by every page, full-screen and inverted;
 // each page brings its own pitch and email subject
@@ -16,8 +17,8 @@ export interface Props {
 
 const { lang, title, text, button, subject } = Astro.props
 const t = useTranslations(lang)
-const email = "contact@kaizencode.es"
-const mailto = `mailto:${email}?subject=${encodeURIComponent(t(subject))}`
+const mailto = mailtoHref(t(subject))
+const whatsapp = whatsappHref(t("contact.whatsapp.message"))
 ---
 
 <section
@@ -33,17 +34,34 @@ const mailto = `mailto:${email}?subject=${encodeURIComponent(t(subject))}`
     </h2>
     <div class="flex flex-col items-start gap-6">
       <p class="max-w-2xl text-base text-background/75 sm:text-lg">{t(text)}</p>
-      <a
-        href={mailto}
-        class={buttonVariants({
-          size: "lg",
-          className:
-            "h-auto min-h-11 shrink bg-background px-6 py-2 whitespace-normal text-foreground hover:bg-background/80",
-        })}
-      >
-        <Mail className="size-4" />
-        {t(button)}
-      </a>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={mailto}
+          class={buttonVariants({
+            size: "lg",
+            className:
+              "h-auto min-h-11 shrink bg-background px-6 py-2 whitespace-normal text-foreground hover:bg-background/80",
+          })}
+        >
+          <Mail className="size-4" />
+          {t(button)}
+        </a>
+        <a
+          href={whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={buttonVariants({
+            variant: "outline",
+            size: "lg",
+            className:
+              "h-auto min-h-11 shrink border-background/40 bg-transparent px-6 py-2 whitespace-normal text-background hover:bg-background/10 hover:text-background dark:border-background/40 dark:bg-transparent dark:hover:bg-background/10",
+          })}
+        >
+          <MessageCircle className="size-4" />
+          {t("contact.whatsapp.button")}
+          <span class="sr-only">{" "}{t("a11y.newTab")}</span>
+        </a>
+      </div>
     </div>
     <div class="flex flex-col gap-2">
       <p class="text-sm text-background/75">{t("contact.description")}</p>

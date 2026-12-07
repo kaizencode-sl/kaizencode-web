@@ -1,0 +1,88 @@
+---
+import PageHero from "@/components/custom/page-hero.astro"
+import { BackToTop } from "@/components/custom/back-to-top"
+import SiteFooter from "@/components/custom/site-footer.astro"
+import { localizePath, useTranslations } from "@/i18n/utils"
+import { type Lang, type UiKey } from "@/i18n/ui"
+import { company, companyAddress, email } from "@/lib/contact"
+import type { LegalPage } from "@/lib/pages"
+
+export interface Props {
+  lang: Lang
+  page: LegalPage
+}
+
+const { lang, page } = Astro.props
+const t = useTranslations(lang)
+
+const sections = {
+  notice: ["owner", "use", "ip", "links", "liability", "law"],
+  privacy: [
+    "controller",
+    "data",
+    "purpose",
+    "retention",
+    "processors",
+    "cookies",
+    "rights",
+  ],
+}[page].map((id) => ({
+  id,
+  title: t(`legal.${page}.${id}.title` as UiKey),
+  body: t(`legal.${page}.${id}.body` as UiKey),
+}))
+
+// Company data comes from one place; the email becomes a link
+const fill = (text: string) =>
+  text
+    .replaceAll("{name}", company.legalName)
+    .replaceAll("{nif}", company.taxId)
+    .replaceAll("{address}", companyAddress)
+    .split(/(\{email\})/)
+---
+
+<div class="relative mx-auto flex min-h-svh max-w-6xl flex-col px-6">
+  <main
+    id="main-content"
+    class="flex flex-1 flex-col gap-16 py-10 md:gap-24 md:py-16"
+  >
+    <PageHero
+      back={{ href: localizePath(lang, "/"), label: t("legal.back") }}
+      badge={t("legal.badge")}
+      heading={t(`legal.${page}.heading`)}
+      intro={t(`legal.${page}.intro`)}
+    />
+
+    <article class="flex max-w-2xl flex-col gap-10">
+      {sections.map(({ id, title, body }) => (
+        <section id={id} class="flex flex-col gap-3">
+          <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">
+            {title}
+          </h2>
+          {body.split("\n\n").map((paragraph) => (
+            <p class="text-base text-muted-foreground">
+              {fill(paragraph).map((part) =>
+                part === "{email}" ? (
+                  <a
+                    href={`mailto:${email}`}
+                    class="text-foreground underline underline-offset-4"
+                  >
+                    {email}
+                  </a>
+                ) : (
+                  part
+                )
+              )}
+            </p>
+          ))}
+        </section>
+      ))}
+      <p class="font-mono text-xs text-muted-foreground">
+        {t("legal.updated")}
+      </p>
+    </article>
+
+    <SiteFooter lang={lang} />
+  </main>
+</div>
+<BackToTop client:idle label={t("a11y.top")} />
