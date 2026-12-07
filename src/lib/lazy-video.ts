@@ -3,7 +3,7 @@
 // reduced motion they never start, so the poster stays
 export function setupLazyVideos() {
   const videos = document.querySelectorAll<HTMLVideoElement>(
-    "video[data-lazy-autoplay]:not([data-lazy-bound])",
+    "video[data-lazy-autoplay]:not([data-lazy-bound])"
   )
   if (!videos.length) return
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -16,7 +16,7 @@ export function setupLazyVideos() {
         else video.pause()
       }
     },
-    { rootMargin: "200px 0px" },
+    { rootMargin: "200px 0px" }
   )
   videos.forEach((video) => {
     // Several components may call this on the same page

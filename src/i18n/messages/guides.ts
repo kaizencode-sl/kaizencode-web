@@ -284,8 +284,7 @@ export const guideMessages = {
     "guides.checklist": "Checklist",
   },
   es: {
-    "guides.title":
-      "Guías para negocios: web, Google y automatización",
+    "guides.title": "Guías para negocios: web, Google y automatización",
     "guides.description":
       "Guías sin jerga para negocios: cuánto cuesta una web, cómo salir en Google Maps, la ley de accesibilidad y cómo actualizar tu web desde WhatsApp.",
     "guides.heading": "Guías para tu negocio",

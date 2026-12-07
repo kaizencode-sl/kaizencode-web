@@ -182,7 +182,8 @@ export const site = {
     "hero.carousel.suffix": "",
     "contact.description": "Envíanos un correo a",
     "contact.whatsapp.button": "Escríbenos por WhatsApp",
-    "contact.whatsapp.message": "Hola, me gustaría pedir presupuesto para un proyecto.",
+    "contact.whatsapp.message":
+      "Hola, me gustaría pedir presupuesto para un proyecto.",
     "section.projects.title": "Lo que hemos hecho",
     "section.services.title": "En qué te ayudamos",
     "service.ecommerce.title": "Tiendas online",
