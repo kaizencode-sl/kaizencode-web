@@ -1,5 +1,4 @@
 ---
-import { DevelopedByKaizencode } from "@/components/ui/developed-by-kaizencode"
 import { useTranslations } from "@/i18n/utils"
 import type { Lang } from "@/i18n/ui"
 
@@ -11,5 +10,4 @@ const t = useTranslations(lang)
   <span class="text-sm">
     &copy; {new Date().getFullYear()} {t("footer.copyright")}
   </span>
-  <DevelopedByKaizencode lang={lang} />
 </footer>
