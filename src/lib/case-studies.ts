@@ -35,6 +35,15 @@ export interface CaseStudy {
   demo?: boolean
   // Optional links to the service pages this case study illustrates
   services?: { href: string; label: UiKey }[]
+  // A real client review, quoted as published. `original` is the language it
+  // was written in, so other languages say the quote is a translation
+  testimonial?: {
+    quote: UiKey
+    author: string
+    original: "en" | "es"
+    rating: number
+    source: UiKey
+  }
 }
 
 // Case study pages live at /proyectos/<slug>/ (English: /en/projects/<slug>/)
@@ -214,6 +223,13 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
       { href: "/diseno-web/", label: "case.webdesign.link" },
       { href: "/automatizacion-ia/", label: "case.automation.link" },
     ],
+    testimonial: {
+      quote: "case.lasercom.testimonial",
+      author: "Vicente Jose Codosero",
+      original: "es",
+      rating: 5,
+      source: "case.testimonial.google",
+    },
   },
   albinana: {
     name: "project.albinana",

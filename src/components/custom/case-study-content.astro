@@ -13,6 +13,7 @@ import {
   Check,
   ExternalLink,
   MousePointerClick,
+  Star,
 } from "lucide-react"
 import { localizePath, useTranslations } from "@/i18n/utils"
 import { type Lang } from "@/i18n/ui"
@@ -47,6 +48,7 @@ const imageAlt = study.imageAlt
   ? t(study.imageAlt)
   : `${t("project.image.alt")} ${name}`
 const screens = study.screens
+const testimonial = study.testimonial
 ---
 
 <div class="relative mx-auto flex min-h-svh max-w-6xl flex-col px-6">
@@ -230,6 +232,35 @@ const screens = study.screens
             </li>
           ))}
         </ul>
+        {testimonial && (
+          <figure class="flex flex-col gap-5 border-l-2 border-foreground/20 pl-6">
+            <div
+              role="img"
+              aria-label={t("case.testimonial.rating").replace(
+                "{rating}",
+                String(testimonial.rating)
+              )}
+              class="flex gap-1"
+            >
+              {Array.from({ length: testimonial.rating }, () => (
+                <Star className="size-4 fill-current" aria-hidden="true" />
+              ))}
+            </div>
+            <blockquote class="text-2xl leading-snug font-medium tracking-tight text-balance sm:text-3xl">
+              <p>“{t(testimonial.quote)}”</p>
+            </blockquote>
+            <figcaption class="flex flex-col gap-1 text-sm">
+              <span class="font-semibold">
+                {testimonial.author} · {name}
+              </span>
+              <span class="text-muted-foreground">
+                {t(testimonial.source)}
+                {testimonial.original !== lang &&
+                  ` · ${t("case.testimonial.translated")}`}
+              </span>
+            </figcaption>
+          </figure>
+        )}
       </div>
     </SplitSection>
 

@@ -10,6 +10,9 @@ export const caseStudy = {
     "case.challenge.title": "The challenge",
     "case.work.title": "What we do",
     "case.value.title": "What it brings",
+    "case.testimonial.google": "Google review",
+    "case.testimonial.translated": "Translated from Spanish",
+    "case.testimonial.rating": "Rated {rating} out of 5",
     "case.visit": "Visit the online store",
     "case.cta.title": "Got a platform that needs a team to look after it?",
     "case.cta.text":
@@ -96,6 +99,8 @@ export const caseStudy = {
       "The pages that brought customers from Google are still there, now with more content.",
     "case.lasercom.value.4":
       "New work, opening hours and Google posts go up from WhatsApp, with no one in between.",
+    "case.lasercom.testimonial":
+      "They're super professional. They built my company's website, it turned out spectacular, and visits are growing day by day.",
     "case.agora.title":
       "AI-generated study materials for an academy: Ágora Academy",
     "case.agora.description":
@@ -249,6 +254,9 @@ export const caseStudy = {
     "case.challenge.title": "El reto",
     "case.work.title": "Qué hacemos",
     "case.value.title": "Qué aporta",
+    "case.testimonial.google": "Reseña en Google",
+    "case.testimonial.translated": "Traducido del español",
+    "case.testimonial.rating": "Valoración: {rating} de 5",
     "case.visit": "Ver la tienda online",
     "case.cta.title":
       "¿Tienes una plataforma que necesita un equipo que la cuide?",
@@ -338,6 +346,8 @@ export const caseStudy = {
       "Las páginas que traían clientes desde Google siguen ahí, ahora con más contenido.",
     "case.lasercom.value.4":
       "Los trabajos nuevos, los horarios y las publicaciones en Google se suben desde WhatsApp, sin intermediarios.",
+    "case.lasercom.testimonial":
+      "Son súper profesionales, han preparado la web de mi empresa y ha quedado espectacular, y las visitas crecen día a día.",
     "case.agora.title":
       "Material didáctico con IA para una academia: Academia Ágora",
     "case.agora.description":
