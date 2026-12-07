@@ -19,6 +19,8 @@ const englishSlugs: [string, string][] = [
   ["/diseno-web/", "/web-design/"],
   ["/automatizacion-ia/", "/ai-automation/"],
   ["/tiendas-online/", "/online-stores/"],
+  ["/aviso-legal/", "/legal-notice/"],
+  ["/privacidad/", "/privacy/"],
 ]
 
 export function getLangFromUrl(url: URL): Lang {

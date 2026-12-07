@@ -9,6 +9,7 @@ import EcommerceContent from "@/components/custom/ecommerce-content.astro"
 import CaseStudyContent from "@/components/custom/case-study-content.astro"
 import GuideContent from "@/components/custom/guide-content.astro"
 import GuidesIndexContent from "@/components/custom/guides-index-content.astro"
+import LegalContent from "@/components/custom/legal-content.astro"
 import { languages, type Lang, type UiKey } from "@/i18n/ui"
 import { localizePath, useTranslations } from "@/i18n/utils"
 import { caseStudies } from "@/lib/case-studies"
@@ -57,7 +58,9 @@ const crumbName = page.city
     ? t(`sector.${page.sector}.label`)
     : caseStudy
       ? t(caseStudy.name)
-      : service && t(service.name)
+      : page.legal
+        ? t(`legal.${page.legal}.heading`)
+        : service && t(service.name)
 const homeCrumb = {
   name: t("breadcrumb.home"),
   url: `${site}${localizePath(lang, "/")}`,
@@ -157,6 +160,7 @@ if (caseStudy) {
   {page.sector && <SectorContent lang={lang} sector={page.sector} />}
   {page.guide && <GuideContent lang={lang} guide={page.guide} />}
   {path === guidesPath && <GuidesIndexContent lang={lang} />}
+  {page.legal && <LegalContent lang={lang} page={page.legal} />}
   {path === "/" && <HomeContent lang={lang} />}
   {path === "/diseno-web/" && <WebDesignContent lang={lang} />}
   {path === "/automatizacion-ia/" && <AutomationContent lang={lang} />}

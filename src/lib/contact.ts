@@ -1,0 +1,27 @@
+// How to reach us and who runs the site: one place for the email, the
+// WhatsApp number and the company's legal data (LSSI art. 10)
+export const email = "contact@kaizencode.es"
+
+// International format without "+" or spaces, as wa.me expects it
+const whatsappNumber = "34622233684"
+export const whatsappDisplay = "+34 622 23 36 84"
+
+export const company = {
+  legalName: "Kaizencode S.L.",
+  taxId: "B70792932",
+  street: "Calle Hermanos Becerril 36, 3.º D",
+  postalCode: "16004",
+  locality: "Cuenca",
+  region: "Castilla-La Mancha",
+} as const
+
+export const companyAddress = `${company.street}, ${company.postalCode} ${company.locality}`
+
+export function mailtoHref(subject: string) {
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}`
+}
+
+// Opens a chat with the message already typed, so the visitor only taps send
+export function whatsappHref(message: string) {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+}
