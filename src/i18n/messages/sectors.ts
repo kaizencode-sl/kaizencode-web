@@ -55,7 +55,7 @@ export const sectorMessages = {
     "sector.academias.title":
       "Web design for academies and training centres | Kaizencode",
     "sector.academias.description":
-      "Custom websites for academies, language schools and training centres: built to rank first on Google, explain courses clearly and turn visits into enrolments.",
+      "Custom websites for academies, language schools and training centres: built to rank first on Google, explain courses and turn visits into enrolments.",
     "sector.academias.heading": "Web design for academies and training centres",
     "sector.academias.intro":
       "Parents and students choose an academy after comparing a few results on Google. We build clear, fast websites that rank locally, explain your courses and levels without clutter, and make it easy to ask for a place. For Ágora Academy in Cuenca we built both the website that ranks first on Google for maths academies and the iOS app they use to manage students and accounting every day.",
@@ -95,7 +95,7 @@ export const sectorMessages = {
     "sector.farmacias.title":
       "Web design for pharmacies and orthopaedics | Kaizencode",
     "sector.farmacias.description":
-      "Custom websites for pharmacies, orthopaedics and healthcare businesses: clear services, opening hours, bilingual support, local SEO and effortless content updates.",
+      "Custom websites for pharmacies, orthopaedics and healthcare businesses: clear services, opening hours, two languages, local SEO and easy updates.",
     "sector.farmacias.heading": "Web design for pharmacies and healthcare",
     "sector.farmacias.intro":
       "Patients looking for a pharmacy, orthopaedic specialist or clinic need clear information and immediate trust: services, opening hours, location and how to ask a question. We build clean, accessible websites that rank locally and stay up to date without taking time away from your team — like we did for Farmacia Ortopedia Albiñana in Bétera, where they can publish updates straight from Telegram or email.",
@@ -133,9 +133,9 @@ export const sectorMessages = {
     "sector.talleres.summary":
       "Technical services explained clearly, quote requests, SEO migrations and easy photo updates.",
     "sector.talleres.title":
-      "Web design for workshops and industrial businesses | Kaizencode",
+      "Web design for workshops and industry | Kaizencode",
     "sector.talleres.description":
-      "Custom websites for workshops, manufacturers and industrial services: clear service pages, quote requests, SEO-safe redesigns and effortless project galleries.",
+      "Custom websites for workshops, manufacturers and industry: clear service pages, quote requests, SEO-safe redesigns and easy project galleries.",
     "sector.talleres.heading":
       "Web design for workshops and industrial businesses",
     "sector.talleres.intro":
@@ -187,7 +187,7 @@ export const sectorMessages = {
     "sector.restaurantes.title":
       "Diseño web para bares y restaurantes | Kaizencode",
     "sector.restaurantes.description":
-      "Páginas web a medida para bares, cafeterías y restaurantes: carta móvil sin PDFs ilegibles, horarios, visibilidad en Google Maps y versión en varios idiomas.",
+      "Webs a medida para bares, cafeterías y restaurantes: carta móvil sin PDFs ilegibles, horarios, visibilidad en Google Maps y versión en varios idiomas.",
     "sector.restaurantes.heading": "Diseño web para bares y restaurantes",
     "sector.restaurantes.intro":
       "Cuando alguien busca tu bar o restaurante desde el móvil quiere tres cosas en cinco segundos: la carta, el horario y cómo llegar. Programamos webs rápidas, a medida y sin plantillas ni PDFs pesados, pensadas para aparecer en Google y funcionar igual de bien en español y en inglés — como hicimos con Taberna Jovi, bar de copas en el casco antiguo de Cuenca desde 1977.",
@@ -228,9 +228,9 @@ export const sectorMessages = {
     "sector.academias.summary":
       "Cursos claros, horarios, posicionamiento en Google y herramientas a medida para academias.",
     "sector.academias.title":
-      "Diseño web para academias y centros de formación | Kaizencode",
+      "Diseño web para academias y centros de formación",
     "sector.academias.description":
-      "Páginas web a medida para academias, escuelas de idiomas y centros de formación: diseñadas para salir primero en Google, explicar tus cursos y conseguir más alumnos.",
+      "Webs a medida para academias, escuelas de idiomas y centros de formación: pensadas para salir primero en Google, explicar tus cursos y captar alumnos.",
     "sector.academias.heading":
       "Diseño web para academias y centros de formación",
     "sector.academias.intro":
@@ -271,7 +271,7 @@ export const sectorMessages = {
     "sector.farmacias.title":
       "Diseño web para farmacias y ortopedias | Kaizencode",
     "sector.farmacias.description":
-      "Páginas web a medida para farmacias, ortopedias y centros de salud: servicios claros, horarios, varios idiomas, SEO local y actualizaciones sin perder tiempo.",
+      "Webs a medida para farmacias, ortopedias y centros de salud: servicios claros, horarios, varios idiomas, SEO local y actualizaciones sin perder tiempo.",
     "sector.farmacias.heading": "Diseño web para farmacias y ortopedias",
     "sector.farmacias.intro":
       "Quien busca una farmacia, una ortopedia o una clínica necesita información clara y confianza inmediata: servicios, horarios, ubicación y cómo consultar una duda. Programamos webs limpias y accesibles que posicionan en tu zona y se mantienen al día sin quitar tiempo al equipo — como en Farmacia Ortopedia Albiñana en Bétera, donde publican avisos y consejos directamente desde Telegram o correo.",
@@ -311,9 +311,9 @@ export const sectorMessages = {
     "sector.talleres.summary":
       "Servicios técnicos claros, solicitudes de presupuesto, migraciones SEO y galerías desde el móvil.",
     "sector.talleres.title":
-      "Diseño web para talleres y empresas industriales | Kaizencode",
+      "Diseño web para talleres e industria | Kaizencode",
     "sector.talleres.description":
-      "Páginas web a medida para talleres, fabricantes y servicios industriales: servicios claros, petición de presupuestos, rediseños sin perder SEO y galería de trabajos reales.",
+      "Webs a medida para talleres, fabricantes e industria: servicios claros, petición de presupuestos, rediseños sin perder SEO y galería de trabajos reales.",
     "sector.talleres.heading":
       "Diseño web para talleres y empresas industriales",
     "sector.talleres.intro":

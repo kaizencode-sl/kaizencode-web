@@ -2,7 +2,7 @@ export const ecommerce = {
   en: {
     "ecommerce.title": "Shopify store development | Kaizencode",
     "ecommerce.description":
-      "We build and customise Shopify stores: setup, custom themes, apps and integrations, and migration from your current platform. Backed by enterprise e-commerce experience.",
+      "We build and customise Shopify stores: custom themes, apps, integrations and migration from your current platform, with enterprise e-commerce experience.",
     "ecommerce.badge": "Online stores · Shopify",
     "ecommerce.heading":
       "Your Shopify store, built by people who know e-commerce",
@@ -54,7 +54,7 @@ export const ecommerce = {
   es: {
     "ecommerce.title": "Desarrollo de tiendas Shopify | Kaizencode",
     "ecommerce.description":
-      "Creamos y personalizamos tiendas Shopify: temas a medida, apps, integraciones y migración desde tu plataforma actual, con experiencia en e-commerce de empresa.",
+      "Creamos y personalizamos tiendas Shopify: temas a medida, apps, integraciones y migración desde tu plataforma actual, con experiencia en e-commerce.",
     "ecommerce.badge": "Tiendas online · Shopify",
     "ecommerce.heading":
       "Tu tienda en Shopify, hecha por quien conoce el e-commerce",

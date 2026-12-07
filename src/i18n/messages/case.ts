@@ -21,7 +21,7 @@ export const caseStudy = {
     "case.results.title": "Results",
     "case.jovi.title": "Web design for a cocktail bar in Cuenca: Taberna Jovi",
     "case.jovi.description":
-      "Redesign and development of the website of Taberna Jovi, a cocktail bar in Cuenca’s old town since 1977: a new image, an up-to-date menu and better Google rankings.",
+      "New website for Taberna Jovi, a cocktail bar in Cuenca’s old town since 1977: a new image, an up-to-date menu and better Google rankings.",
     "case.jovi.heading": "A new website for a historic cocktail bar in Cuenca",
     "case.jovi.intro":
       "Taberna Jovi is a British-style pub in the old town of Cuenca, open since 1977 and known for its classic cocktails. We designed and built its new website, and we’ve been working with them for years.",
@@ -55,7 +55,7 @@ export const caseStudy = {
     "case.lasercom.title":
       "Web design for a laser workshop in Valencia: Lasercom",
     "case.lasercom.description":
-      "New website for Lasercom, a laser workshop in Riba-roja de Túria (Valencia): a design of its own, quotes over WhatsApp and a bot that publishes new work from a photo.",
+      "New website for Lasercom, a laser workshop in Riba-roja de Túria (Valencia): its own design, WhatsApp quotes and a bot that posts new work from a photo.",
     "case.lasercom.heading": "A new website for a laser workshop in Valencia",
     "case.lasercom.intro":
       "Lasercom has been cutting, engraving and marking with laser in Riba-roja de Túria (Valencia) since 2007, for both individuals and industry. We designed and built its new website, moved it to its own domain, lasercom.es, and built a WhatsApp bot so the workshop can update it with a photo.",
@@ -99,7 +99,7 @@ export const caseStudy = {
     "case.agora.title":
       "AI-generated study materials for an academy: Ágora Academy",
     "case.agora.description":
-      "Website with online resources and an AI workflow for Ágora Academy in Cuenca: notes, exercises and exams are generated automatically, on the website and as PDFs.",
+      "Website with online resources and an AI workflow for Ágora Academy in Cuenca: notes, exercises and exams generated automatically, online and as PDFs.",
     "case.agora.heading": "Notes, exercises and exams that write themselves",
     "case.agora.intro":
       "For Ágora Academy, a maths academy in Cuenca, we built a website with online resources for its students and an automated process that creates the content: the academy describes what it needs and for which level, and the materials appear on the website and as PDFs.",
@@ -132,7 +132,7 @@ export const caseStudy = {
     "case.albinana.title":
       "n8n automation for a pharmacy website: Farmacia Albiñana",
     "case.albinana.description":
-      "Website and n8n automation for Farmacia Albiñana in Bétera (Valencia): the pharmacy publishes blog posts and offers by sending a Telegram message or an email.",
+      "Website and n8n automation for Farmacia Albiñana in Bétera (Valencia): the pharmacy publishes posts and offers with a Telegram message or an email.",
     "case.albinana.heading":
       "A website that updates itself with a Telegram message or an email",
     "case.albinana.intro":
@@ -297,7 +297,7 @@ export const caseStudy = {
     "case.lasercom.title":
       "Diseño web para un taller láser en Valencia: caso Lasercom",
     "case.lasercom.description":
-      "Nueva web para Lasercom, taller láser en Riba-roja de Túria (Valencia): diseño propio, presupuestos por WhatsApp y un bot que publica trabajos nuevos con una foto.",
+      "Nueva web para Lasercom, taller láser en Riba-roja de Túria (Valencia): diseño propio, presupuestos por WhatsApp y un bot que publica con una foto.",
     "case.lasercom.heading": "Nueva web para un taller láser en Valencia",
     "case.lasercom.intro":
       "Lasercom corta, graba y marca con láser en Riba-roja de Túria (Valencia) desde 2007, tanto para particulares como para la industria. Diseñamos y desarrollamos su nueva web, la llevamos a su propio dominio, lasercom.es, y creamos un bot de WhatsApp para que el taller la actualice con una foto.",
@@ -341,7 +341,7 @@ export const caseStudy = {
     "case.agora.title":
       "Material didáctico con IA para una academia: Academia Ágora",
     "case.agora.description":
-      "Web con recursos online y un proceso con IA para la Academia Ágora de Cuenca: apuntes, ejercicios y exámenes se generan automáticamente, en la web y en PDF.",
+      "Web con recursos online y un proceso con IA para la Academia Ágora de Cuenca: apuntes, ejercicios y exámenes generados automáticamente, en la web y en PDF.",
     "case.agora.heading":
       "Apuntes, ejercicios y exámenes que se escriben solos",
     "case.agora.intro":

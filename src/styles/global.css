@@ -182,9 +182,11 @@
   .js [data-stagger] > * {
     opacity: 0;
   }
+  /* Short on purpose: Chrome counts a faded-in text block as painted only
+     when its fade ends, so this timing is part of the hero's LCP */
   .hero-in {
-    animation: hero-in 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
-    animation-delay: calc(var(--intro-delay, 0s) + 0.1s + var(--i, 0) * 0.09s);
+    animation: hero-in 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+    animation-delay: calc(var(--intro-delay, 0s) + 0.05s + var(--i, 0) * 0.06s);
   }
 }
 

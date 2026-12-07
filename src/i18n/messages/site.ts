@@ -2,7 +2,7 @@ export const site = {
   en: {
     "site.title": "Kaizencode: web design, online stores & software in Spain",
     "site.description":
-      "We design and build websites, online stores and custom software for businesses all over Spain. Our own code, no templates, and direct contact with the developers.",
+      "We design and build websites, online stores and custom software for businesses all over Spain. No templates, and you talk to the people who build it.",
     "nav.projects": "Our projects",
     "nav.services": "Services",
     "nav.guides": "Guides",
@@ -165,7 +165,7 @@ export const site = {
   es: {
     "site.title": "Kaizencode: diseño web, tiendas online y software a medida",
     "site.description":
-      "Diseñamos y programamos webs, tiendas online y software a medida para negocios de toda España. Código propio, sin plantillas, y trato directo con los desarrolladores.",
+      "Diseñamos y programamos webs, tiendas online y software a medida para negocios de toda España. Sin plantillas y con trato directo con quien lo programa.",
     "nav.projects": "Nuestros proyectos",
     "nav.services": "Servicios",
     "nav.guides": "Guías",

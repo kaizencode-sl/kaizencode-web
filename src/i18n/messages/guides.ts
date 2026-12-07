@@ -3,9 +3,9 @@
 export const guideMessages = {
   en: {
     "guides.title":
-      "Guides for businesses: websites, Google and automation | Kaizencode",
+      "Business guides: websites, Google, automation | Kaizencode",
     "guides.description":
-      "Plain, practical guides for business owners: what a website costs, how to show up on Google Maps, the accessibility law and how to update your website from WhatsApp.",
+      "Plain guides for business owners: what a website costs, how to show up on Google Maps, the accessibility law and updating your website from WhatsApp.",
     "guides.heading": "Guides for your business",
     "guides.intro":
       "What clients ask us before building their website, explained clearly and without jargon, with examples from real projects.",
@@ -125,7 +125,7 @@ export const guideMessages = {
     // Accessibility law
     "guide.ley-accesibilidad-web.label": "The web accessibility law",
     "guide.ley-accesibilidad-web.title":
-      "Web accessibility law: which businesses it affects | Kaizencode",
+      "Web accessibility law: who it affects | Kaizencode",
     "guide.ley-accesibilidad-web.description":
       "What the European Accessibility Act requires since 28 June 2025, which businesses must comply, which are exempt and how to make your website accessible.",
     "guide.ley-accesibilidad-web.heading":
@@ -171,9 +171,9 @@ export const guideMessages = {
     "guide.actualizar-web-desde-whatsapp.label":
       "Updating your website from WhatsApp",
     "guide.actualizar-web-desde-whatsapp.title":
-      "How to update your website from WhatsApp or Telegram | Kaizencode",
+      "Update your website from WhatsApp or Telegram | Kaizencode",
     "guide.actualizar-web-desde-whatsapp.description":
-      "Publish work, offers and opening hours on your website by sending a message or a photo over WhatsApp, Telegram or email. How it works, what can be automated and real cases.",
+      "Publish work, offers and opening hours on your website with a message or a photo over WhatsApp, Telegram or email. How it works and real cases.",
     "guide.actualizar-web-desde-whatsapp.heading":
       "How to update your website from WhatsApp or Telegram",
     "guide.actualizar-web-desde-whatsapp.intro":
@@ -285,9 +285,9 @@ export const guideMessages = {
   },
   es: {
     "guides.title":
-      "Guías para negocios: web, Google y automatización | Kaizencode",
+      "Guías para negocios: web, Google y automatización",
     "guides.description":
-      "Guías prácticas y sin jerga para negocios: cuánto cuesta una web, cómo salir en Google Maps, la ley de accesibilidad y cómo actualizar tu web desde WhatsApp.",
+      "Guías sin jerga para negocios: cuánto cuesta una web, cómo salir en Google Maps, la ley de accesibilidad y cómo actualizar tu web desde WhatsApp.",
     "guides.heading": "Guías para tu negocio",
     "guides.intro":
       "Lo que nos preguntan los clientes antes de hacer su web, explicado claro y sin jerga, con ejemplos de proyectos reales.",
@@ -362,7 +362,7 @@ export const guideMessages = {
     "guide.como-salir-en-google-maps.title":
       "Cómo salir en Google Maps con tu negocio | Kaizencode",
     "guide.como-salir-en-google-maps.description":
-      "Paso a paso para crear y verificar tu Perfil de Empresa de Google, completar la ficha, conseguir reseñas y que tu web te ayude a salir más arriba en Google Maps.",
+      "Paso a paso para crear y verificar tu Perfil de Empresa de Google, completar la ficha, conseguir reseñas y que tu web te ayude a subir en Google Maps.",
     "guide.como-salir-en-google-maps.heading":
       "Cómo salir en Google Maps con tu negocio",
     "guide.como-salir-en-google-maps.intro":
@@ -451,9 +451,9 @@ export const guideMessages = {
     "guide.actualizar-web-desde-whatsapp.label":
       "Actualizar tu web desde WhatsApp",
     "guide.actualizar-web-desde-whatsapp.title":
-      "Cómo actualizar tu web desde WhatsApp o Telegram | Kaizencode",
+      "Actualiza tu web desde WhatsApp o Telegram | Kaizencode",
     "guide.actualizar-web-desde-whatsapp.description":
-      "Publica trabajos, ofertas y horarios en tu web mandando un mensaje o una foto por WhatsApp, Telegram o correo. Cómo funciona, qué se puede automatizar y casos reales.",
+      "Publica trabajos, ofertas y horarios en tu web con un mensaje o una foto por WhatsApp, Telegram o correo. Cómo funciona, qué se automatiza y casos reales.",
     "guide.actualizar-web-desde-whatsapp.heading":
       "Cómo actualizar tu web desde WhatsApp o Telegram",
     "guide.actualizar-web-desde-whatsapp.intro":
