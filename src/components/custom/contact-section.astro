@@ -1,9 +1,14 @@
 ---
 import { buttonVariants } from "@/components/ui/button"
-import { Mail, MessageCircle } from "lucide-react"
+import { Mail, MessageCircle, Send } from "lucide-react"
 import { useTranslations } from "@/i18n/utils"
 import { type Lang, type UiKey } from "@/i18n/ui"
-import { email, mailtoHref, whatsappHref } from "@/lib/contact"
+import {
+  email,
+  instagramMessageUrl,
+  mailtoHref,
+  whatsappHref,
+} from "@/lib/contact"
 
 // The closing contact panel shared by every page, full-screen and inverted;
 // each page brings its own pitch and email subject
@@ -59,6 +64,21 @@ const whatsapp = whatsappHref(t("contact.whatsapp.message"))
         >
           <MessageCircle className="size-4" />
           {t("contact.whatsapp.button")}
+          <span class="sr-only"> {t("a11y.newTab")}</span>
+        </a>
+        <a
+          href={instagramMessageUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={buttonVariants({
+            variant: "outline",
+            size: "lg",
+            className:
+              "h-auto min-h-11 shrink border-background/40 bg-transparent px-6 py-2 whitespace-normal text-background hover:bg-background/10 hover:text-background dark:border-background/40 dark:bg-transparent dark:hover:bg-background/10",
+          })}
+        >
+          <Send className="size-4" />
+          {t("contact.instagram.button")}
           <span class="sr-only"> {t("a11y.newTab")}</span>
         </a>
       </div>

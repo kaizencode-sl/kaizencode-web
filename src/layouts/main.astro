@@ -4,7 +4,7 @@ import { ClientRouter } from "astro:transitions"
 import { ui, languages, defaultLang, type Lang } from "@/i18n/ui"
 import { getAlternatePath } from "@/i18n/utils"
 import { cities, cityRegions, team } from "@/lib/team"
-import { company, email } from "@/lib/contact"
+import { company, email, instagramUrl } from "@/lib/contact"
 import { Header } from "@/components/custom/header"
 import { GravityStarsBackground } from "@/components/animate-ui/components/backgrounds/gravity-stars"
 
@@ -104,7 +104,7 @@ const structuredData = {
       ],
       knowsLanguage: ["es", "en"],
       sameAs: [
-        "https://www.instagram.com/kaizencode/",
+        instagramUrl,
         "https://www.google.com/maps?cid=18208347427046395086",
       ],
       founder: team.map(({ nameKey, linkedin }) => ({

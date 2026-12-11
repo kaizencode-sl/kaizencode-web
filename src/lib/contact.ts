@@ -1,10 +1,14 @@
 // How to reach us and who runs the site: one place for the email, the
-// WhatsApp number and the company's legal data (LSSI art. 10)
+// WhatsApp number, the Instagram profile and the company's legal data (LSSI art. 10)
 export const email = "contact@kaizencode.es"
 
 // International format without "+" or spaces, as wa.me expects it
 const whatsappNumber = "34622233684"
 export const whatsappDisplay = "+34 622 23 36 84"
+
+export const instagramUrl = "https://www.instagram.com/kaizencode/"
+// Opens a direct message to the profile instead of the profile itself
+export const instagramMessageUrl = "https://ig.me/m/kaizencode"
 
 export const company = {
   legalName: "Kaizencode S.L.",

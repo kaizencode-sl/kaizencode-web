@@ -17,6 +17,7 @@ export const site = {
       "e-commerce solutions,custom software,modern and beautiful webs",
     "hero.carousel.suffix": "",
     "contact.description": "Send us an email at",
+    "contact.instagram.button": "Message us on Instagram",
     "contact.whatsapp.button": "Message us on WhatsApp",
     "contact.whatsapp.message": "Hi, I'd like a quote for a project.",
     "section.projects.title": "What we have built",
@@ -181,6 +182,7 @@ export const site = {
       "soluciones e-commerce,software personalizado,webs modernas y atractivas",
     "hero.carousel.suffix": "",
     "contact.description": "Envíanos un correo a",
+    "contact.instagram.button": "Escríbenos por Instagram",
     "contact.whatsapp.button": "Escríbenos por WhatsApp",
     "contact.whatsapp.message":
       "Hola, me gustaría pedir presupuesto para un proyecto.",

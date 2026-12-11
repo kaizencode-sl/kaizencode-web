@@ -1,6 +1,7 @@
 ---
 import { localizePath, useTranslations } from "@/i18n/utils"
 import type { Lang } from "@/i18n/ui"
+import { instagramUrl } from "@/lib/contact"
 
 const { lang } = Astro.props as { lang: Lang }
 const t = useTranslations(lang)
@@ -10,18 +11,29 @@ const t = useTranslations(lang)
   <span class="text-sm">
     &copy; {new Date().getFullYear()} {t("footer.copyright")}
   </span>
-  <nav aria-label={t("footer.legal")} class="flex gap-4 text-sm">
+  <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
     <a
-      href={localizePath(lang, "/aviso-legal/")}
+      href={instagramUrl}
+      target="_blank"
+      rel="noopener noreferrer"
       class="underline-offset-4 hover:text-foreground hover:underline pointer-coarse:py-2"
     >
-      {t("footer.legal")}
+      Instagram
+      <span class="sr-only"> {t("a11y.newTab")}</span>
     </a>
-    <a
-      href={localizePath(lang, "/privacidad/")}
-      class="underline-offset-4 hover:text-foreground hover:underline pointer-coarse:py-2"
-    >
-      {t("footer.privacy")}
-    </a>
-  </nav>
+    <nav aria-label={t("footer.legal")} class="flex gap-4">
+      <a
+        href={localizePath(lang, "/aviso-legal/")}
+        class="underline-offset-4 hover:text-foreground hover:underline pointer-coarse:py-2"
+      >
+        {t("footer.legal")}
+      </a>
+      <a
+        href={localizePath(lang, "/privacidad/")}
+        class="underline-offset-4 hover:text-foreground hover:underline pointer-coarse:py-2"
+      >
+        {t("footer.privacy")}
+      </a>
+    </nav>
+  </div>
 </footer>

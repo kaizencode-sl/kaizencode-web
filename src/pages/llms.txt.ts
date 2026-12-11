@@ -4,7 +4,13 @@ import { localizePath, useTranslations as translator } from "@/i18n/utils"
 import { caseStudies } from "@/lib/case-studies"
 import { guidePath, guides, guidesPath } from "@/lib/guides"
 import { pages } from "@/lib/pages"
-import { company, companyAddress, email, whatsappDisplay } from "@/lib/contact"
+import {
+  company,
+  companyAddress,
+  email,
+  instagramUrl,
+  whatsappDisplay,
+} from "@/lib/contact"
 import { sectorPath, sectors } from "@/lib/sectors"
 import { cityPath, team } from "@/lib/team"
 
@@ -74,7 +80,7 @@ export const GET: APIRoute = ({ site }) => {
     `- Email: ${email}`,
     `- WhatsApp: ${whatsappDisplay}`,
     `- ${company.legalName}, NIF ${company.taxId}, ${companyAddress}`,
-    "- Instagram: https://www.instagram.com/kaizencode/",
+    `- Instagram: ${instagramUrl}`,
     "",
     "## Ciudades",
     "",
