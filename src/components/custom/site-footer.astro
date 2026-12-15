@@ -1,6 +1,7 @@
 ---
 import { localizePath, useTranslations } from "@/i18n/utils"
 import type { Lang } from "@/i18n/ui"
+import { tagsEnabled } from "@/lib/ads"
 import { instagramUrl } from "@/lib/contact"
 
 const { lang } = Astro.props as { lang: Lang }
@@ -34,6 +35,15 @@ const t = useTranslations(lang)
       >
         {t("footer.privacy")}
       </a>
+      {tagsEnabled && (
+        <button
+          type="button"
+          data-cookie-settings
+          class="cursor-pointer underline-offset-4 hover:text-foreground hover:underline pointer-coarse:py-2"
+        >
+          {t("footer.cookies")}
+        </button>
+      )}
     </nav>
   </div>
 </footer>
