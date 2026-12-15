@@ -11,12 +11,13 @@ export const instagramUrl = "https://www.instagram.com/kaizencode/"
 export const instagramMessageUrl = "https://ig.me/m/kaizencode"
 
 // Official profiles, listed as sameAs in the structured data so Google and AI
-// search tie them to the company. Add the LinkedIn company page, Clutch or
-// Sortlist here once they exist
+// search tie them to the company. Add the LinkedIn company page and Clutch
+// here once they are published
 export const companyProfiles = [
   instagramUrl,
   "https://www.google.com/maps?cid=18208347427046395086",
   "https://github.com/kaizencode-sl",
+  "https://www.sortlist.com/agency/kaizencode",
 ]
 
 export const company = {
