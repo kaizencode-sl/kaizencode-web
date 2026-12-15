@@ -19,6 +19,9 @@ const pages = walk(dist)
   }))
   // redirect stubs (e.g. /es/, /diseno-web-cuenca/) only carry a refresh
   .filter((p) => !p.html.includes('http-equiv="refresh"'))
+  // /propuestas/ holds static website proposals for prospects (noindex, not
+  // part of the site): built in kaizencode-demos and copied as they are
+  .filter((p) => !p.url.startsWith("/propuestas/"))
 
 const sitemap = walk(dist)
   .filter((f) => /sitemap-\d+\.xml$/.test(f))

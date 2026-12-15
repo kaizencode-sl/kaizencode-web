@@ -7,7 +7,7 @@ import astro from "eslint-plugin-astro"
 import { defineConfig, globalIgnores } from "eslint/config"
 
 export default defineConfig([
-  globalIgnores(["dist", ".astro"]),
+  globalIgnores(["dist", ".astro", "public/propuestas"]),
   ...astro.configs.recommended,
   {
     files: ["**/*.{ts,tsx}"],
