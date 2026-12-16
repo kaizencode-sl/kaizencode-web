@@ -160,7 +160,7 @@
 }
 
 /* Page entrance, in CSS so it starts on first paint instead of waiting for
-   JavaScript (scroll reveals and the count-up stay on GSAP, see
+   JavaScript (scroll reveals and the odometers stay on GSAP, see
    src/lib/animations.ts). Fill is "backwards" only: once an entrance ends no
    filter lingers to cut glass cards off from the stars. Elements stagger by
    their --i */
@@ -292,4 +292,897 @@
   [data-work-list]:has(> li:hover) > li:not(:hover) {
     opacity: 0.4;
   }
+}
+
+/* The hero's odometer (built by rollOdometers in src/lib/animations.ts): each
+   digit shows one line of its reel. Tabular figures keep every window the same
+   width, so rolling never moves the layout */
+.odometer {
+  display: inline-flex;
+}
+.odometer-window {
+  display: inline-block;
+  height: 1lh;
+  overflow: clip;
+}
+.odometer-reel {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The MacBook in "how we work" (src/components/custom/process-steps.astro),
+   built in CSS 3D like the Wine landing's, so its screen is real HTML and
+   stays sharp at any angle. Everything is measured in --u, 1/1500 of the
+   stage's width, so the whole machine scales with its column.
+   src/lib/process-mac.ts sets, from the scroll: on .mac the lid (--lid);
+   on the view the screen's light (--on); on each block of the page its fill
+   (--f); on each layer its presence (--o); on the screen the colour (--c).
+   The values written here are the finished state, step 4, which is what
+   shows without JavaScript */
+/* The track is the scroll the scene plays over; its stage sticks under the
+   header, the caption of the step on top and the MacBook as big as fits
+   below. Without JavaScript (no .js on <html>) it is a plain column: the
+   captions one after another and the finished MacBook under them */
+.process-sticky {
+  --cap: 12rem;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.process-captions {
+  display: grid;
+  gap: 2rem;
+  text-align: center;
+}
+.process-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.js .process-track {
+  height: 560svh;
+}
+.js .process-sticky {
+  justify-content: center;
+  position: sticky;
+  top: 4rem;
+  height: calc(100svh - 4rem);
+  container-type: size;
+}
+.js .process-captions {
+  position: relative;
+  z-index: 1;
+  height: var(--cap);
+  padding-top: 1.5rem;
+}
+.js .process-caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  translate: 0 0.75rem;
+  /* The old caption leaves quickly, then the new one comes in */
+  transition:
+    opacity 0.2s ease-in,
+    translate 0.2s ease-in;
+}
+.js .process-caption[data-active] {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity 0.45s ease-out 0.2s,
+    translate 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) 0.2s;
+}
+@media (max-width: 767px) {
+  .process-sticky {
+    --cap: 15rem;
+  }
+  .js .process-sticky .mac-view {
+    --mac-w: min(94cqw, calc((100cqh - var(--cap) - 3rem) * 1.6));
+  }
+}
+.mac-view {
+  --mac-w: 100cqw;
+  --u: calc(var(--mac-w) / 1500);
+  --on: 1;
+  position: relative;
+  width: var(--mac-w);
+  aspect-ratio: 1500 / 920;
+}
+.js .mac-view {
+  --mac-w: min(80cqw, 72rem, calc((100cqh - var(--cap) - 3rem) * 1.6));
+}
+/* The screen's light on whatever is behind the machine, as it comes on */
+.mac-halo {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: -8%;
+  height: 90%;
+  opacity: calc(var(--on) * 0.9);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, #9fb8ff 30%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+/* Seen from straight ahead, as on the Wine landing: the lid, and under it
+   only the base's front edge, a thin strip of aluminium. No keyboard: from
+   eye level you never see it */
+.mac {
+  --lid: 0deg;
+  position: absolute;
+  left: 0;
+  top: calc(20 * var(--u));
+  width: calc(1500 * var(--u));
+  height: calc(840 * var(--u));
+}
+.mac-base {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: calc(26 * var(--u));
+}
+/* The front edge, with the thumb notch */
+.mac-lip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: calc(2 * var(--u)) calc(2 * var(--u)) calc(22 * var(--u))
+    calc(22 * var(--u)) / calc(2 * var(--u)) calc(2 * var(--u))
+    calc(14 * var(--u)) calc(14 * var(--u));
+  background: linear-gradient(180deg, #e9eaec, #c3c5c9 45%, #8f9196);
+  box-shadow: inset 0 calc(1 * var(--u)) 0 rgb(255 255 255 / 0.7);
+}
+.mac-lip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: calc(220 * var(--u));
+  height: calc(9 * var(--u));
+  translate: -50% 0;
+  border-radius: 0 0 calc(10 * var(--u)) calc(10 * var(--u));
+  background: #9a9ca1;
+}
+/* The shut lid's edge, lying on the base; it fades as the lid lifts */
+.mac-shut {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  height: calc(12 * var(--u));
+  /* As wide as the base, as on a shut MacBook */
+  border-radius: calc(14 * var(--u)) calc(14 * var(--u)) 0 0 /
+    calc(10 * var(--u)) calc(10 * var(--u)) 0 0;
+  background: linear-gradient(180deg, #f0f1f3, #b4b6bb);
+  box-shadow: 0 calc(1 * var(--u)) 0 rgb(0 0 0 / 0.35);
+  opacity: var(--shut, 0);
+}
+/* Where it rests: a soft shadow on the table */
+.mac-shadow {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 40%;
+  height: calc(40 * var(--u));
+  background: radial-gradient(
+    closest-side,
+    rgb(0 0 0 / 0.55),
+    rgb(0 0 0 / 0.2) 60%,
+    transparent
+  );
+}
+/* The lid turns on its bottom edge with its own perspective, as on the Wine
+   landing: shut it is a sliver over the edge, at 0 it faces you. The eye is
+   far enough that the shut lid stays within the base's width */
+.mac-lid {
+  position: absolute;
+  left: calc(92 * var(--u));
+  top: 0;
+  width: calc(1316 * var(--u));
+  height: 100%;
+  transform-origin: bottom;
+  transform: perspective(calc(var(--depth, 8000) * var(--u)))
+    rotateX(var(--lid));
+  transform-style: preserve-3d;
+}
+.mac-lid > * {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: calc(26 * var(--u)) calc(26 * var(--u)) calc(6 * var(--u))
+    calc(6 * var(--u));
+}
+.mac-lid-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, #e6e7ea, #c4c6cb 55%, #d9dadd);
+}
+.mac-bezel {
+  padding: calc(18 * var(--u)) calc(18 * var(--u)) calc(22 * var(--u));
+  background: #0b0b0c;
+  box-shadow: 0 0 0 calc(3 * var(--u)) #b8babe;
+}
+.mac-screen {
+  --c: 1;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(10 * var(--u));
+  background: #f6f6f4;
+  color: #111114;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+/* Off, the screen is dark glass with a reflection; --on lights it up */
+.mac-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: calc(1 - var(--on));
+  background:
+    linear-gradient(
+      115deg,
+      transparent 28%,
+      rgb(255 255 255 / 0.14) 40%,
+      rgb(255 255 255 / 0.04) 48%,
+      transparent 58%
+    ),
+    linear-gradient(180deg, #2a2c33, #15161a);
+  pointer-events: none;
+}
+.mac-notch {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 0;
+  width: calc(186 * var(--u));
+  height: calc(30 * var(--u));
+  translate: -50% 0;
+  border-radius: 0 0 calc(14 * var(--u)) calc(14 * var(--u));
+  background: #0b0b0c;
+}
+/* macOS's menu bar, where the notch sits, above the browser's bar */
+.mac-menubar {
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+  height: calc(30 * var(--u));
+  padding: 0 calc(22 * var(--u));
+  background: #dcdcd9;
+}
+.mac-menubar > i {
+  width: calc(44 * var(--u));
+  height: calc(7 * var(--u));
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.28);
+}
+.mac-menubar > i:first-child {
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+}
+.mac-menubar > span {
+  flex: 1;
+}
+.mac-chrome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  height: calc(44 * var(--u));
+  padding: 0 calc(18 * var(--u));
+  border-bottom: 1px solid rgb(0 0 0 / 0.08);
+  background: #ebebe8;
+}
+.mac-chrome > i {
+  width: calc(13 * var(--u));
+  height: calc(13 * var(--u));
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.mac-chrome > i:nth-child(2) {
+  background: #febc2e;
+}
+.mac-chrome > i:nth-child(3) {
+  background: #28c840;
+}
+.mac-address {
+  position: absolute;
+  left: 50%;
+  width: calc(460 * var(--u));
+  height: calc(32 * var(--u));
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  border-radius: calc(8 * var(--u));
+  background: #f6f6f4;
+  font-size: calc(21 * var(--u));
+  font-weight: 500;
+}
+.mac-address > * {
+  grid-area: 1 / 1;
+}
+.mac-address-draft {
+  width: calc(150 * var(--u));
+  height: calc(8 * var(--u));
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.12);
+  opacity: var(--o, 0);
+}
+.mac-address-live {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+}
+.mac-address-live svg {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+}
+/* The page: every block is a dashed sketch at --f 0 and solid at 1 */
+.mac-page {
+  position: relative;
+  height: calc(100% - 74 * var(--u));
+}
+.mac-page :is(.blk, .mac-layer) {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+}
+.blk {
+  --f: 1;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  border: calc(2.5 * var(--u)) dashed rgb(17 17 20 / calc(0.3 * (1 - var(--f))));
+  border-radius: calc(var(--r, 10) * var(--u));
+  background: rgb(17 17 20 / calc(var(--a, 0.14) * var(--f)));
+}
+.blk-ink {
+  --a: 0.92;
+}
+.blk-photo {
+  overflow: hidden;
+  background: none;
+}
+.blk-photo::before,
+.blk-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--f);
+}
+.blk-photo::before {
+  background:
+    radial-gradient(circle at 30% 35%, rgb(235 235 235 / 0.7), transparent 45%),
+    linear-gradient(160deg, #8f8f8f, #3e3e3e);
+}
+.blk-photo::after {
+  opacity: calc(var(--f) * var(--c));
+  background:
+    radial-gradient(
+      circle at 30% 35%,
+      rgb(255 214 150 / 0.75),
+      transparent 45%
+    ),
+    linear-gradient(160deg, #5f8cc4, #283468);
+}
+.mac-layer {
+  --o: 0;
+  opacity: var(--o);
+  transform: translateY(calc((1 - var(--o)) * 22 * var(--u)));
+  font-size: calc(26 * var(--u));
+  line-height: 1.3;
+}
+.mac-card {
+  border-radius: calc(16 * var(--u));
+  background: #fff;
+  box-shadow: 0 calc(14 * var(--u)) calc(40 * var(--u)) rgb(0 0 0 / 0.18);
+}
+.mac-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: calc(9 * var(--u));
+  padding: calc(18 * var(--u));
+  border-radius: calc(22 * var(--u));
+  box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgb(0 0 0 / 0.16);
+}
+.mac-bubble > i {
+  height: calc(9 * var(--u));
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.35;
+}
+.mac-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: calc(10 * var(--u)) calc(20 * var(--u));
+  border: 1px solid rgb(17 17 20 / 0.15);
+  border-radius: 9999px;
+  background: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.mac-check {
+  --k: 1;
+  display: grid;
+  place-items: center;
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
+  border: calc(2 * var(--u)) solid rgb(17 17 20 / 0.25);
+  border-radius: 50%;
+}
+.mac-check svg {
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
+  padding: calc(7 * var(--u));
+  border-radius: 50%;
+  background: #111114;
+  color: #fff;
+  scale: var(--k);
+  opacity: var(--k);
+}
+.mac-live-dot {
+  width: calc(13 * var(--u));
+  height: calc(13 * var(--u));
+  border-radius: 50%;
+  background: #34d399;
+}
+
+/* The team map (src/components/custom/team-map.astro). --r is how far the
+   wave has spread from the cities (0..1+) and --draw how much of the arcs is
+   drawn; both default to done, for reduced motion and no JavaScript */
+.team-map {
+  --r: 2;
+  --draw: 1;
+}
+.team-map-dots {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: var(--dot, 7);
+  stroke-linecap: round;
+  /* Unlit dots stay faint; the wave lights them, brightest at its front */
+  opacity: calc(
+    0.18 + 0.42 * clamp(0, (var(--r) - var(--d)) * 6, 1) + 0.4 *
+      clamp(0, 1 - abs(var(--r) - var(--d) - 0.08) * 8, 1)
+  );
+}
+.team-map-arc {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--draw));
+  opacity: 0.7;
+}
+.team-pin {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  transition: scale 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.team-pin img {
+  position: relative;
+  width: clamp(2.75rem, 5.5vw, 4.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--muted);
+  box-shadow:
+    0 0 0 3px var(--background),
+    0 0 0 4px var(--foreground);
+}
+.team-pin-ring {
+  position: absolute;
+  top: 0;
+  width: clamp(2.75rem, 5.5vw, 4.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--foreground);
+  opacity: 0;
+}
+.team-pin-label {
+  position: absolute;
+  top: 100%;
+  margin-top: 0.5rem;
+  white-space: nowrap;
+  border-radius: 9999px;
+  background: var(--background);
+  padding: 0.15rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+/* Cuenca and Valencia sit close, so their labels go opposite ways */
+[data-pin="cuenca"] .team-pin-label {
+  top: auto;
+  bottom: 100%;
+  margin: 0 0 0.5rem;
+}
+@media (min-width: 640px) {
+  [data-pin="valencia"] .team-pin-label {
+    top: 50%;
+    left: 100%;
+    translate: 0 -50%;
+    margin: 0 0 0 0.6rem;
+  }
+}
+.team-pin-label b {
+  color: var(--foreground);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .team-pin-ring {
+    animation: team-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .team-pin:nth-of-type(2) .team-pin-ring {
+    animation-delay: 0.9s;
+  }
+  .team-pin:nth-of-type(3) .team-pin-ring {
+    animation-delay: 1.8s;
+  }
+}
+@keyframes team-ping {
+  from {
+    opacity: 0.7;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+/* A person in the list and their pin on the map light each other up */
+.team-row {
+  transition: opacity 0.3s;
+}
+.team:has(.team-row:hover) .team-row:not(:hover),
+.team:has([data-pin="cuenca"]:hover) .team-row:not([data-city="cuenca"]),
+.team:has([data-pin="valencia"]:hover) .team-row:not([data-city="valencia"]),
+.team:has([data-pin="malaga"]:hover) .team-row:not([data-city="malaga"]) {
+  opacity: 0.4;
+}
+.team:has([data-city="cuenca"]:hover) [data-pin="cuenca"],
+.team:has([data-city="valencia"]:hover) [data-pin="valencia"],
+.team:has([data-city="malaga"]:hover) [data-pin="malaga"],
+.team-pin:hover {
+  z-index: 1;
+  scale: 1.15;
+}
+
+/* The map's hover life (the script in team-map.astro sets the variables).
+   The tilt leans the whole map toward the pointer, the faces floating above
+   the dots */
+@property --ring {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.team-map-tilt {
+  transform: perspective(1400px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.team-pin {
+  transform: translateZ(60px);
+}
+/* Bright copies of the dots, each seen through its own mask */
+.team-map-glow {
+  --r: 9;
+  --dot: 9;
+  pointer-events: none;
+}
+/* Under the light the dots also swell, like a lens over the map */
+.team-map-spot {
+  --dot: 12;
+  opacity: var(--spot, 0);
+  transition: opacity 0.4s;
+  mask-image: radial-gradient(
+    circle 9rem at var(--mx, 50%) var(--my, 50%),
+    #000,
+    transparent
+  );
+}
+.team-map-wave {
+  opacity: 0;
+  mask-image: radial-gradient(
+    circle at var(--cx, 50%) var(--cy, 50%),
+    transparent calc(var(--ring) - 6rem),
+    #000 var(--ring),
+    transparent calc(var(--ring) + 1rem)
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .team-map.is-waving .team-map-wave {
+    animation: team-wave 1.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  /* Data travelling between the cities, once the arcs are drawn */
+  .team-map-flow {
+    animation: team-flow 3.2s linear infinite;
+  }
+  [data-cities]:nth-child(2) .team-map-flow {
+    animation-duration: 4s;
+    animation-delay: -1.3s;
+  }
+  [data-cities]:nth-child(3) .team-map-flow {
+    animation-duration: 5s;
+    animation-delay: -2.6s;
+  }
+}
+@keyframes team-wave {
+  from {
+    --ring: 0px;
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    --ring: 60rem;
+    opacity: 0;
+  }
+}
+.team-map-flow {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0 1;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .team-map-flow {
+    stroke-dasharray: 0.02 0.98;
+    opacity: clamp(0, (var(--draw) - 0.5) * 4, 1);
+  }
+}
+@keyframes team-flow {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.team-map-arc {
+  transition:
+    opacity 0.3s,
+    stroke-width 0.3s;
+}
+.team-map[data-hot="cuenca"] [data-cities~="cuenca"] .team-map-arc,
+.team-map[data-hot="valencia"] [data-cities~="valencia"] .team-map-arc,
+.team-map[data-hot="malaga"] [data-cities~="malaga"] .team-map-arc {
+  opacity: 1;
+  stroke-width: 5;
+}
+.team-map[data-hot] [data-cities] .team-map-arc {
+  opacity: 0.25;
+}
+/* The pin's label opens into a card with the person's role */
+.team-pin-label {
+  display: grid;
+  justify-items: center;
+  transition: border-radius 0.3s;
+}
+.team-pin-role {
+  max-width: 14rem;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: normal;
+  text-align: center;
+  font-size: 0.7rem;
+  line-height: 1.3;
+  transition:
+    max-height 0.35s cubic-bezier(0.215, 0.61, 0.355, 1),
+    opacity 0.3s,
+    margin 0.35s;
+}
+.team-map[data-hot="cuenca"] [data-pin="cuenca"],
+.team-map[data-hot="valencia"] [data-pin="valencia"],
+.team-map[data-hot="malaga"] [data-pin="malaga"] {
+  z-index: 2;
+  scale: 1.15;
+}
+.team-map[data-hot="cuenca"] [data-pin="cuenca"] .team-pin-label,
+.team-map[data-hot="valencia"] [data-pin="valencia"] .team-pin-label,
+.team-map[data-hot="malaga"] [data-pin="malaga"] .team-pin-label {
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.team-map[data-hot="cuenca"] [data-pin="cuenca"] .team-pin-role,
+.team-map[data-hot="valencia"] [data-pin="valencia"] .team-pin-role,
+.team-map[data-hot="malaga"] [data-pin="malaga"] .team-pin-role {
+  max-height: 5rem;
+  margin-top: 0.2rem;
+  opacity: 1;
+}
+
+/* The hero's word drawn as stars (src/lib/hero-particles.ts): the canvas
+   lies over the hero, and the real heading turns see-through once the dots
+   are ready, staying in place for search engines and screen readers */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-hero-word][data-particles="on"] .blur-in {
+  color: transparent;
+}
+
+/* Page to page, during ClientRouter's view transitions (Astro marks <html>
+   with data-astro-transition while one runs; the theme toggle's own
+   transition, which turns the root animation off, has no such mark): the
+   old page fades while the new one rises into place, and a project's
+   screenshot flies between the home page's list and the top of its case
+   study (the script in src/layouts/main.astro names it) */
+html[data-astro-transition]::view-transition-old(root) {
+  animation: 0.3s ease-in both page-out;
+}
+html[data-astro-transition]::view-transition-new(root) {
+  animation: 0.55s cubic-bezier(0.215, 0.61, 0.355, 1) 0.12s both page-in;
+}
+::view-transition-group(case-shot) {
+  z-index: 1;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+::view-transition-image-pair(case-shot) {
+  overflow: hidden;
+}
+::view-transition-old(case-shot),
+::view-transition-new(case-shot) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  animation-duration: 0.8s;
+}
+/* The header is the same on both pages, so it stays still above them */
+html[data-astro-transition] header.header-in {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  z-index: 2;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    scale: 0.985;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+
+/* Real work in the panels of "what we do"
+   (src/components/custom/service-showcase.astro): sized from its box, so a
+   short box on a phone keeps the whole composition */
+.showcase {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  --label: 2.25rem;
+}
+.showcase-browser {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(100%, calc((100cqh - var(--label) - 1.75rem) * 1.6));
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #0a0a0a;
+  box-shadow:
+    0 0 0 1px rgb(128 128 128 / 0.25),
+    0 30px 60px -25px rgb(0 0 0 / 0.55);
+}
+.showcase-bar {
+  display: flex;
+  height: 1.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.75rem;
+  background: #1c1c1e;
+}
+.showcase-bar span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.22);
+}
+.showcase-browser img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+.showcase-phone {
+  position: absolute;
+  bottom: var(--label);
+  --ph: calc(100cqh - var(--label));
+  height: var(--ph);
+  aspect-ratio: 9 / 19.5;
+  /* Bezel and corners follow the phone's size, as on a real iPhone */
+  padding: calc(var(--ph) * 0.012);
+  border-radius: calc(var(--ph) * 0.075);
+  background: #0a0a0a;
+  box-shadow:
+    0 0 0 1px rgb(128 128 128 / 0.35),
+    0 30px 60px -20px rgb(0 0 0 / 0.6);
+  transition: transform 0.7s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.showcase-phone :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--ph) * 0.065);
+  object-fit: cover;
+  object-position: top;
+  background: #1c1c1e;
+}
+/* A site: its phone version stands in front of the browser, bottom right */
+.showcase-site .showcase-phone {
+  right: 0;
+  --ph: min(78cqh, calc(100cqh - var(--label)));
+}
+/* An app or a bot: two phones, the recording in front */
+.showcase-phones .showcase-phone {
+  left: 50%;
+  translate: -28% 0;
+}
+.showcase-phones .showcase-phone:first-of-type {
+  --ph: calc((100cqh - var(--label)) * 0.86);
+  translate: -108% -4%;
+  rotate: -6deg;
+  opacity: 0.9;
+}
+/* Pointing at the panel lifts the front phone a little */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-stack-inner]:hover .showcase-phone:last-of-type {
+    transform: translateY(-0.75rem);
+  }
+  [data-stack-inner]:hover .showcase-phones .showcase-phone:first-of-type {
+    transform: translateX(-0.75rem) rotate(-2deg);
+  }
+}
+.showcase-label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.showcase-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 0.25);
 }

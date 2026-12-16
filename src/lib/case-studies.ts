@@ -1,7 +1,13 @@
 import type { UiKey } from "@/i18n/ui"
 
 export type CaseStudySlug =
-  "centauro" | "jovi" | "albinana" | "agora" | "app-agora" | "lasercom"
+  | "centauro"
+  | "jovi"
+  | "albinana"
+  | "agora"
+  | "app-agora"
+  | "lasercom"
+  | "picon"
 
 export interface CaseStudy {
   name: UiKey
@@ -325,6 +331,39 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
       { href: "/automatizacion-ia/", label: "case.automation.link" },
       { href: "/diseno-web/", label: "case.webdesign.link" },
     ],
+  },
+  picon: {
+    name: "project.picon",
+    title: "case.picon.title",
+    description: "case.picon.description",
+    heading: "case.picon.heading",
+    intro: "case.picon.intro",
+    site: "https://piconsite.com/es",
+    visit: "case.visit.web",
+    facts: [
+      { label: "case.facts.client", value: "project.picon" },
+      { label: "case.facts.sector", value: "case.picon.sector" },
+      {
+        label: "case.facts.platform",
+        value: { text: "Web · iOS · Android" },
+      },
+      { label: "case.facts.services", value: "case.picon.services" },
+    ],
+    challenge: ["case.picon.challenge.1", "case.picon.challenge.2"],
+    work: [
+      { title: "case.picon.work.web.title", text: "case.picon.work.web.text" },
+      { title: "case.picon.work.app.title", text: "case.picon.work.app.text" },
+      { title: "case.picon.work.ai.title", text: "case.picon.work.ai.text" },
+    ],
+    valueTitle: "case.value.title",
+    value: ["case.picon.value.1", "case.picon.value.2", "case.picon.value.3"],
+    cta: {
+      title: "case.appAgora.cta.title",
+      text: "case.appAgora.cta.text",
+      button: "case.cta.button",
+      subject: "case.appAgora.cta.subject",
+    },
+    services: [{ href: "/diseno-web/", label: "case.webdesign.link" }],
   },
   "app-agora": {
     name: "project.appAgora",

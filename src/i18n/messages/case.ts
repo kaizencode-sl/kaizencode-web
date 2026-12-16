@@ -206,6 +206,34 @@ export const caseStudy = {
     "case.appAgora.heading": "The whole academy in your pocket",
     "case.appAgora.intro":
       "For Ágora Academy, in Cuenca, we built a native iPhone app that brings together students, timetable, payments and accounting. “Who’s coming at 19:00 today?” and “who still owes this month?” are answered in seconds, from anywhere.",
+    "case.picon.title": "Website and app for a construction SaaS: Pic on Site",
+    "case.picon.description":
+      "How we worked with Pic on Site on the website and the app of their software for site photos: taken with the phone, placed on the plan and found with AI.",
+    "case.picon.heading":
+      "Website and app for the visual memory of a building site",
+    "case.picon.intro":
+      "Pic on Site is software for documenting building sites with photos: the team takes them with their phone, they land on the map or the plan where they were taken, and AI finds them later by what appears in them. We have worked with their team on the website and on the app.",
+    "case.picon.sector": "Construction · SaaS",
+    "case.picon.services": "Website and app, together with their team",
+    "case.picon.challenge.1":
+      "On a building site the photos end up scattered across WhatsApp chats, emails and everyone’s phone, with no place, date or author, and finding one means remembering when it was taken.",
+    "case.picon.challenge.2":
+      "The product solves that, but it has to be explained in seconds to site managers and engineers, and work on site, from a normal phone, with no extra hardware.",
+    "case.picon.work.web.title": "A website that explains the product",
+    "case.picon.work.web.text":
+      "From the problem to how it works in six steps, with the app on screen, use cases, a security and data page and a demo request form. In Spanish, English, Portuguese, French and German.",
+    "case.picon.work.app.title": "The app, on site",
+    "case.picon.work.app.text":
+      "Take the photo with the phone camera and upload it: if it carries GPS it is placed on the map or the georeferenced plan, and each site visit can be browsed by date to compare before and after.",
+    "case.picon.work.ai.title": "Search by what is in the photo",
+    "case.picon.work.ai.text":
+      "AI tags and describes each image, so typing “copper pipe” finds the right photos without folders or dates. Available on the App Store and Google Play.",
+    "case.picon.value.1":
+      "Every photo of the site in one place, with where, when and who took it.",
+    "case.picon.value.2":
+      "From the phone on site to the review at the office, with no extra equipment.",
+    "case.picon.value.3":
+      "A website ready to sell the product in five languages and turn visits into demos.",
     "case.appAgora.sector": "Education · tutoring",
     "case.appAgora.services": "iOS app, web dashboard",
     "case.appAgora.since": "1+ year",
@@ -455,6 +483,33 @@ export const caseStudy = {
     "case.appAgora.heading": "Toda la academia en el bolsillo",
     "case.appAgora.intro":
       "Para la Academia Ágora, en Cuenca, desarrollamos una app nativa para iPhone que reúne alumnos, horario, pagos y contabilidad. «¿Quién viene hoy a las 19:00?» y «¿quién falta por pagar este mes?» se responden en segundos, desde cualquier sitio.",
+    "case.picon.title": "Web y app para un SaaS de construcción: Pic on Site",
+    "case.picon.description":
+      "Cómo colaboramos con Pic on Site en la web y la app de su software de fotos de obra: tomadas con el móvil, colocadas sobre el plano y encontradas con IA.",
+    "case.picon.heading": "Web y app para la memoria visual de la obra",
+    "case.picon.intro":
+      "Pic on Site es un software para documentar la obra con fotos: el equipo las hace con el móvil, aparecen sobre el mapa o el plano donde se tomaron y la IA las encuentra después por lo que sale en ellas. Hemos colaborado con su equipo en la web y en la app.",
+    "case.picon.sector": "Construcción · SaaS",
+    "case.picon.services": "Web y app, junto a su equipo",
+    "case.picon.challenge.1":
+      "En obra, las fotos acaban repartidas entre chats de WhatsApp, correos y el móvil de cada uno, sin lugar, fecha ni autor, y encontrar una es acordarse de cuándo se hizo.",
+    "case.picon.challenge.2":
+      "El producto lo resuelve, pero hay que explicarlo en segundos a jefes de obra e ingenieros, y tiene que funcionar en la obra, con un móvil normal y sin hardware extra.",
+    "case.picon.work.web.title": "Una web que explica el producto",
+    "case.picon.work.web.text":
+      "Del problema a cómo funciona en seis pasos, con la app en pantalla, casos de uso, una página de seguridad y datos y un formulario para pedir una demo. En español, inglés, portugués, francés y alemán.",
+    "case.picon.work.app.title": "La app, en la obra",
+    "case.picon.work.app.text":
+      "Haces la foto con la cámara del móvil y la subes: si lleva GPS se coloca sobre el mapa o el plano georreferenciado, y cada visita a obra se puede recorrer por fecha para comparar el antes y el después.",
+    "case.picon.work.ai.title": "Búsqueda por lo que sale en la foto",
+    "case.picon.work.ai.text":
+      "La IA etiqueta y describe cada imagen, así que escribir “tubería de cobre” encuentra las fotos exactas sin carpetas ni fechas. Disponible en App Store y Google Play.",
+    "case.picon.value.1":
+      "Todas las fotos de la obra en un sitio, con dónde, cuándo y quién las hizo.",
+    "case.picon.value.2":
+      "Del móvil en obra a la revisión en oficina, sin equipos adicionales.",
+    "case.picon.value.3":
+      "Una web lista para vender el producto en cinco idiomas y convertir visitas en demos.",
     "case.appAgora.sector": "Educación · clases de apoyo",
     "case.appAgora.services": "App iOS, panel web",
     "case.appAgora.since": "+1 año",

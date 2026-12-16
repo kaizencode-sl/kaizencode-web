@@ -1,10 +1,17 @@
 ---
+import { Check, Lock } from "lucide-react"
 import { type Lang } from "@/i18n/ui"
 import { useTranslations } from "@/i18n/utils"
 
-// The numbered steps every service page shares: a side column with the mark
-// and who we are, then one row per step. The motion, which plays once per row
-// so nothing ever rests half revealed, is in src/lib/animations.ts
+// The four steps every service page shares, told by one object: a MacBook,
+// built in CSS 3D like the Wine landing's so its screen is real HTML, that
+// stays in view while the steps scroll past. Its lid opens as the section
+// arrives, the camera circles it, and the site on its screen builds itself
+// (the call, the proposal ticking itself off, the sketch filling in block by
+// block, the address typing itself and the colour arriving at launch).
+// src/lib/process-mac.ts drives it from the scroll; the markup is the
+// finished state, step 4, so without JavaScript nothing is missing. The
+// styles are in src/styles/global.css
 export interface Props {
   lang: Lang
   title: string
@@ -27,65 +34,212 @@ const facts = [
   t("process.fact.4"),
   t("process.fact.5"),
 ]
+const proposal = [
+  t("process.stage.proposal.1"),
+  t("process.stage.proposal.2"),
+  t("process.stage.proposal.3"),
+]
+const total = String(steps.length).padStart(2, "0")
+
+// The page on the screen, in screen pixels (1280 × 756 below the bar):
+// x, y, width, height, radius, kind
+const blocks: [number, number, number, number, number, string][] = [
+  [56, 34, 120, 22, 6, ""],
+  [960, 40, 70, 12, 6, ""],
+  [1050, 40, 70, 12, 6, ""],
+  [1140, 40, 70, 12, 6, ""],
+  [56, 120, 700, 50, 10, "blk-ink"],
+  [56, 184, 450, 50, 10, "blk-ink"],
+  [56, 262, 560, 14, 7, ""],
+  [56, 302, 190, 52, 12, "blk-ink"],
+  [56, 400, 370, 240, 16, "blk-photo"],
+  [454, 400, 370, 240, 16, "blk-photo"],
+  [852, 400, 370, 240, 16, "blk-photo"],
+]
+const at = (x: number, y: number) => `--x: ${x}; --y: ${y}`
 ---
 
 <section
   data-process
-  class="ml-[calc(50%-50vw)] grid w-screen gap-12 px-6 sm:px-10 md:py-16 lg:grid-cols-12 lg:gap-8 lg:px-16 lg:py-24"
+  class="ml-[calc(50%-50vw)] w-screen px-6 sm:px-10 md:py-16 lg:px-16 lg:py-24"
 >
-  <div data-process-aside class="hidden flex-col gap-10 lg:col-span-3 lg:flex">
-    <span
-      data-process-mark
-      aria-hidden="true"
-      class="self-start text-[min(13vw,11rem)] leading-none font-bold tracking-tighter"
-    >
-      {`/{`}
-    </span>
-    <ul class="text-base">
-      {facts.map((fact) => (
-        <li>{fact}</li>
-      ))}
-    </ul>
-  </div>
-  <div class="lg:col-span-9">
-    <h2
-      data-title-chars
-      class="text-[min(13vw,7rem)] leading-[1.05] font-bold tracking-tighter text-balance"
-    >
-      {title}
-    </h2>
-    <ol class="mt-8 border-b border-border lg:mt-16">
-      {steps.map((step, i) => (
-        <li
-          data-process-step
-          class="group relative grid gap-2 border-t border-border py-6 md:grid-cols-9 md:gap-6 lg:py-8"
-        >
-          <div
-            data-process-line
-            aria-hidden="true"
-            class="absolute inset-x-0 -top-px h-px origin-left bg-foreground"
-          ></div>
-          <span
-            data-process-cell
-            aria-hidden="true"
-            class="font-mono text-base text-muted-foreground tabular-nums md:col-span-1"
+  <h2
+    data-title-chars
+    class="text-[min(13vw,7rem)] leading-[1.05] font-bold tracking-tighter text-balance"
+  >
+    {title}
+  </h2>
+  <ul class="mt-6 flex flex-wrap gap-x-3 gap-y-1 font-mono text-sm text-muted-foreground">
+    {facts.map((fact, i) => (
+      <li class="flex gap-3">
+        {i > 0 && <span aria-hidden="true">·</span>}
+        {fact}
+      </li>
+    ))}
+  </ul>
+
+  <div data-process-track class="process-track mt-10 lg:mt-16">
+    <div data-process-stage class="process-sticky">
+      <ol class="process-captions">
+        {steps.map((step, i) => (
+          <li
+            data-process-step={i + 1}
+            data-active={i === 0 ? "" : undefined}
+            class="process-caption"
           >
-            {String(i + 1).padStart(3, "0")}
-          </span>
-          <h3
-            data-process-cell
-            class="text-xl font-semibold tracking-tight transition-[translate] duration-500 ease-out group-hover:translate-x-2 md:col-span-3 lg:text-2xl"
-          >
-            {names[i]}
-          </h3>
-          <p
-            data-process-cell
-            class="text-base text-muted-foreground transition-colors duration-300 group-hover:text-foreground md:col-span-5 lg:text-lg"
-          >
-            {step}
-          </p>
-        </li>
-      ))}
-    </ol>
+            <span class="font-mono text-sm text-muted-foreground tabular-nums">
+              {String(i + 1).padStart(2, "0")} / {total}
+            </span>
+            <h3 class="text-[clamp(2rem,4.2vw,3.75rem)] leading-none font-bold tracking-tighter">
+              {names[i]}
+            </h3>
+            <p class="max-w-xl text-base text-muted-foreground lg:text-lg">
+              {step}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <div
+        class="mac-view"
+        data-mac-view
+        role="img"
+        aria-label={t("process.stage.label")}
+      >
+        <span class="mac-halo"></span>
+        <div class="mac" data-mac>
+          <div class="mac-base">
+            <span class="mac-shadow"></span>
+            <span class="mac-shut"></span>
+            <span class="mac-lip"></span>
+          </div>
+          <div class="mac-lid">
+            <div class="mac-lid-back"></div>
+            <div class="mac-bezel">
+              <div class="mac-screen" data-mac-screen>
+                <span class="mac-notch"></span>
+                <div class="mac-menubar">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <span></span>
+                  <i></i>
+                  <i></i>
+                </div>
+                <div class="mac-chrome">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <span class="mac-address">
+                    <span
+                      class="mac-address-draft"
+                      data-mac-layer="draft"
+                    ></span>
+                    <span class="mac-address-live">
+                      <Lock aria-hidden="true" />
+                      <span data-mac-url>{t("process.stage.url")}</span>
+                    </span>
+                  </span>
+                </div>
+                <div class="mac-page">
+                  {blocks.map(([x, y, w, h, r, kind]) => (
+                    <span
+                      data-mac-block
+                      class:list={["blk", kind]}
+                      style={`${at(x, y)}; --w: ${w}; --h: ${h}; --r: ${r}`}
+                    />
+                  ))}
+
+                  <span
+                    class="mac-layer mac-bubble w-[calc(380*var(--u))] bg-[#e4e4e0] text-[#111114]"
+                    data-mac-layer="talk1"
+                    style={at(780, 350)}
+                  >
+                    <i class="w-full"></i>
+                    <i class="w-2/3"></i>
+                  </span>
+                  <span
+                    class="mac-layer mac-bubble w-[calc(360*var(--u))] bg-[#111114] text-white"
+                    data-mac-layer="talk2"
+                    style={at(900, 486)}
+                  >
+                    <i class="w-full"></i>
+                    <i class="w-1/2"></i>
+                  </span>
+                  <span
+                    class="mac-layer w-[calc(400*var(--u))] text-right text-[#111114]/60"
+                    data-mac-layer="call"
+                    style={at(820, 612)}
+                  >
+                    {t("process.stage.call")}
+                  </span>
+
+                  <div
+                    class="mac-layer mac-card w-[calc(470*var(--u))] p-[calc(34*var(--u))]"
+                    data-mac-layer="proposal"
+                    style={at(760, 90)}
+                  >
+                    <span class="text-[#111114]/55">
+                      {t("process.stage.proposal")}
+                    </span>
+                    <ul class="mt-[calc(20*var(--u))] flex flex-col gap-[calc(16*var(--u))] text-[calc(28*var(--u))] font-medium">
+                      {proposal.map((item) => (
+                        <li class="flex items-center gap-[calc(14*var(--u))]">
+                          <span class="mac-check" data-mac-check>
+                            <Check strokeWidth={3} />
+                          </span>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <span
+                    class="mac-layer mac-pill"
+                    data-mac-layer="preview"
+                    style={at(900, 24)}
+                  >
+                    {t("process.stage.preview")}
+                  </span>
+                  <span
+                    class="mac-layer flex items-start gap-[calc(10*var(--u))]"
+                    data-mac-layer="comment"
+                    style={at(262, 304)}
+                  >
+                    <span class="mt-[calc(4*var(--u))] size-[calc(24*var(--u))] shrink-0 rounded-full rounded-tl-none bg-[#111114]"></span>
+                    <span class="rounded-[calc(14*var(--u))] bg-[#111114] px-[calc(18*var(--u))] py-[calc(12*var(--u))] font-medium whitespace-nowrap text-white shadow-lg">
+                      {t("process.stage.comment")}
+                    </span>
+                  </span>
+
+                  <span
+                    class="mac-layer mac-pill"
+                    data-mac-layer="live"
+                    style={`${at(1060, 24)}; --o: 1`}
+                  >
+                    <span class="mac-live-dot"></span>
+                    {t("process.stage.live")}
+                  </span>
+                  <div
+                    class="mac-layer mac-card w-[calc(470*var(--u))] p-[calc(30*var(--u))]"
+                    data-mac-layer="result"
+                    style={`${at(752, 440)}; --o: 1`}
+                  >
+                    <span class="block text-[#111114]/55">
+                      {t("process.stage.url")}
+                    </span>
+                    <span class="mt-[calc(4*var(--u))] block text-[calc(36*var(--u))] font-semibold text-[#1a5fd0]">
+                      {t("process.stage.result")}
+                    </span>
+                    <span class="mt-[calc(16*var(--u))] block h-[calc(9*var(--u))] w-full rounded-full bg-black/10"></span>
+                    <span class="mt-[calc(10*var(--u))] block h-[calc(9*var(--u))] w-3/4 rounded-full bg-black/10"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
