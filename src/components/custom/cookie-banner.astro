@@ -1,0 +1,175 @@
+---
+import { buttonVariants } from "@/components/ui/button"
+import { localizePath, useTranslations } from "@/i18n/utils"
+import type { Lang } from "@/i18n/ui"
+
+// Asks before loading the Google tags: nothing from Google runs until the
+// visitor accepts. Any [data-cookie-settings] button opens it again
+const { lang } = Astro.props as { lang: Lang }
+const t = useTranslations(lang)
+// Same look for both answers: rejecting must be as easy as accepting
+const button = buttonVariants({
+  variant: "outline",
+  size: "lg",
+  className: "min-h-11 flex-1",
+})
+---
+
+<section
+  data-cookie-banner
+  hidden
+  aria-label={t("cookies.label")}
+  class="fixed inset-x-4 bottom-4 z-50 rounded-3xl border border-border bg-background p-5 text-foreground sm:right-6 sm:bottom-6 sm:left-auto sm:max-w-md"
+>
+  <p class="text-sm text-muted-foreground">
+    {t("cookies.text")}{" "}
+    <a
+      href={`${localizePath(lang, "/privacidad/")}#cookies`}
+      class="text-foreground underline underline-offset-4"
+    >
+      {t("cookies.more")}
+    </a>
+  </p>
+  <div class="mt-4 flex gap-3">
+    <button type="button" data-cookie-choice="denied" class={button}>
+      {t("cookies.reject")}
+    </button>
+    <button type="button" data-cookie-choice="granted" class={button}>
+      {t("cookies.accept")}
+    </button>
+  </div>
+</section>
+
+<script>
+  import { googleAds, googleAnalytics } from "@/lib/ads"
+
+  type Choice = "granted" | "denied"
+  const storageKey = "cookie-consent"
+  const maxAge = 365 * 24 * 60 * 60 * 1000 // ask again after a year
+
+  const readChoice = (): Choice | undefined => {
+    try {
+      // Throws when site data is blocked
+      const [value, time] = (localStorage.getItem(storageKey) ?? "").split(" ")
+      const fresh = Date.now() - Number(time) < maxAge
+      if (fresh && (value === "granted" || value === "denied")) return value
+    } catch {
+      // no stored choice
+    }
+  }
+  let choice = readChoice()
+
+  const dataLayer: unknown[] = ((
+    window as unknown as { dataLayer?: unknown[] }
+  ).dataLayer ??= [])
+  // The tag only understands the arguments object, not an array
+  const gtag: (...args: unknown[]) => void = function () {
+    // eslint-disable-next-line prefer-rest-params
+    dataLayer.push(arguments)
+  }
+
+  const tagIds = [googleAds.id, googleAnalytics.id].filter(Boolean)
+
+  // Measurement only: no remarketing, so personalization stays denied
+  const consent = (value: Choice) => ({
+    ad_storage: googleAds.id ? value : "denied",
+    ad_user_data: googleAds.id ? value : "denied",
+    ad_personalization: "denied",
+    analytics_storage: googleAnalytics.id ? value : "denied",
+  })
+
+  let loaded = false
+  const loadTag = () => {
+    if (loaded) return gtag("consent", "update", consent("granted"))
+    loaded = true
+    gtag("consent", "default", consent("granted"))
+    gtag("js", new Date())
+    for (const id of tagIds) gtag("config", id)
+    const script = document.createElement("script")
+    script.async = true
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${tagIds[0]}`
+    document.head.append(script)
+  }
+
+  // Taking consent back also removes what the tag had stored
+  const clearTag = () => {
+    if (loaded) gtag("consent", "update", consent("denied"))
+    const { hostname } = location
+    const domains = ["", hostname, hostname.replace(/^www\./, "")]
+    for (const cookie of document.cookie.split("; ")) {
+      const name = cookie.split("=")[0]
+      if (!name.startsWith("_gcl") && !name.startsWith("_ga")) continue
+      for (const domain of domains) {
+        document.cookie = `${name}=; path=/; max-age=0${domain && `; domain=${domain}`}`
+      }
+    }
+    try {
+      localStorage.removeItem("_gcl_ls")
+    } catch {
+      // nothing stored
+    }
+  }
+
+  const banner = () =>
+    document.querySelector<HTMLElement>("[data-cookie-banner]")
+
+  if (choice === "granted") loadTag()
+  document.addEventListener("astro:page-load", () => {
+    const el = banner()
+    if (el) el.hidden = choice !== undefined
+  })
+
+  // Delegated, so it keeps working after ClientRouter swaps the page
+  document.addEventListener("click", ({ target }) => {
+    if (!(target instanceof Element)) return
+
+    if (target.closest("[data-cookie-settings]")) {
+      const el = banner()
+      if (!el) return
+      el.hidden = false
+      el.querySelector("button")?.focus()
+      return
+    }
+
+    const answer = target.closest<HTMLElement>("[data-cookie-choice]")
+    if (answer) {
+      choice = answer.dataset.cookieChoice as Choice
+      try {
+        localStorage.setItem(storageKey, `${choice} ${Date.now()}`)
+      } catch {
+        // the choice lasts until the page is closed
+      }
+      if (choice === "granted") loadTag()
+      else clearTag()
+      const el = banner()
+      if (el) el.hidden = true
+      return
+    }
+
+    if (choice !== "granted") return
+    // Quote emails carry a subject; the plain address in the legal pages
+    // doesn't, and isn't a lead
+    const leads = [
+      ["whatsapp", 'a[href^="https://wa.me/"]', googleAds.labels.whatsapp],
+      ["email", 'a[href^="mailto:"][href*="subject="]', googleAds.labels.email],
+      ["instagram", 'a[href^="https://ig.me/"]', ""],
+    ] as const
+    for (const [method, selector, label] of leads) {
+      const link = target.closest(selector)
+      if (!link) continue
+      if (googleAnalytics.id) {
+        // Where on the page: the header, the footer or the nearest section
+        const place = link.closest("header, footer, section[id]")
+        gtag("event", "generate_lead", {
+          send_to: googleAnalytics.id,
+          method,
+          link_location: place?.id || place?.localName || "page",
+        })
+      }
+      if (googleAds.id && label) {
+        gtag("event", "conversion", { send_to: `${googleAds.id}/${label}` })
+      }
+      return
+    }
+  })
+</script>
