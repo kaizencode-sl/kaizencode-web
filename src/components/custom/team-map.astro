@@ -246,52 +246,59 @@ const arcs = [
 <script>
   // The pointer over the map: the light follows it and the map leans
   // toward it. A person, on the map or in the list, sends a wave out from
-  // their city and lights their arcs
-  document.querySelectorAll<HTMLElement>("[data-team-map]").forEach((map) => {
-    const section = map.closest<HTMLElement>(".team") ?? map
-    const moving = matchMedia("(prefers-reduced-motion: no-preference)")
-    const fine = matchMedia("(pointer: fine)")
-    let frame = 0
-    map.addEventListener("pointermove", (event) => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        const box = map.getBoundingClientRect()
-        const x = (event.clientX - box.left) / box.width
-        const y = (event.clientY - box.top) / box.height
-        map.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`)
-        map.style.setProperty("--my", `${(y * 100).toFixed(1)}%`)
-        map.style.setProperty("--spot", "1")
-        if (moving.matches && fine.matches) {
-          map.style.setProperty("--ry", `${((x - 0.5) * 10).toFixed(2)}deg`)
-          map.style.setProperty("--rx", `${((0.5 - y) * 8).toFixed(2)}deg`)
-        }
-      })
-    })
-    map.addEventListener("pointerleave", () => {
-      cancelAnimationFrame(frame)
-      map.style.setProperty("--spot", "0")
-      map.style.setProperty("--rx", "0deg")
-      map.style.setProperty("--ry", "0deg")
-    })
+  // their city and lights their arcs. It runs on every astro:page-load, as
+  // the ClientRouter brings back a fresh home without running this again;
+  // data-bound keeps a map from being wired twice
+  const setup = () =>
+    document
+      .querySelectorAll<HTMLElement>("[data-team-map]:not([data-bound])")
+      .forEach((map) => {
+        map.dataset.bound = ""
+        const section = map.closest<HTMLElement>(".team") ?? map
+        const moving = matchMedia("(prefers-reduced-motion: no-preference)")
+        const fine = matchMedia("(pointer: fine)")
+        let frame = 0
+        map.addEventListener("pointermove", (event) => {
+          cancelAnimationFrame(frame)
+          frame = requestAnimationFrame(() => {
+            const box = map.getBoundingClientRect()
+            const x = (event.clientX - box.left) / box.width
+            const y = (event.clientY - box.top) / box.height
+            map.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`)
+            map.style.setProperty("--my", `${(y * 100).toFixed(1)}%`)
+            map.style.setProperty("--spot", "1")
+            if (moving.matches && fine.matches) {
+              map.style.setProperty("--ry", `${((x - 0.5) * 10).toFixed(2)}deg`)
+              map.style.setProperty("--rx", `${((0.5 - y) * 8).toFixed(2)}deg`)
+            }
+          })
+        })
+        map.addEventListener("pointerleave", () => {
+          cancelAnimationFrame(frame)
+          map.style.setProperty("--spot", "0")
+          map.style.setProperty("--rx", "0deg")
+          map.style.setProperty("--ry", "0deg")
+        })
 
-    const wave = (city: string) => {
-      const pin = map.querySelector<HTMLElement>(`[data-pin="${city}"]`)
-      if (!pin) return
-      map.dataset.hot = city
-      map.style.setProperty("--cx", pin.style.left)
-      map.style.setProperty("--cy", pin.style.top)
-      // Restart the ring even when it is still running
-      map.classList.remove("is-waving")
-      void map.offsetWidth
-      map.classList.add("is-waving")
-    }
-    const calm = () => delete map.dataset.hot
-    section
-      .querySelectorAll<HTMLElement>("[data-pin], [data-city]")
-      .forEach((el) => {
-        const city = el.dataset.pin ?? el.dataset.city ?? ""
-        el.addEventListener("pointerenter", () => wave(city))
-        el.addEventListener("pointerleave", calm)
+        const wave = (city: string) => {
+          const pin = map.querySelector<HTMLElement>(`[data-pin="${city}"]`)
+          if (!pin) return
+          map.dataset.hot = city
+          map.style.setProperty("--cx", pin.style.left)
+          map.style.setProperty("--cy", pin.style.top)
+          // Restart the ring even when it is still running
+          map.classList.remove("is-waving")
+          void map.offsetWidth
+          map.classList.add("is-waving")
+        }
+        const calm = () => delete map.dataset.hot
+        section
+          .querySelectorAll<HTMLElement>("[data-pin], [data-city]")
+          .forEach((el) => {
+            const city = el.dataset.pin ?? el.dataset.city ?? ""
+            el.addEventListener("pointerenter", () => wave(city))
+            el.addEventListener("pointerleave", calm)
+          })
       })
-  })
+  document.addEventListener("astro:page-load", setup)
 </script>
