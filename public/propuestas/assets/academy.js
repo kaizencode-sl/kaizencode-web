@@ -252,8 +252,9 @@ document.querySelectorAll('[data-hours]').forEach(el => {
 document.querySelectorAll('form[data-compose-form]').forEach(form => {
   const out = form.querySelector('[data-compose]');
   const v = n => (form.elements[n] && form.elements[n].value.trim()) || '';
+  const ask = form.hasAttribute('data-singular') ? '¿Tienes plaza?' : '¿Tenéis plaza?';
   const write = () => {
-    out.value = `Hola, soy ${v('nombre')}. Me interesa ${v('curso')} para ${v('alumno')}. ¿Tenéis plaza?${v('nota') ? ' ' + v('nota') : ''}`;
+    out.value = `Hola, soy ${v('nombre')}. Me interesa ${v('curso')} para ${v('alumno')}. ${ask}${v('nota') ? ' ' + v('nota') : ''}`;
   };
   form.addEventListener('input', write); form.addEventListener('change', write); write();
   form.addEventListener('submit', ev => {
@@ -265,8 +266,15 @@ document.querySelectorAll('form[data-compose-form]').forEach(form => {
       f.setAttribute('aria-invalid', miss);
       if (miss && !bad++) f.focus();
     });
-    if (bad) ev.preventDefault();
-    else write();
+    if (bad) {
+      ev.preventDefault();
+    } else {
+      write();
+      if (form.action && form.action.includes('wa.me')) {
+        ev.preventDefault();
+        window.location.href = `${form.action}?text=${encodeURIComponent(out.value)}`;
+      }
+    }
   });
 });
 
