@@ -49,11 +49,15 @@ const basePath = rawBase.endsWith("/") ? rawBase : `${rawBase}/`
 const siteOrigin = Astro.site?.origin ?? ""
 const ogImageUrl = `${siteOrigin}${basePath}og/og-image.png`
 
-// hreflang alternate URLs — Spanish at root, English at /en/
-const alternates = (Object.keys(languages) as Lang[]).flatMap((code) => {
-  const path = getAlternatePath(Astro.url.pathname, code)
-  return path ? [{ code, href: `${siteOrigin}${path}` }] : []
-})
+// hreflang alternate URLs — Spanish at root, English at /en/. A page kept
+// out of search (the 404) has no URL of its own to point at, so it declares
+// none, and its language toggle goes to the other language's home
+const alternates = (noindex ? [] : (Object.keys(languages) as Lang[])).flatMap(
+  (code) => {
+    const path = getAlternatePath(Astro.url.pathname, code)
+    return path ? [{ code, href: `${siteOrigin}${path}` }] : []
+  }
+)
 const defaultUrl = alternates.find(({ code }) => code === defaultLang)?.href
 
 // og:locale format: en → en_US, es → es_ES
@@ -177,7 +181,7 @@ const structuredData = {
     <meta name="theme-color" content="#0a0a0a" />
 
     <!-- Canonical & hreflang -->
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     {alternates.map(({ code, href }) => (
       <link rel="alternate" hreflang={code} href={href} />
     ))}
@@ -188,7 +192,7 @@ const structuredData = {
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={resolvedTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
@@ -372,7 +376,7 @@ const structuredData = {
       client:load
       transition:persist="header"
       lang={lang}
-      path={Astro.url.pathname}
+      path={noindex ? "/" : Astro.url.pathname}
     />
     <slot />
     <script>

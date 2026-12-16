@@ -7,7 +7,13 @@ import astro from "eslint-plugin-astro"
 import { defineConfig, globalIgnores } from "eslint/config"
 
 export default defineConfig([
-  globalIgnores(["dist", ".astro", "public/propuestas"]),
+  globalIgnores([
+    "dist",
+    ".astro",
+    "public/propuestas",
+    // Agent worktrees: copies of the repo, linted in their own checkout
+    ".claude/worktrees",
+  ]),
   ...astro.configs.recommended,
   {
     files: ["**/*.{ts,tsx}"],
@@ -25,7 +31,11 @@ export default defineConfig([
       "react-refresh/only-export-components": [
         "error",
         {
-          allowExportNames: ["buttonVariants", "badgeVariants", "toggleVariants"],
+          allowExportNames: [
+            "buttonVariants",
+            "badgeVariants",
+            "toggleVariants",
+          ],
         },
       ],
     },

@@ -361,7 +361,7 @@ function rollOdometers() {
       reels,
       { yPercent: 0 },
       {
-        yPercent: (i, reel: HTMLElement) =>
+        yPercent: (_i: number, reel: HTMLElement) =>
           (-100 * Number(reel.dataset.to)) / 20,
         duration: (i) => 1.6 + i * 0.35,
         delay: 0.6 + n * 0.12,
