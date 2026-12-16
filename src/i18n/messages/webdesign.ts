@@ -4,12 +4,12 @@ export const webdesign = {
     "city.valencia": "Valencia",
     "city.malaga": "Málaga",
     "city.cuenca.title":
-      "Software development, websites and AI in Cuenca | Kaizencode",
+      "Web design in Cuenca: websites, online stores and apps | Kaizencode",
     "city.cuenca.description":
-      "Websites, online stores, iOS apps and AI automation for businesses in Cuenca. Meet Omar, one of our partners, in person.",
-    "city.cuenca.heading": "Software development, websites and AI in Cuenca",
+      "Web design in Cuenca: custom websites, online stores, iOS apps and AI automation for businesses in Cuenca and its province. Meet Omar, one of our partners, in person.",
+    "city.cuenca.heading": "Web design in Cuenca",
     "city.cuenca.intro":
-      "Omar, one of the three Kaizencode partners, lives in Cuenca. If your business is in the city or anywhere in the province, you can meet in person to explain what you need: a website, an online store, an iPhone app or an AI agent that takes repetitive work off your plate. We know the city well: we built the website for Taberna Jovi, in the old town, and for Ágora, a maths academy, we built the website that ranks first on Google and the iOS app they use to run the academy day to day.",
+      "Omar, one of the three Kaizencode partners, lives in Cuenca. If your business is in the city or anywhere in the province, you can meet in person to explain what you need: the design of your website, an online store, an iPhone app or an AI agent that takes repetitive work off your plate. We know the city well: we built the website for Taberna Jovi, in the old town, and for Ágora, a maths academy, we built the website that ranks first on Google and the iOS app they use to run the academy day to day.",
     "city.valencia.title":
       "Software development, websites and AI in Valencia | Kaizencode",
     "city.valencia.description":
@@ -103,12 +103,12 @@ export const webdesign = {
     "city.valencia": "Valencia",
     "city.malaga": "Málaga",
     "city.cuenca.title":
-      "Desarrollo de software, webs e IA en Cuenca | Kaizencode",
+      "Diseño web en Cuenca: páginas web, tiendas online y apps | Kaizencode",
     "city.cuenca.description":
-      "Webs, tiendas online, apps para iOS y automatización con IA para negocios de Cuenca. Reúnete en persona con Omar, uno de nuestros socios.",
-    "city.cuenca.heading": "Desarrollo de software, webs e IA en Cuenca",
+      "Diseño web en Cuenca: páginas web a medida, tiendas online, apps para iOS y automatización con IA para negocios de Cuenca y provincia. Reúnete en persona con Omar, uno de nuestros socios.",
+    "city.cuenca.heading": "Diseño web en Cuenca",
     "city.cuenca.intro":
-      "Omar, uno de los tres socios de Kaizencode, vive en Cuenca. Si tu negocio está en la ciudad o en la provincia, podéis veros en persona para que le cuentes lo que necesitas: una web, una tienda online, una app para iPhone o un agente de IA que haga por ti el trabajo repetitivo. Conocemos bien la ciudad: hicimos la web de la Taberna Jovi, en el casco antiguo, y para la academia de matemáticas Ágora hicimos la web que aparece la primera en Google y la app para iOS con la que gestionan la academia cada día.",
+      "Omar, uno de los tres socios de Kaizencode, vive en Cuenca. Si tu negocio está en la ciudad o en la provincia, podéis veros en persona para que le cuentes lo que necesitas: el diseño de tu página web, una tienda online, una app para iPhone o un agente de IA que haga por ti el trabajo repetitivo. Conocemos bien la ciudad: hicimos la web de la Taberna Jovi, en el casco antiguo, y para la academia de matemáticas Ágora hicimos la web que aparece la primera en Google y la app para iOS con la que gestionan la academia cada día.",
     "city.valencia.title":
       "Desarrollo de software, webs e IA en Valencia | Kaizencode",
     "city.valencia.description":
