@@ -6,8 +6,11 @@
 // The real heading stays in the page for search engines and screen readers:
 // only once the dots are ready does it turn transparent ([data-particles] in
 // src/styles/global.css), so without JavaScript, or with reduced motion
-// (the caller gates this on it), the plain text shows. A canvas over the
-// hero section draws the dots; the loop sleeps whenever nothing moves.
+// (the caller gates this on it), the plain text shows. A canvas draws the
+// dots over the whole width of the screen, from the top of the page to the
+// bottom of the hero, so no dot is cut off at the edge of the content column
+// as it flies in, is pushed aside or drifts away; the dots keep coordinates
+// relative to the hero section. The loop sleeps whenever nothing moves.
 
 interface Dot {
   x: number
@@ -60,6 +63,11 @@ export function initHeroParticles(): (() => void) | void {
   let color = ""
   let width = 0
   let height = 0
+  // The canvas reaches past the section by these amounts, left and up
+  let left = 0
+  let up = 0
+  let fullWidth = 0
+  let fullHeight = 0
   let born = 0
   let frame = 0
   let pointer = { x: -1e4, y: -1e4 }
@@ -75,9 +83,18 @@ export function initHeroParticles(): (() => void) | void {
     const ratio = Math.min(window.devicePixelRatio || 1, 2)
     width = box.width
     height = box.height
-    canvas.width = Math.round(width * ratio)
-    canvas.height = Math.round(height * ratio)
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+    left = box.left
+    up = box.top + window.scrollY
+    fullWidth = document.documentElement.clientWidth
+    fullHeight = up + height
+    canvas.style.left = `${-left}px`
+    canvas.style.top = `${-up}px`
+    canvas.style.width = `${fullWidth}px`
+    canvas.style.height = `${fullHeight}px`
+    canvas.width = Math.round(fullWidth * ratio)
+    canvas.height = Math.round(fullHeight * ratio)
+    // Drawn in the section's coordinates, shifted to where it sits
+    ctx.setTransform(ratio, 0, 0, ratio, left * ratio, up * ratio)
 
     const style = getComputedStyle(word)
     const font = parseFloat(style.fontSize)
@@ -107,8 +124,9 @@ export function initHeroParticles(): (() => void) | void {
         // Off up and out from the middle of the word, as if blown away
         const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.4
         const far = 120 + Math.random() * 380
-        const sx = intro ? Math.random() * width : x
-        const sy = intro ? Math.random() * height : y
+        // As stars, anywhere on the first screen, edge to edge
+        const sx = intro ? -left + Math.random() * fullWidth : x
+        const sy = intro ? -up + Math.random() * fullHeight : y
         next.push({
           x: sx,
           y: sy,
@@ -141,7 +159,7 @@ export function initHeroParticles(): (() => void) | void {
     const py = pointer.y - box.top
     let moving = false
 
-    ctx.clearRect(0, 0, width, height)
+    ctx.clearRect(-left, -up, fullWidth, fullHeight)
     ctx.fillStyle = color
     // Stars waiting to set off, and stars in flight: they brighten and
     // grow on the way, following a path that bows a little to one side
@@ -216,7 +234,11 @@ export function initHeroParticles(): (() => void) | void {
   // as it starts, which would land every dot before the entrance plays
   const resize = new ResizeObserver(() => {
     const box = section.getBoundingClientRect()
-    if (Math.abs(box.width - width) < 1 && Math.abs(box.height - height) < 1)
+    if (
+      Math.abs(box.width - width) < 1 &&
+      Math.abs(box.height - height) < 1 &&
+      Math.abs(document.documentElement.clientWidth - fullWidth) < 1
+    )
       return
     clearTimeout(resizeTimer)
     resizeTimer = window.setTimeout(() => {
@@ -238,6 +260,8 @@ export function initHeroParticles(): (() => void) | void {
     document.documentElement.addEventListener("pointerleave", onLeave)
     window.addEventListener("scroll", wake, { passive: true })
     resize.observe(section)
+    // The section stops growing at the column's width; the screen may not
+    resize.observe(document.documentElement)
     theme.observe(document.documentElement, { attributeFilter: ["class"] })
     wake()
   })
