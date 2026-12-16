@@ -42,10 +42,7 @@ const altFor = (name: string, alt?: string) =>
   </h2>
   <div class="mt-8 grid gap-8 lg:mt-16 lg:grid-cols-12">
     <div class="hidden lg:col-span-7 lg:block">
-      <div
-        data-work-preview
-        class="relative aspect-[16/10] min-h-full overflow-hidden bg-muted"
-      >
+      <div data-work-preview class="relative h-full overflow-hidden bg-muted">
         {projects.map(({ slug, name, alt }, i) => (
           <img
             data-work-shot={slug}

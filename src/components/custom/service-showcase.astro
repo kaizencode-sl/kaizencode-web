@@ -1,0 +1,124 @@
+---
+// Real work in each panel of "what we do": a site in a browser with its phone
+// version in front, or the phones of an app or a bot playing the real screen
+// recording. Fills its box; the videos play only on screen (lazy-video.ts)
+import { type Lang } from "@/i18n/ui"
+import { useTranslations } from "@/i18n/utils"
+
+interface Props {
+  lang: Lang
+  kind: "shop" | "agent" | "web" | "app"
+}
+
+const { lang, kind } = Astro.props
+const t = useTranslations(lang)
+
+type Phone = { src: string; video?: string; width: number; height: number }
+const showcases: Record<
+  Props["kind"],
+  { name: string; site?: string; phones: Phone[] }
+> = {
+  shop: {
+    name: t("project.centauro"),
+    site: "/projects/centauro",
+    phones: [
+      { src: "/projects/centauro-mobile.webp", width: 780, height: 1688 },
+    ],
+  },
+  agent: {
+    name: t("project.lasercom"),
+    phones: [
+      {
+        src: "/projects/lasercom/published.webp",
+        width: 1206,
+        height: 2622,
+      },
+      {
+        src: "/projects/lasercom/bot-poster.webp",
+        video: "/projects/lasercom/bot.mp4",
+        width: 720,
+        height: 1560,
+      },
+    ],
+  },
+  web: {
+    name: t("project.jovi"),
+    site: "/projects/jovi",
+    phones: [{ src: "/projects/jovi-mobile.webp", width: 780, height: 1688 }],
+  },
+  app: {
+    name: t("project.appAgora"),
+    phones: [
+      { src: "/projects/app-agora/students.webp", width: 603, height: 1311 },
+      {
+        src: "/projects/app-agora/demo-poster.webp",
+        video: "/projects/app-agora/demo.mp4",
+        width: 590,
+        height: 1282,
+      },
+    ],
+  },
+}
+const { name, site, phones } = showcases[kind]
+---
+
+<div
+  class={`showcase ${site ? "showcase-site" : "showcase-phones"}`}
+  aria-hidden="true"
+>
+  {site && (
+    <div class="showcase-browser">
+      <div class="showcase-bar">
+        <span />
+        <span />
+        <span />
+      </div>
+      <img
+        src={`${site}-1100.webp`}
+        srcset={`${site}-960.webp 960w, ${site}-1100.webp 1100w, ${site}-1920.webp 1920w`}
+        sizes="(min-width: 64rem) 40vw, 90vw"
+        width="1100"
+        height="688"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  )}
+  {phones.map(({ src, video, width, height }) => (
+    <div class="showcase-phone">
+      {video ? (
+        <video
+          src={video}
+          poster={src}
+          width={width}
+          height={height}
+          data-lazy-autoplay
+          muted
+          loop
+          playsinline
+          preload="none"
+        />
+      ) : (
+        <img
+          src={src}
+          width={width}
+          height={height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+    </div>
+  ))}
+  <span class="showcase-label">
+    <span class="showcase-dot"></span>
+    {t("service.showcase.real")} · {name}
+  </span>
+</div>
+
+<script>
+  import { setupLazyVideos } from "@/lib/lazy-video"
+  setupLazyVideos()
+  document.addEventListener("astro:page-load", setupLazyVideos)
+</script>

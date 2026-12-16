@@ -6,6 +6,8 @@ import ContactSection from "@/components/custom/contact-section.astro"
 import ProcessSteps from "@/components/custom/process-steps.astro"
 import ProjectIndex from "@/components/custom/project-index.astro"
 import FaqSection from "@/components/custom/faq-section.astro"
+import TeamMap from "@/components/custom/team-map.astro"
+import ServiceShowcase from "@/components/custom/service-showcase.astro"
 import { SectionHeader } from "@/components/custom/section-header"
 import { BackToTop } from "@/components/custom/back-to-top"
 import { HeroTitle } from "@/components/custom/hero-title"
@@ -61,6 +63,15 @@ const projects = [
     caseHref: localizePath(lang, caseStudyPath("lasercom")),
   },
   {
+    slug: "picon",
+    name: t("project.picon"),
+    type: t("project.picon.type"),
+    result: t("project.picon.result"),
+    tags: t("project.picon.tags").split(","),
+    href: "https://piconsite.com/es",
+    caseHref: localizePath(lang, caseStudyPath("picon")),
+  },
+  {
     slug: "centauro",
     name: t("project.centauro"),
     type: t("project.centauro.type"),
@@ -110,7 +121,7 @@ const services = [
       t("service.ecommerce.include.2"),
       t("service.ecommerce.include.3"),
     ],
-    photo: "/services/ecommerce.webp",
+    demo: "shop" as const,
   },
   {
     title: t("service.custom.title"),
@@ -123,7 +134,7 @@ const services = [
       t("service.custom.include.2"),
       t("service.custom.include.3"),
     ],
-    photo: "/services/custom.webp",
+    demo: "agent" as const,
   },
   {
     title: t("service.web.title"),
@@ -136,7 +147,7 @@ const services = [
       t("service.web.include.2"),
       t("service.web.include.3"),
     ],
-    photo: "/services/web.webp",
+    demo: "web" as const,
   },
   {
     title: t("service.mobile.title"),
@@ -149,7 +160,7 @@ const services = [
       t("service.mobile.include.2"),
       t("service.mobile.include.3"),
     ],
-    photo: "/services/mobile.webp",
+    demo: "app" as const,
   },
 ]
 
@@ -165,6 +176,7 @@ const members = team.map(({ nameKey, roleKey, city, linkedin, avatar }) => ({
   role: t(roleKey),
   linkedin,
   src: avatar,
+  cityKey: city,
   city: t(`city.${city}`),
   cityHref: cityPath(city),
 }))
@@ -204,7 +216,7 @@ const faqSchema = {
     id="main-content"
     class="flex flex-1 flex-col justify-center gap-16 py-10 md:gap-24 md:py-16 [&_section[id]]:scroll-mt-24"
   >
-    <section class="flex min-h-[calc(100svh-8rem)] flex-col items-start justify-center">
+    <section class="relative flex min-h-[calc(100svh-8rem)] flex-col items-start justify-center">
       <div class="hero-in mb-6" style="--i: 0">
         <Badge
           variant="outline"
@@ -215,6 +227,7 @@ const faqSchema = {
       </div>
       <h1 class="w-full">
         <HeroTitle
+          data-hero-word
           text="Kaizencode"
           translate="no"
           className="text-[min(15vw,12.5rem)] leading-none font-bold tracking-tighter"
@@ -232,42 +245,44 @@ const faqSchema = {
       >
         {t("hero.support")}
       </p>
-      <div class="hero-in mt-8 flex flex-wrap gap-3" style="--i: 5">
-        <a
-          href="#contacto"
-          class={buttonVariants({
-            size: "lg",
-            className: "h-auto min-h-11 px-6 py-2 whitespace-normal shrink",
-          })}
-        >
-          {t("hero.cta.primary")}
-          <ArrowRight className="size-4" />
-        </a>
-        <a
-          href="#projects"
-          class={buttonVariants({
-            variant: "outline",
-            size: "lg",
-            className:
-              "h-auto min-h-11 border-foreground/20 px-6 py-2 whitespace-normal shrink",
-          })}
-        >
-          {t("hero.cta.secondary")}
-        </a>
-      </div>
-      <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-mono text-sm text-muted-foreground">
-        {stats.map(({ value, label }, i) => (
-          <li class="hero-in" style={`--i: ${6 + i}`}>
-            <span
-              class="font-semibold text-foreground tabular-nums"
-              data-count-up
+      <div class="mt-8 flex w-full flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <div class="hero-in flex flex-wrap gap-3" style="--i: 5">
+          <a
+            href="#contacto"
+            class={buttonVariants({
+              size: "lg",
+              className: "h-auto min-h-11 px-6 py-2 whitespace-normal shrink",
+            })}
+          >
+            {t("hero.cta.primary")}
+            <ArrowRight className="size-4" />
+          </a>
+          <a
+            href="#projects"
+            class={buttonVariants({
+              variant: "outline",
+              size: "lg",
+              className:
+                "h-auto min-h-11 border-foreground/20 px-6 py-2 whitespace-normal shrink",
+            })}
+          >
+            {t("hero.cta.secondary")}
+          </a>
+        </div>
+        <dl class="grid grid-cols-[1fr_1fr_auto] border-t border-border lg:border-t-0">
+          {stats.map(({ value, label }, i) => (
+            <div
+              class="hero-in flex flex-col-reverse justify-end gap-2 border-l border-border pt-4 pl-4 first:border-l-0 first:pl-0 sm:pr-6 lg:pt-0 lg:pl-6 lg:first:border-l lg:first:pl-6"
+              style={`--i: ${6 + i}`}
             >
-              {value}
-            </span>{" "}
-            {label}
-          </li>
-        ))}
-      </ul>
+              <dt class="font-mono text-xs text-muted-foreground">{label}</dt>
+              <dd class="text-[clamp(2.25rem,5vw,4rem)] leading-none font-bold tracking-tighter tabular-nums">
+                <span data-odometer>{value}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
 
     <section class="ml-[calc(50%-50vw)] w-screen" data-scramble-track>
@@ -298,7 +313,7 @@ const faqSchema = {
            motion lives in src/lib/animations.ts -->
       <ul class="ml-[calc(50%-50vw)] w-screen">
         {services.map(
-          ({ title, description, badge, href, link, includes, photo }, i) => {
+          ({ title, description, badge, href, link, includes, demo }, i) => {
             const surface = [
               "bg-foreground text-background",
               "bg-secondary text-foreground",
@@ -366,13 +381,7 @@ const faqSchema = {
                       </ul>
                     </div>
                     <div class="relative md:col-span-2 lg:col-span-4">
-                      <img
-                        src={photo}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        class="absolute inset-0 size-full object-cover"
-                      />
+                      <ServiceShowcase lang={lang} kind={demo} />
                     </div>
                   </div>
                   <div
@@ -429,60 +438,74 @@ const faqSchema = {
       </section>
     )}
 
-    <section id="about" class="reveal flex flex-col gap-8">
+    <section id="about" class="team flex flex-col gap-8">
       <SectionHeader title={t("about.title")} />
-      <div class="flex flex-col gap-3">
-        <p class="max-w-2xl text-xl font-semibold tracking-tight sm:text-2xl">
-          {t("about.highlight")}
-        </p>
-        <p class="max-w-2xl text-base text-muted-foreground sm:text-lg">
-          {t("about.description")}
-        </p>
-      </div>
-      <ul class="ml-[calc(50%-50vw)] w-screen overflow-clip border-b border-border/50">
-        {members.map(({ name, role, linkedin, src, city, cityHref }, i) => (
-          <li class="relative grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-t border-border/50 px-6 py-6 sm:flex sm:items-center sm:gap-10 sm:px-10 sm:py-10 lg:px-16">
-            <img
-              src={src.replace("size=112", "size=480")}
-              alt=""
-              width="240"
-              height="240"
-              loading="lazy"
-              class="size-20 shrink-0 rounded-full bg-muted object-cover sm:size-44 lg:size-60"
-            />
-            <div class="contents sm:flex sm:min-w-0 sm:flex-col sm:gap-3">
-              <h3
-                data-team-name={i % 2 ? "left" : "right"}
-                class="text-[min(10vw,20svh,10rem)] leading-none font-bold tracking-tighter sm:text-[min(13vw,20svh,10rem)]"
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12">
+        <div class="reveal flex flex-col gap-3 lg:col-span-5">
+          <p class="text-xl font-semibold tracking-tight sm:text-2xl">
+            {t("about.highlight")}
+          </p>
+          <p class="text-base text-muted-foreground sm:text-lg">
+            {t("about.description")}
+          </p>
+        </div>
+        <div class="lg:sticky lg:top-24 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <TeamMap
+            label={t("about.map.label")}
+            pins={members.map(({ name, role, cityKey, city, src }) => ({
+              city: cityKey,
+              name,
+              cityName: city,
+              role,
+              src,
+            }))}
+          />
+        </div>
+        <ul class="reveal border-b border-border/50 lg:col-span-5">
+          {members.map(
+            ({ name, role, linkedin, src, city, cityKey, cityHref }) => (
+              <li
+                data-city={cityKey}
+                class="team-row relative grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-x-4 border-t border-border/50 py-5"
               >
-                {name}
-              </h3>
-              <p class="col-span-2 text-base text-muted-foreground sm:text-lg">
-                {role}
-              </p>
-              <div class="col-span-2 flex flex-wrap gap-x-6">
-                <a
-                  href={cityHref}
-                  class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline-offset-4 after:absolute after:inset-0 hover:underline sm:text-base"
-                >
-                  <MapPin className="size-4" />
-                  {city}
-                </a>
-                <a
-                  href={linkedin}
-                  target="_blank"
-                  rel="noopener"
-                  aria-label={`${t("about.linkedin.label")} ${name} ${t("a11y.newTab")}`}
-                  class="relative z-10 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline sm:text-base"
-                >
-                  {t("about.linkedin")}
-                  <ExternalLink className="size-4" />
-                </a>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
+                <img
+                  src={src}
+                  alt=""
+                  width="112"
+                  height="112"
+                  loading="lazy"
+                  class="size-14 rounded-full bg-muted object-cover"
+                />
+                <div class="flex min-w-0 flex-col gap-1">
+                  <h3 class="text-2xl leading-none font-bold tracking-tighter sm:text-3xl">
+                    {name}
+                  </h3>
+                  <p class="text-sm text-muted-foreground">{role}</p>
+                  <div class="flex flex-wrap gap-x-5">
+                    <a
+                      href={cityHref}
+                      class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline-offset-4 after:absolute after:inset-0 hover:underline"
+                    >
+                      <MapPin className="size-4" />
+                      {city}
+                    </a>
+                    <a
+                      href={linkedin}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`${t("about.linkedin.label")} ${name} ${t("a11y.newTab")}`}
+                      class="relative z-10 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+                    >
+                      {t("about.linkedin")}
+                      <ExternalLink className="size-4" />
+                    </a>
+                  </div>
+                </div>
+              </li>
+            )
+          )}
+        </ul>
+      </div>
     </section>
 
     <FaqSection title={t("webdesign.faq.title")} faqs={faqs} />

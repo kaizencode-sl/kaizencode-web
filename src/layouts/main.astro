@@ -288,6 +288,56 @@ const structuredData = {
       />
     )}
 
+    <!--
+      Project <-> case study: the project's screenshot flies between the
+      list on the home page and the top of its case study, during
+      ClientRouter's view transition (styled in src/styles/global.css). Only
+      one image may carry the name on each side, so it is given just before
+      each snapshot: the old page's in astro:before-preparation, the new
+      page's in astro:before-swap. Inline, so it runs once and outlives swaps
+    -->
+    <script is:inline>
+      ;(() => {
+        const NAME = "case-shot"
+        const wide = matchMedia("(min-width: 64rem)")
+        // The image of the project behind a link to its case study: the
+        // list's big preview on wide screens, the row's own photo below
+        const shotFor = (doc, path) => {
+          const link = doc.querySelector(`[data-work-row] a[href="${path}"]`)
+          const row = link && link.closest("[data-work-row]")
+          if (!row) return null
+          if (!wide.matches) return row.querySelector(".work-photo")
+          const shot = doc.querySelector(
+            `[data-work-shot="${row.dataset.workRow}"]`
+          )
+          doc
+            .querySelectorAll("[data-work-shot]")
+            .forEach((el) => el.toggleAttribute("data-active", el === shot))
+          return shot
+        }
+        const clear = (doc) =>
+          doc
+            .querySelectorAll("[data-work-shot], .work-photo, [data-case-shot]")
+            .forEach((el) => (el.style.viewTransitionName = ""))
+        document.addEventListener("astro:before-preparation", (event) => {
+          clear(document)
+          const shot =
+            document.querySelector("[data-case-shot]") ||
+            shotFor(document, event.to.pathname)
+          if (shot) shot.style.viewTransitionName = NAME
+        })
+        document.addEventListener("astro:before-swap", (event) => {
+          const doc = event.newDocument
+          const caseShot = doc.querySelector("[data-case-shot]")
+          const shot = caseShot || shotFor(doc, event.from.pathname)
+          if (!shot) return
+          shot.style.viewTransitionName = NAME
+          // It flies into place, so it skips its own fade in
+          shot.classList.remove("hero-in")
+        })
+      })()
+    </script>
+
     <!-- Structured data -->
     <script
       is:inline

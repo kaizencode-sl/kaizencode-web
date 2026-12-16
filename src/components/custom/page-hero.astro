@@ -1,8 +1,9 @@
 ---
 import { ArrowLeft } from "lucide-react"
 
-// The opening of every inner page: a way back, the title at display size and,
-// under a hairline, the tag, the intro and whatever the page puts in the slot
+// The opening of every inner page: a way back, an optional cover (the "cover"
+// slot, a case study's screenshot), the title at display size and, under a
+// hairline, the tag, the intro and whatever the page puts in the slot
 export interface Props {
   back: { href: string; label: string }
   badge: string
@@ -22,6 +23,7 @@ const { back, badge, heading, intro } = Astro.props
     <ArrowLeft className="size-3.5" />
     {back.label}
   </a>
+  <slot name="cover" />
   <h1
     class="hero-in text-[min(10.5vw,6.5rem)] leading-[1.05] font-bold tracking-tighter text-balance"
     style="--i: 1"

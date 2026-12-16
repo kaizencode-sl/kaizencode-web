@@ -9,9 +9,12 @@ import {
   mailtoHref,
   whatsappHref,
 } from "@/lib/contact"
+import { team } from "@/lib/team"
 
 // The closing contact panel shared by every page, full-screen and inverted;
-// each page brings its own pitch and email subject
+// each page brings its own pitch and email subject. The faces under the
+// buttons say who answers. Its entrance (a dome of the inverted colour rising
+// to fill the screen) is in animateServicesStack, src/lib/animations.ts
 export interface Props {
   lang: Lang
   title: UiKey
@@ -32,7 +35,7 @@ const whatsapp = whatsappHref(t("contact.whatsapp.message"))
 >
   <div
     data-close
-    class="flex origin-bottom md:min-h-[calc(100svh-4rem)] flex-col justify-between gap-10 bg-foreground p-6 text-background sm:p-10 lg:px-16"
+    class="flex md:min-h-[calc(100svh-4rem)] flex-col justify-between gap-10 bg-foreground p-6 text-background sm:p-10 lg:px-16"
   >
     <h2 class="text-[min(10.5vw,14svh,6.5rem)] leading-[1.05] font-bold tracking-tighter text-balance">
       {t(title)}
@@ -81,6 +84,22 @@ const whatsapp = whatsappHref(t("contact.whatsapp.message"))
           {t("contact.instagram.button")}
           <span class="sr-only"> {t("a11y.newTab")}</span>
         </a>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="flex shrink-0 -space-x-3" aria-hidden="true">
+          {team.map(({ avatar }) => (
+            <img
+              src={avatar}
+              alt=""
+              width="40"
+              height="40"
+              loading="lazy"
+              decoding="async"
+              class="size-10 rounded-full bg-background/20 object-cover ring-2 ring-foreground"
+            />
+          ))}
+        </span>
+        <p class="text-sm text-background/75">{t("contact.team")}</p>
       </div>
     </div>
     <div class="flex flex-col gap-2">

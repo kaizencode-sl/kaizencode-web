@@ -1,0 +1,297 @@
+---
+// Spain as a field of dots, like the stars behind the page, with the team's
+// faces pinned on their cities and arcs between them. The scroll lights the
+// dots in a wave out from the three cities until it covers the country
+// ("we work all over Spain"), and the arcs draw themselves; see
+// [data-team-map] in src/lib/animations.ts. Hovering a pin lights its person
+// in the list and the other way round (src/styles/global.css). The dots are
+// worked out here at build time from a simplified outline, so the page ships
+// only a few paths and no map data or library
+import type { City } from "@/lib/team"
+
+interface Props {
+  label: string
+  pins: {
+    city: City
+    name: string
+    cityName: string
+    role: string
+    src: string
+  }[]
+}
+
+const { label, pins } = Astro.props
+
+// Longitude, latitude, clockwise from Cape Finisterre
+const peninsula = [
+  [-9.27, 42.88],
+  [-8.4, 43.37],
+  [-7.68, 43.79],
+  [-7.04, 43.56],
+  [-5.66, 43.58],
+  [-3.8, 43.47],
+  [-2.93, 43.42],
+  [-1.79, 43.38],
+  [-1.4, 43.05],
+  [-0.7, 42.85],
+  [0.0, 42.68],
+  [0.7, 42.86],
+  [1.45, 42.6],
+  [2.0, 42.42],
+  [3.17, 42.44],
+  [3.32, 42.32],
+  [3.2, 41.9],
+  [2.78, 41.65],
+  [2.17, 41.38],
+  [1.25, 41.1],
+  [0.85, 40.7],
+  [0.2, 40.3],
+  [-0.03, 39.98],
+  [-0.33, 39.45],
+  [-0.15, 39.0],
+  [0.23, 38.73],
+  [-0.48, 38.34],
+  [-0.75, 37.85],
+  [-0.7, 37.63],
+  [-0.98, 37.58],
+  [-1.62, 37.37],
+  [-1.9, 37.0],
+  [-2.19, 36.72],
+  [-2.46, 36.83],
+  [-3.52, 36.72],
+  [-4.42, 36.7],
+  [-4.88, 36.5],
+  [-5.35, 36.15],
+  [-5.6, 36.01],
+  [-6.03, 36.2],
+  [-6.3, 36.53],
+  [-6.4, 36.8],
+  [-6.95, 37.2],
+  [-7.4, 37.18],
+  [-7.5, 37.6],
+  [-7.1, 38.0],
+  [-7.3, 38.45],
+  [-7.05, 38.9],
+  [-7.3, 39.45],
+  [-7.53, 39.67],
+  [-6.9, 40.25],
+  [-6.85, 41.0],
+  [-6.2, 41.6],
+  [-6.6, 41.95],
+  [-7.6, 41.85],
+  [-8.2, 42.1],
+  [-8.88, 41.87],
+  [-8.85, 42.3],
+  [-9.05, 42.6],
+]
+const islands = [
+  [
+    [2.35, 39.55],
+    [2.7, 39.93],
+    [3.2, 39.95],
+    [3.47, 39.7],
+    [3.2, 39.35],
+    [2.75, 39.38],
+  ],
+  [
+    [3.82, 40.0],
+    [4.3, 39.95],
+    [4.3, 39.82],
+    [3.85, 39.92],
+  ],
+  [
+    [1.2, 38.87],
+    [1.3, 39.08],
+    [1.6, 39.1],
+    [1.58, 38.92],
+  ],
+]
+const cityAt: Record<City, [number, number]> = {
+  cuenca: [-2.13, 40.07],
+  valencia: [-0.38, 39.47],
+  malaga: [-4.42, 36.72],
+}
+
+// Equirectangular, squashed east-west by the cosine of Spain's latitude
+const west = -9.5
+const north = 44
+const squash = Math.cos((40 * Math.PI) / 180)
+const scale = 100
+const project = ([lon, lat]: number[]) => [
+  (lon - west) * squash * scale,
+  (north - lat) * scale,
+]
+const width = Math.round((4.6 - west) * squash * scale)
+const height = Math.round((north - 35.8) * scale)
+
+const inside = (lon: number, lat: number, ring: number[][]) => {
+  let hit = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]
+    const [xj, yj] = ring[j]
+    if (
+      yi > lat !== yj > lat &&
+      lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi
+    )
+      hit = !hit
+  }
+  return hit
+}
+
+// A square grid of dots, grouped in bands by how far each is from the
+// nearest city, so the wave can light one band after another
+const step = 0.17
+const bands = 10
+const cities = Object.values(cityAt).map(project)
+const far = Math.hypot(width, height) * 0.62
+const paths: string[] = Array.from({ length: bands }, () => "")
+for (let lat = north; lat > 35.8; lat -= step) {
+  for (let lon = west; lon < 4.6; lon += step / squash) {
+    if (![peninsula, ...islands].some((ring) => inside(lon, lat, ring)))
+      continue
+    const [x, y] = project([lon, lat])
+    const near = Math.min(
+      ...cities.map(([cx, cy]) => Math.hypot(x - cx, y - cy))
+    )
+    const band = Math.min(bands - 1, Math.floor((near / far) * bands))
+    paths[band] += `M${x.toFixed(0)} ${y.toFixed(0)}h0`
+  }
+}
+
+const place = (city: City) => {
+  const [x, y] = project(cityAt[city])
+  return { x, y, left: `${(x / width) * 100}%`, top: `${(y / height) * 100}%` }
+}
+const [cu, va, ma] = (["cuenca", "valencia", "malaga"] as const).map(place)
+// Arcs that bow north between each pair of cities
+const arc = (a: typeof cu, b: typeof cu, lift: number) =>
+  `M${a.x.toFixed(0)} ${a.y.toFixed(0)}Q${((a.x + b.x) / 2).toFixed(0)} ${(Math.min(a.y, b.y) - lift).toFixed(0)} ${b.x.toFixed(0)} ${b.y.toFixed(0)}`
+// Each arc with the two cities it joins, to light the ones of a city
+const arcs = [
+  { d: arc(cu, va, 60), cities: "cuenca valencia" },
+  { d: arc(ma, cu, 90), cities: "malaga cuenca" },
+  { d: arc(ma, va, 150), cities: "malaga valencia" },
+]
+---
+
+<div
+  data-team-map
+  role="img"
+  aria-label={label}
+  class="team-map relative w-full"
+  style={`aspect-ratio: ${width} / ${height}`}
+>
+  <div class="team-map-tilt absolute inset-0">
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      class="absolute inset-0 size-full overflow-visible"
+      aria-hidden="true"
+    >
+      <g id="team-map-dots">
+        {paths.map((d, i) => (
+          <path class="team-map-dots" d={d} style={`--d: ${i / bands}`} />
+        ))}
+      </g>
+    </svg>
+    {/* The same dots, bright, seen only through a light that follows the
+        pointer and through the ring of a wave out from a city */}
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      class="team-map-glow team-map-spot absolute inset-0 size-full"
+      aria-hidden="true"
+    >
+      <use href="#team-map-dots" />
+    </svg>
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      class="team-map-glow team-map-wave absolute inset-0 size-full"
+      aria-hidden="true"
+    >
+      <use href="#team-map-dots" />
+    </svg>
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      class="absolute inset-0 size-full overflow-visible"
+      aria-hidden="true"
+    >
+      {arcs.map(({ d, cities }) => (
+        <g data-cities={cities}>
+          <path class="team-map-arc" d={d} pathLength="1" />
+          <path class="team-map-flow" d={d} pathLength="1" />
+        </g>
+      ))}
+    </svg>
+    {pins.map(({ city, name, cityName, role, src }) => {
+      const { left, top } = place(city)
+      return (
+        <span
+          class="team-pin"
+          data-pin={city}
+          style={`left: ${left}; top: ${top}`}
+        >
+          <span class="team-pin-ring" />
+          <img src={src} alt="" width="96" height="96" loading="lazy" />
+          <span class="team-pin-label">
+            <span>
+              <b>{name}</b> · {cityName}
+            </span>
+            <span class="team-pin-role">{role}</span>
+          </span>
+        </span>
+      )
+    })}
+  </div>
+</div>
+
+<script>
+  // The pointer over the map: the light follows it and the map leans
+  // toward it. A person, on the map or in the list, sends a wave out from
+  // their city and lights their arcs
+  document.querySelectorAll<HTMLElement>("[data-team-map]").forEach((map) => {
+    const section = map.closest<HTMLElement>(".team") ?? map
+    const moving = matchMedia("(prefers-reduced-motion: no-preference)")
+    const fine = matchMedia("(pointer: fine)")
+    let frame = 0
+    map.addEventListener("pointermove", (event) => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const box = map.getBoundingClientRect()
+        const x = (event.clientX - box.left) / box.width
+        const y = (event.clientY - box.top) / box.height
+        map.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`)
+        map.style.setProperty("--my", `${(y * 100).toFixed(1)}%`)
+        map.style.setProperty("--spot", "1")
+        if (moving.matches && fine.matches) {
+          map.style.setProperty("--ry", `${((x - 0.5) * 10).toFixed(2)}deg`)
+          map.style.setProperty("--rx", `${((0.5 - y) * 8).toFixed(2)}deg`)
+        }
+      })
+    })
+    map.addEventListener("pointerleave", () => {
+      cancelAnimationFrame(frame)
+      map.style.setProperty("--spot", "0")
+      map.style.setProperty("--rx", "0deg")
+      map.style.setProperty("--ry", "0deg")
+    })
+
+    const wave = (city: string) => {
+      const pin = map.querySelector<HTMLElement>(`[data-pin="${city}"]`)
+      if (!pin) return
+      map.dataset.hot = city
+      map.style.setProperty("--cx", pin.style.left)
+      map.style.setProperty("--cy", pin.style.top)
+      // Restart the ring even when it is still running
+      map.classList.remove("is-waving")
+      void map.offsetWidth
+      map.classList.add("is-waving")
+    }
+    const calm = () => delete map.dataset.hot
+    section
+      .querySelectorAll<HTMLElement>("[data-pin], [data-city]")
+      .forEach((el) => {
+        const city = el.dataset.pin ?? el.dataset.city ?? ""
+        el.addEventListener("pointerenter", () => wave(city))
+        el.addEventListener("pointerleave", calm)
+      })
+  })
+</script>

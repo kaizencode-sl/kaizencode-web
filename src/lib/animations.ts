@@ -2,6 +2,8 @@ import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { SplitText } from "gsap/SplitText"
 import Lenis from "lenis"
+import { createMac, STEP_P } from "./process-mac"
+import { initHeroParticles } from "./hero-particles"
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
@@ -91,33 +93,55 @@ function animateRows(track: HTMLElement) {
     })
 }
 
-// The process. The mark turns in space with the scroll; each row plays once
-// as it arrives, so nothing rests half revealed
-function animateProcess() {
-  gsap.utils.toArray<HTMLElement>("[data-process]").forEach((track) => {
-    gsap.fromTo(
-      track.querySelector("[data-process-mark]"),
-      { rotateY: -55, transformPerspective: 700 },
-      {
-        rotateY: 55,
-        ease: "none",
-        scrollTrigger: {
-          trigger: track,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: SCRUB,
-        },
+// The process (src/components/custom/process-steps.astro): the scroll through
+// its track runs the whole scene, as on the Wine landing. The MacBook comes
+// into the stuck stage shut, its lid opens slowly over about a screen of
+// scroll until the screen lights up, then the four steps play on the screen,
+// a screen of scroll each, under their own caption. With reduced motion
+// nothing scrubs: it is open and shows each step settled
+function initProcess() {
+  document
+    .querySelectorAll<HTMLElement>("[data-process-track]")
+    .forEach((track) => {
+      const paint = createMac(track)
+      if (!paint) return
+      const captions = [
+        ...track.querySelectorAll<HTMLElement>("[data-process-step]"),
+      ]
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches
+      const part = (t: number, a: number, b: number) =>
+        Math.min(1, Math.max(0, (t - a) / (b - a)))
+      let active = -2
+      const render = (t: number) => {
+        const p = part(t, 0.2, 0.96) * 4
+        const step = Math.min(3, Math.floor(p))
+        if (step !== active) {
+          active = step
+          captions.forEach((c, n) =>
+            c.toggleAttribute("data-active", n === step)
+          )
+        }
+        if (still) paint(STEP_P[step], 1)
+        else paint(p, part(t, 0, 0.18))
       }
-    )
-    gsap.from(track.querySelector("[data-process-aside] ul"), {
-      y: 32,
-      opacity: 0,
-      duration: 0.9,
-      ease: "power3.out",
-      scrollTrigger: { trigger: track, start: "top 70%", once: true },
+      const range = { trigger: track, start: STACK_TOP, end: "bottom bottom" }
+      if (still) {
+        ScrollTrigger.create({
+          ...range,
+          onUpdate: (st) => render(st.progress),
+        })
+        render(0)
+        return
+      }
+      const state = { t: 0 }
+      gsap.to(state, {
+        t: 1,
+        ease: "none",
+        onUpdate: () => render(state.t),
+        scrollTrigger: { ...range, scrub: SCRUB },
+      })
+      render(0)
     })
-    animateRows(track)
-  })
 }
 
 // Wide type that travels with the scroll: the marquee, the team's names and
@@ -136,24 +160,34 @@ function animateTravellingType() {
       },
     })
   })
-  gsap.utils.toArray<HTMLElement>("[data-team-name]").forEach((name) => {
-    gsap.from(name, {
-      xPercent: name.dataset.teamName === "left" ? -14 : 14,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: name,
-        start: "top bottom",
-        end: "center 55%",
-        scrub: SCRUB,
-      },
-    })
+  // The team map (src/components/custom/team-map.astro): the dots light up
+  // in a wave out from the three cities and the arcs between them draw
+  // themselves. Without motion the CSS defaults show it all lit
+  gsap.utils.toArray<HTMLElement>("[data-team-map]").forEach((map) => {
+    gsap.fromTo(
+      map,
+      { "--r": 0, "--draw": 0 },
+      {
+        "--r": 1.15,
+        "--draw": 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: map,
+          start: "top 85%",
+          end: "bottom 60%",
+          scrub: SCRUB,
+        },
+      }
+    )
   })
+  // The closing panel rises as a dome from the bottom edge until it fills the
+  // screen (140% reaches the far corners even on a tall phone)
   gsap.utils.toArray<HTMLElement>("[data-close]").forEach((panel) => {
     gsap.fromTo(
       panel,
-      { scale: 0.86 },
+      { clipPath: "circle(18% at 50% 100%)" },
       {
-        scale: 1,
+        clipPath: "circle(140% at 50% 100%)",
         ease: "none",
         scrollTrigger: {
           trigger: panel.parentElement,
@@ -289,12 +323,64 @@ function animateServicesStack() {
   })
 }
 
+// The hero's figures roll in like an odometer: each digit becomes a reel of
+// 0–9 twice over that spins up to it, the right-hand reels longest. The
+// markup keeps the plain figure, so crawlers and reduced motion read "10+"
+function rollOdometers() {
+  const figures = document.querySelectorAll<HTMLElement>("[data-odometer]")
+  figures.forEach((el, n) => {
+    const value = el.textContent?.trim() ?? ""
+    const label = document.createElement("span")
+    label.className = "sr-only"
+    label.textContent = value
+    const face = document.createElement("span")
+    face.className = "odometer"
+    face.setAttribute("aria-hidden", "true")
+    const reels: HTMLElement[] = []
+    for (const char of value) {
+      const cell = document.createElement("span")
+      if (/\d/.test(char)) {
+        cell.className = "odometer-window"
+        const reel = document.createElement("span")
+        reel.className = "odometer-reel"
+        reel.dataset.to = String(10 + Number(char))
+        for (let i = 0; i < 20; i++) {
+          const digit = document.createElement("span")
+          digit.textContent = String(i % 10)
+          reel.append(digit)
+        }
+        cell.append(reel)
+        reels.push(reel)
+      } else {
+        cell.textContent = char
+      }
+      face.append(cell)
+    }
+    el.replaceChildren(label, face)
+    gsap.fromTo(
+      reels,
+      { yPercent: 0 },
+      {
+        yPercent: (i, reel: HTMLElement) =>
+          (-100 * Number(reel.dataset.to)) / 20,
+        duration: (i) => 1.6 + i * 0.35,
+        delay: 0.6 + n * 0.12,
+        ease: "power4.out",
+      }
+    )
+  })
+  return () =>
+    figures.forEach((el) => {
+      el.textContent = el.querySelector(".sr-only")?.textContent ?? ""
+    })
+}
+
 // Scroll and data animations, driven by the markup (the page entrance,
 // .stars-in / .header-in / .blur-in / .hero-in, is CSS in src/styles/global.css):
 //   .reveal      each block fades and rises into place as it enters, on load
 //                or scroll (hidden from first paint by the .js rule in CSS)
 //   [data-stagger]  its cards rise one by one instead of as one block
-//   [data-count-up]  "10+" counts up from 0
+//   [data-odometer]  "10+" rolls in, see rollOdometers
 //   [data-work]    the projects, see animateProjectIndex
 //   [data-stack-panel]  the services stack, see animateServicesStack
 //   Lenis        eased wheel scrolling; touch keeps native scrolling
@@ -305,6 +391,8 @@ export function initAnimations() {
   // Tells the failsafe in layouts/main.astro that the reveals are running
   document.documentElement.dataset.reveal = "on"
   const mm = gsap.matchMedia()
+  // The hero's word made of stars, first since it is the first thing seen
+  mm.add("(prefers-reduced-motion: no-preference)", () => initHeroParticles())
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     // Wheel only. Lenis writes instant scroll positions, so html's
@@ -350,26 +438,10 @@ export function initAnimations() {
         }),
     })
 
-    document.querySelectorAll<HTMLElement>("[data-count-up]").forEach((el) => {
-      const match = el.textContent?.trim().match(/^(\d+)(.*)$/)
-      if (!match) return
-      const [whole, digits, suffix] = match
-      // Reserve the final width so counting does not shift the layout
-      el.style.display = "inline-block"
-      el.style.minWidth = `${whole.length}ch`
-      const counter = { value: 0 }
-      el.textContent = `0${suffix}`
-      gsap.to(counter, {
-        value: Number(digits),
-        duration: 1.4,
-        delay: 0.7,
-        ease: "power4.out",
-        onUpdate: () =>
-          void (el.textContent = `${Math.round(counter.value)}${suffix}`),
-      })
-    })
+    const restoreOdometers = rollOdometers()
 
     return () => {
+      restoreOdometers()
       gsap.ticker.remove(tick)
       gsap.ticker.lagSmoothing(500, 33)
       root.removeAttribute("data-page-moving")
@@ -397,7 +469,7 @@ export function initAnimations() {
     initProjectIndex,
     () => mm.add(motion, animateProjectIndex),
     () => mm.add("(hover: none)", lightRowsOnTouch),
-    () => mm.add(motion, animateProcess),
+    initProcess,
     () => mm.add(motion, animateCharTitles),
     () =>
       mm.add(motion, () =>
