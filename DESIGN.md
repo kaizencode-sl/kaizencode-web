@@ -238,7 +238,7 @@ Quiet and confident: rounded, compact, no hue.
 `SectionHeader` is just the section `h2`: 30px semibold (24px on mobile), balanced, left-aligned, 32px above the content.
 
 ### Process steps
-`ProcessSteps` (`src/components/custom/process-steps.astro`), on every service page: from `lg` a side column with the `/{` mark and a short list of who we are, then the title at display size and one row per step, divided by hairlines: small mono number, short name, muted sentence. Numbers are labels here, never display type. The mark turns in space with the scroll (scrubbed); the title's letters and each row's line and cells play once as they arrive (`animateProcess`). Never mask this text: a row caught mid-scroll looks cut off. With reduced motion or no JavaScript everything is simply visible.
+`ProcessSteps` (`src/components/custom/process-steps.astro`), on the home page and every service page: the title at display size, a line of facts, and a MacBook built in CSS 3D that sticks under the header while the scroll opens its lid and plays the four steps on its screen, each under its own caption. The track is 280svh, under two screens of travel: it sits between the pitch and the contact panel, so keep it short. With reduced motion each step shows settled; without JavaScript the captions are a plain list over the finished screen.
 
 ### Intro
 On the home page only, once per visit: a full-screen `.site-intro` with the wordmark faint at first, its letters lighting up one by one in step with a progress line, and a developer joke; after about two seconds it wipes upward (a clip) while the hero's entrance starts behind it. CSS only, with no fake percentage and no waiting on assets. Skipped with reduced motion or without JavaScript.

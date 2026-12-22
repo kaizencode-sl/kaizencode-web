@@ -10,41 +10,28 @@ import {
 } from "@/components/ui/sheet"
 import { ThemeProvider } from "next-themes"
 import { ThemeTogglerButton } from "@/components/custom/theme-toggler-button"
-import { LanguageSelector } from "@/components/custom/language-selector"
-import { ui, defaultLang, type Lang } from "@/i18n/ui"
-import { localizePath } from "@/i18n/utils"
-import { guidesPath } from "@/lib/guides"
+import {
+  LanguageSelector,
+  type LanguageLink,
+} from "@/components/custom/language-selector"
 
-interface HeaderProps {
-  lang?: Lang
-  // Current page path, so the language links can point at its translation
-  path: string
+// Everything it says comes in as props: importing the translations here would
+// send the whole site's copy, in both languages, to every visitor
+export interface HeaderProps {
+  homeHref: string
+  labels: { home: string; menu: string; menuClose: string; theme: string }
+  navLinks: { label: string; href: string }[]
+  languages: LanguageLink[]
 }
 
-export function Header({ lang = defaultLang, path }: HeaderProps) {
-  const base = import.meta.env.BASE_URL.endsWith("/")
-    ? import.meta.env.BASE_URL
-    : import.meta.env.BASE_URL + "/"
-  const t = (key: keyof (typeof ui)[typeof defaultLang]) =>
-    ui[lang]?.[key] ?? ui[defaultLang][key]
-
-  const homeHref = lang === defaultLang ? base : `${base}${lang}/`
-
-  const navLinks = [
-    { label: t("nav.projects"), href: `${homeHref}#projects` },
-    { label: t("nav.services"), href: `${homeHref}#services` },
-    { label: t("nav.guides"), href: localizePath(lang, guidesPath) },
-    { label: t("nav.about"), href: `${homeHref}#about` },
-    { label: t("nav.contact"), href: `${homeHref}#contacto` },
-  ]
-
+export function Header({ homeHref, labels, navLinks, languages }: HeaderProps) {
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" storageKey="theme">
       <header className="header-in sticky top-0 z-50 border-b border-border/50 bg-background/95">
         <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between px-6">
           <a
             href={homeHref}
-            aria-label={t("nav.home")}
+            aria-label={labels.home}
             className="inline-flex min-h-11 min-w-11 items-center text-lg font-bold tracking-tighter no-underline"
           >
             {`/{`}
@@ -63,14 +50,14 @@ export function Header({ lang = defaultLang, path }: HeaderProps) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <LanguageSelector currentLang={lang} path={path} />
+            <LanguageSelector links={languages} />
             <ThemeTogglerButton
               variant="ghost"
               size="sm"
               direction="ltr"
               modes={["light", "dark"]}
               className="pointer-coarse:size-11"
-              aria-label={t("nav.theme")}
+              aria-label={labels.theme}
             />
 
             <Sheet>
@@ -79,7 +66,7 @@ export function Header({ lang = defaultLang, path }: HeaderProps) {
                   variant="ghost"
                   size="icon-sm"
                   className="pointer-coarse:size-11"
-                  aria-label={t("nav.menu")}
+                  aria-label={labels.menu}
                 >
                   <Menu className="size-5" />
                 </Button>
@@ -93,7 +80,7 @@ export function Header({ lang = defaultLang, path }: HeaderProps) {
                   <div className="flex items-center justify-between">
                     <a
                       href={homeHref}
-                      aria-label={t("nav.home")}
+                      aria-label={labels.home}
                       className="inline-flex min-h-11 min-w-11 items-center text-lg font-bold tracking-tighter no-underline"
                     >
                       {`/{`}
@@ -103,7 +90,7 @@ export function Header({ lang = defaultLang, path }: HeaderProps) {
                         variant="ghost"
                         size="icon-sm"
                         className="pointer-coarse:size-11"
-                        aria-label={t("nav.menu.close")}
+                        aria-label={labels.menuClose}
                       >
                         <X className="size-5" />
                       </Button>

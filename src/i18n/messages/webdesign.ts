@@ -105,7 +105,7 @@ export const webdesign = {
     "city.cuenca.title":
       "Diseño web en Cuenca: páginas web, tiendas online y apps | Kaizencode",
     "city.cuenca.description":
-      "Diseño web en Cuenca: páginas web a medida, tiendas online, apps para iOS y automatización con IA para negocios de Cuenca y provincia. Reúnete en persona con Omar, uno de nuestros socios.",
+      "Diseño web en Cuenca: páginas web, tiendas online, apps y automatización con IA para negocios de la provincia. Reúnete en persona con Omar, uno de los socios.",
     "city.cuenca.heading": "Diseño web en Cuenca",
     "city.cuenca.intro":
       "Omar, uno de los tres socios de Kaizencode, vive en Cuenca. Si tu negocio está en la ciudad o en la provincia, podéis veros en persona para que le cuentes lo que necesitas: el diseño de tu página web, una tienda online, una app para iPhone o un agente de IA que haga por ti el trabajo repetitivo. Conocemos bien la ciudad: hicimos la web de la Taberna Jovi, en el casco antiguo, y para la academia de matemáticas Ágora hicimos la web que aparece la primera en Google y la app para iOS con la que gestionan la academia cada día.",
@@ -115,7 +115,7 @@ export const webdesign = {
       "Webs, tiendas online, apps para iOS y automatización con IA para negocios de Valencia. Reúnete en persona con José María, uno de nuestros socios.",
     "city.valencia.heading": "Desarrollo de software, webs e IA en Valencia",
     "city.valencia.intro":
-      "José María, uno de los tres socios de Kaizencode, vive en Valencia. Si tu negocio está en la ciudad o en el área metropolitana, podéis veros en persona para que le cuentes lo que necesitas: una web, una tienda online, una app para iPhone o un agente de IA que haga por ti el trabajo repetitivo. Hemos trabajado con negocios de la zona, como la Farmacia Ortopedia Albiñana de Bétera, y mantenemos tiendas B2B de distribuidores nacionales.",
+      "José María, uno de los tres socios de Kaizencode, vive en Valencia. Si tu negocio está en la ciudad o en el área metropolitana, podéis veros en persona para que le cuentes lo que necesitas: una web, una tienda online, una app para iPhone o un agente de IA que haga por ti el trabajo repetitivo. Hemos trabajado con negocios de la zona, como el taller láser Lasercom de Riba-roja de Túria y la Farmacia Ortopedia Albiñana de Bétera, y mantenemos tiendas B2B de distribuidores nacionales.",
     "city.malaga.title":
       "Desarrollo de software, webs e IA en Málaga | Kaizencode",
     "city.malaga.description":

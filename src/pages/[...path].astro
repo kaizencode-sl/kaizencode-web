@@ -95,6 +95,9 @@ const breadcrumbs = page.guide
           ]
         : []
 
+// Case studies share their own screenshot
+const image = page.slug ? `/og/${page.slug}.jpg` : "/og/og-image.png"
+
 const schema: Record<string, unknown>[] = []
 if (service || page.city || page.sector) {
   schema.push({
@@ -123,7 +126,7 @@ if (page.guide) {
     description: t(page.description),
     url,
     mainEntityOfPage: { "@id": `${url}#webpage` },
-    image: `${site}/og/og-image.png`,
+    image: `${site}${image}`,
     datePublished: updated,
     dateModified: updated,
     inLanguage: lang,
@@ -139,7 +142,7 @@ if (caseStudy) {
     description: t(page.description),
     url,
     mainEntityOfPage: { "@id": `${url}#webpage` },
-    image: `${site}/og/og-image.png`,
+    image: `${site}${image}`,
     inLanguage: lang,
     author: organization,
     publisher: organization,
@@ -154,6 +157,7 @@ if (caseStudy) {
   description={t(page.description)}
   breadcrumbs={breadcrumbs}
   schema={schema}
+  image={image}
 >
   {page.slug && <CaseStudyContent lang={lang} slug={page.slug} />}
   {page.city && <WebDesignContent lang={lang} city={page.city} />}

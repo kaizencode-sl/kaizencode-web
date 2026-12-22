@@ -2,9 +2,10 @@
 import "@/styles/global.css"
 import { ClientRouter } from "astro:transitions"
 import { ui, languages, defaultLang, type Lang } from "@/i18n/ui"
-import { getAlternatePath } from "@/i18n/utils"
+import { getAlternatePath, localizePath } from "@/i18n/utils"
+import { guidesPath } from "@/lib/guides"
 import { cities, cityRegions, team } from "@/lib/team"
-import { company, companyProfiles, email } from "@/lib/contact"
+import { company, companyProfiles, email, whatsappDisplay } from "@/lib/contact"
 import { tagsEnabled } from "@/lib/ads"
 import { Header } from "@/components/custom/header"
 import CookieBanner from "@/components/custom/cookie-banner.astro"
@@ -20,6 +21,8 @@ export interface Props {
   schema?: Record<string, unknown>[]
   // Keep the page out of search results (e.g. the 404)
   noindex?: boolean
+  // Share image, 1200x630, from the site root
+  image?: string
 }
 
 const {
@@ -29,6 +32,7 @@ const {
   breadcrumbs = [],
   schema = [],
   noindex = false,
+  image = "/og/og-image.png",
 } = Astro.props
 
 const siteName = "Kaizencode"
@@ -47,7 +51,8 @@ const basePath = rawBase.endsWith("/") ? rawBase : `${rawBase}/`
 
 // Absolute OG image URL — must be fully absolute for OG scrapers
 const siteOrigin = Astro.site?.origin ?? ""
-const ogImageUrl = `${siteOrigin}${basePath}og/og-image.png`
+const ogImageUrl = `${siteOrigin}${basePath}${image.slice(1)}`
+const logoImageUrl = `${siteOrigin}${basePath}og/og-image.png`
 
 // hreflang alternate URLs — Spanish at root, English at /en/. A page kept
 // out of search (the 404) has no URL of its own to point at, so it declares
@@ -74,6 +79,32 @@ const loadAnalytics = import.meta.env.PROD
 // Google reads the site name from the WebSite data on the home page
 const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "/en/"
 
+// The header is a client component: it gets its few strings from here
+const headerPath = noindex ? "/" : Astro.url.pathname
+const homeHref = localizePath(lang)
+const header = {
+  homeHref,
+  labels: {
+    home: ui[lang]["nav.home"],
+    menu: ui[lang]["nav.menu"],
+    menuClose: ui[lang]["nav.menu.close"],
+    theme: ui[lang]["nav.theme"],
+  },
+  navLinks: [
+    { label: ui[lang]["nav.projects"], href: `${homeHref}#projects` },
+    { label: ui[lang]["nav.services"], href: `${homeHref}#services` },
+    { label: ui[lang]["nav.guides"], href: localizePath(lang, guidesPath) },
+    { label: ui[lang]["nav.about"], href: `${homeHref}#about` },
+    { label: ui[lang]["nav.contact"], href: `${homeHref}#contacto` },
+  ],
+  languages: (Object.entries(languages) as [Lang, string][]).flatMap(
+    ([code, label]) => {
+      const href = getAlternatePath(headerPath, code)
+      return href ? [{ code, label, href, current: code === lang }] : []
+    }
+  ),
+}
+
 // Structured data: one graph per page. The company is the same entity on
 // every page (same @id, same data); what changes is the page around it
 const organizationId = `${siteOrigin}/#organization`
@@ -89,14 +120,19 @@ const structuredData = {
       url: `${siteOrigin}/`,
       // Google wants a raster logo, at least 112px and square
       logo: `${siteOrigin}${basePath}favicon/web-app-manifest-512x512.png`,
-      image: ogImageUrl,
+      image: logoImageUrl,
       description: ui[lang]["site.description"],
       email,
+      telephone: whatsappDisplay,
       legalName: company.legalName,
       taxID: company.taxId,
       // One partner lives in each city (see team.ts)
       address: team.map(({ city }) => ({
         "@type": "PostalAddress",
+        // The registered office; the other partners have no public address
+        ...(ui.es[`city.${city}`] === company.locality
+          ? { streetAddress: company.street, postalCode: company.postalCode }
+          : {}),
         addressLocality: ui[lang][`city.${city}`],
         addressRegion: cityRegions[city],
         addressCountry: "ES",
@@ -372,12 +408,7 @@ const structuredData = {
         className="text-foreground/50 [--stars-glow:0] dark:text-foreground dark:[--stars-glow:1]"
       />
     </div>
-    <Header
-      client:load
-      transition:persist="header"
-      lang={lang}
-      path={noindex ? "/" : Astro.url.pathname}
-    />
+    <Header client:load transition:persist="header" {...header} />
     <slot />
     <script>
       import { initAnimations } from "@/lib/animations"

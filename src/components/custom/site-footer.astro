@@ -2,48 +2,105 @@
 import { localizePath, useTranslations } from "@/i18n/utils"
 import type { Lang } from "@/i18n/ui"
 import { tagsEnabled } from "@/lib/ads"
-import { instagramUrl } from "@/lib/contact"
+import { email, instagramUrl } from "@/lib/contact"
+import { guidePath, guides } from "@/lib/guides"
+import { sectorPath, sectors } from "@/lib/sectors"
+import { cities, cityPath } from "@/lib/team"
 
 const { lang } = Astro.props as { lang: Lang }
 const t = useTranslations(lang)
+const link =
+  "underline-offset-4 hover:text-foreground hover:underline pointer-coarse:inline-block pointer-coarse:py-2"
+
+// Every page links to every service, sector, guide and city from here
+const groups = [
+  {
+    title: t("nav.services"),
+    links: [
+      { label: t("service.web.title"), path: "/diseno-web/" },
+      { label: t("service.ecommerce.title"), path: "/tiendas-online/" },
+      { label: t("service.custom.title"), path: "/automatizacion-ia/" },
+    ].map(({ label, path }) => ({ label, href: localizePath(lang, path) })),
+  },
+  {
+    title: t("sector.list.title"),
+    links: sectors.map((sector) => ({
+      label: t(`sector.${sector}.label`),
+      href: localizePath(lang, sectorPath(sector)),
+    })),
+  },
+  {
+    title: t("nav.guides"),
+    links: guides.map((guide) => ({
+      label: t(`guide.${guide}.label`),
+      href: localizePath(lang, guidePath(guide)),
+    })),
+  },
+  // The city pages only exist in Spanish
+  ...(lang === "es"
+    ? [
+        {
+          title: t("footer.cities"),
+          links: cities.map((city) => ({
+            label: t(`city.${city}`),
+            href: cityPath(city),
+          })),
+        },
+      ]
+    : []),
+]
 ---
 
-<footer class="flex flex-col items-start justify-between gap-4 border-t border-border/50 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:gap-2">
-  <span class="text-sm">
-    &copy; {new Date().getFullYear()} {t("footer.copyright")}
-  </span>
-  <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-    <a
-      href={instagramUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="underline-offset-4 hover:text-foreground hover:underline pointer-coarse:py-2"
-    >
-      Instagram
-      <span class="sr-only"> {t("a11y.newTab")}</span>
-    </a>
-    <nav aria-label={t("footer.legal")} class="flex gap-4">
-      <a
-        href={localizePath(lang, "/aviso-legal/")}
-        class="underline-offset-4 hover:text-foreground hover:underline pointer-coarse:py-2"
-      >
-        {t("footer.legal")}
+<footer class="flex flex-col gap-10 border-t border-border/50 py-10 text-sm text-muted-foreground">
+  <nav
+    aria-label={t("footer.nav")}
+    class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4"
+  >
+    {groups.map(({ title, links }) => (
+      <div class="flex flex-col gap-3">
+        <p class="font-medium text-foreground">{title}</p>
+        <ul class="flex flex-col gap-2 pointer-coarse:gap-0">
+          {links.map(({ label, href }) => (
+            <li>
+              <a href={href} class={link}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
+  <div class="flex flex-col items-start justify-between gap-4 border-t border-border/50 pt-6 sm:flex-row sm:items-center">
+    <span>{`© ${new Date().getFullYear()} ${t("footer.copyright")}`}</span>
+    <div class="flex flex-wrap gap-x-4 gap-y-1">
+      <a href={`mailto:${email}`} class={link}>
+        {email}
       </a>
       <a
-        href={localizePath(lang, "/privacidad/")}
-        class="underline-offset-4 hover:text-foreground hover:underline pointer-coarse:py-2"
+        href={instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={link}
       >
+        Instagram
+        <span class="sr-only"> {t("a11y.newTab")}</span>
+      </a>
+      <a href={localizePath(lang, "/aviso-legal/")} class={link}>
+        {t("footer.legal")}
+      </a>
+      <a href={localizePath(lang, "/privacidad/")} class={link}>
         {t("footer.privacy")}
       </a>
       {tagsEnabled && (
         <button
           type="button"
           data-cookie-settings
-          class="cursor-pointer underline-offset-4 hover:text-foreground hover:underline pointer-coarse:py-2"
+          class={`cursor-pointer ${link}`}
         >
           {t("footer.cookies")}
         </button>
       )}
-    </nav>
+    </div>
   </div>
 </footer>

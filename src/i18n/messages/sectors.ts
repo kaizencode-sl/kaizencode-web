@@ -48,6 +48,8 @@ export const sectorMessages = {
       "Tell us about your place and what you need, and we will reply within 24 hours with a clear proposal.",
     "sector.restaurantes.cta.button": "Ask for a quote",
     "sector.restaurantes.cta.subject": "Website for bar or restaurant",
+    "sector.restaurantes.cta.whatsapp":
+      "Hi, I'd like a quote for my restaurant's website.",
 
     "sector.academias.label": "Academies and training centres",
     "sector.academias.summary":
@@ -88,6 +90,8 @@ export const sectorMessages = {
       "Tell us what you teach and where you are based, and we will send you a proposal within 24 hours.",
     "sector.academias.cta.button": "Ask for a quote",
     "sector.academias.cta.subject": "Website for academy",
+    "sector.academias.cta.whatsapp":
+      "Hi, I'd like a quote for my academy's website.",
 
     "sector.farmacias.label": "Pharmacies and healthcare",
     "sector.farmacias.summary":
@@ -128,6 +132,8 @@ export const sectorMessages = {
       "Tell us about your services and location, and we will reply within 24 hours with a clear proposal.",
     "sector.farmacias.cta.button": "Ask for a quote",
     "sector.farmacias.cta.subject": "Website for pharmacy or clinic",
+    "sector.farmacias.cta.whatsapp":
+      "Hi, I'd like a quote for my pharmacy's website.",
 
     "sector.talleres.label": "Workshops and industrial businesses",
     "sector.talleres.summary":
@@ -171,6 +177,8 @@ export const sectorMessages = {
     "sector.talleres.cta.button": "Ask for a quote",
     "sector.talleres.cta.subject":
       "Website for workshop or industrial business",
+    "sector.talleres.cta.whatsapp":
+      "Hi, I'd like a quote for my workshop's website.",
   },
   es: {
     "sector.badge": "Diseño web por sector",
@@ -223,6 +231,8 @@ export const sectorMessages = {
       "Cuéntanos cómo es tu local y qué necesitas, y te respondemos en menos de 24 horas con una propuesta clara.",
     "sector.restaurantes.cta.button": "Pedir presupuesto",
     "sector.restaurantes.cta.subject": "Web para bar o restaurante",
+    "sector.restaurantes.cta.whatsapp":
+      "Hola, me gustaría pedir presupuesto para la web de mi restaurante.",
 
     "sector.academias.label": "Academias y centros de formación",
     "sector.academias.summary":
@@ -264,6 +274,8 @@ export const sectorMessages = {
       "Cuéntanos qué enseñas y en qué ciudad estás, y te enviamos una propuesta en menos de 24 horas.",
     "sector.academias.cta.button": "Pedir presupuesto",
     "sector.academias.cta.subject": "Web para academia",
+    "sector.academias.cta.whatsapp":
+      "Hola, me gustaría pedir presupuesto para la web de mi academia.",
 
     "sector.farmacias.label": "Farmacias y ortopedias",
     "sector.farmacias.summary":
@@ -306,6 +318,8 @@ export const sectorMessages = {
       "Cuéntanos qué servicios ofrecéis y dónde estáis, y te respondemos en menos de 24 horas con una propuesta clara.",
     "sector.farmacias.cta.button": "Pedir presupuesto",
     "sector.farmacias.cta.subject": "Web para farmacia u ortopedia",
+    "sector.farmacias.cta.whatsapp":
+      "Hola, me gustaría pedir presupuesto para la web de mi farmacia.",
 
     "sector.talleres.label": "Talleres y empresas industriales",
     "sector.talleres.summary":
@@ -349,5 +363,7 @@ export const sectorMessages = {
       "Cuéntanos qué fabricáis o reparáis y si ya tenéis web, y te respondemos en menos de 24 horas.",
     "sector.talleres.cta.button": "Pedir presupuesto",
     "sector.talleres.cta.subject": "Web para taller o empresa industrial",
+    "sector.talleres.cta.whatsapp":
+      "Hola, me gustaría pedir presupuesto para la web de mi taller.",
   },
 } as const

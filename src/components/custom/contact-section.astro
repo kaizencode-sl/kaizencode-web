@@ -21,12 +21,21 @@ export interface Props {
   text: UiKey
   button: UiKey
   subject: UiKey
+  // What the WhatsApp chat starts with
+  message?: UiKey
 }
 
-const { lang, title, text, button, subject } = Astro.props
+const {
+  lang,
+  title,
+  text,
+  button,
+  subject,
+  message = "contact.whatsapp.message",
+} = Astro.props
 const t = useTranslations(lang)
 const mailto = mailtoHref(t(subject))
-const whatsapp = whatsappHref(t("contact.whatsapp.message"))
+const whatsapp = whatsappHref(t(message))
 ---
 
 <section
@@ -105,6 +114,7 @@ const whatsapp = whatsappHref(t("contact.whatsapp.message"))
     <div class="flex flex-col gap-2">
       <p class="text-sm text-background/75">{t("contact.description")}</p>
       <a
+        data-contact-email
         href={mailto}
         class="text-[min(7.5vw,3.5rem)] leading-tight font-bold tracking-tighter underline-offset-8 hover:underline"
       >
