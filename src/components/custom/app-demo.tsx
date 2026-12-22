@@ -14,7 +14,9 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
-import { ui, defaultLang, type Lang, type UiKey } from "@/i18n/ui"
+import type { Lang } from "@/i18n/ui"
+// Only its own strings: @/i18n/ui would ship the whole site's copy
+import { demo } from "@/i18n/messages/demo"
 
 // A playable copy of the Ágora iPhone app with its demo fixtures
 // (agora-dashboard/ios/Agora/Data/Fixtures.swift). Nothing leaves the browser.
@@ -41,9 +43,11 @@ const tabs: { id: Tab; icon: LucideIcon }[] = [
   { id: "accounting", icon: Wallet },
 ]
 
-export function AppDemo({ lang = defaultLang }: { lang?: Lang }) {
-  const t = (key: UiKey) => ui[lang]?.[key] ?? ui[defaultLang][key]
-  const list = (key: UiKey) => t(key).split(",")
+type DemoKey = keyof typeof demo.es
+
+export function AppDemo({ lang = "es" }: { lang?: Lang }) {
+  const t = (key: DemoKey) => demo[lang][key]
+  const list = (key: DemoKey) => t(key).split(",")
   const locale = lang === "es" ? "es-ES" : "en-IE"
   // Whole amounts drop the cents ("€1,200"), the rest keep them
   const euros = (n: number, compact = false) =>
@@ -453,7 +457,7 @@ export function AppDemo({ lang = defaultLang }: { lang?: Lang }) {
           <div
             key={tab}
             role="region"
-            aria-label={t(`demo.app.tab.${tab}` as UiKey)}
+            aria-label={t(`demo.app.tab.${tab}` as DemoKey)}
             className="flex-1 animate-in [scrollbar-width:none] overflow-y-auto pb-24 fade-in"
           >
             {screens[tab]}
@@ -499,7 +503,7 @@ export function AppDemo({ lang = defaultLang }: { lang?: Lang }) {
                   className="size-5"
                   fill={tab === id ? "currentColor" : "none"}
                 />
-                {t(`demo.app.tab.${id}` as UiKey)}
+                {t(`demo.app.tab.${id}` as DemoKey)}
               </button>
             ))}
           </nav>

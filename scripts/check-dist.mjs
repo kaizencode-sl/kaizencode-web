@@ -1,7 +1,7 @@
 // Smoke test for the built site: run `pnpm build` first (or `pnpm test`).
 // Every page needs a title, canonical and og tags; es/en twins must link to
 // each other with hreflang; every page must be in the sitemap.
-import { readFileSync, readdirSync } from "node:fs"
+import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import assert from "node:assert/strict"
 
@@ -39,6 +39,12 @@ for (const { url, html } of pages) {
   )
   assert(html.includes('property="og:title"'), `${ctx}: missing og:title`)
   assert(sitemap.includes(`<loc>${site}${url}</loc>`), `${ctx}: not in sitemap`)
+  assert(!/\[(no)?tags\]|\[registry\]/.test(html), `${ctx}: raw legal marker`)
+  const image = html.match(/property="og:image" content="([^"]+)"/)?.[1] ?? ""
+  assert(
+    image.startsWith(site) && existsSync(join(dist, image.slice(site.length))),
+    `${ctx}: share image ${image} was not built`
+  )
   // Structured data parses and names the company with the same @id everywhere
   const graphs = [
     ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
@@ -67,6 +73,16 @@ for (const { url, html } of pages.filter((p) => p.url.startsWith("/en/"))) {
   assert(
     es.html.includes(`hreflang="en" href="${site}${url}"`),
     `${href}: no hreflang back to ${url}`
+  )
+}
+// The translations stay on the server: importing @/i18n/ui from a client
+// component would send the whole site's copy to every visitor
+for (const file of walk(join(dist, "_astro")).filter((f) =>
+  f.endsWith(".js")
+)) {
+  assert(
+    !readFileSync(file, "utf8").includes("legal.notice.heading"),
+    `${file}: ships every translation to the browser`
   )
 }
 console.log(`ok: ${pages.length} pages checked`)

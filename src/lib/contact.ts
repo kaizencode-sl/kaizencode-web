@@ -23,11 +23,15 @@ export const companyProfiles = [
 export const company = {
   legalName: "Kaizencode S.L.",
   taxId: "B70792932",
+  // Companies Registry details, which the legal notice must show (LSSI art.
+  // 10.1.b): "Registro Mercantil de Cuenca, tomo X, folio X, hoja CU-X".
+  // Empty hides the line
+  registry: "",
   street: "Calle Hermanos Becerril 36, 3.º D",
   postalCode: "16004",
   locality: "Cuenca",
   region: "Castilla-La Mancha",
-} as const
+}
 
 export const companyAddress = `${company.street}, ${company.postalCode} ${company.locality}`
 
