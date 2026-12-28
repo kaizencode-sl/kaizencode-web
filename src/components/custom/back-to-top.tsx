@@ -12,7 +12,16 @@ export function BackToTop({ label }: { label: string }) {
     // Appears once a fifth of the page has scrolled past
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight
-      setShown(window.scrollY > max * 0.2)
+      // Steps aside while the big contact email is under it (phones)
+      const email = document
+        .querySelector("[data-contact-email]")
+        ?.getBoundingClientRect()
+      const covers =
+        !!email &&
+        email.right > window.innerWidth - 80 &&
+        email.bottom > window.innerHeight - 80 &&
+        email.top < window.innerHeight
+      setShown(window.scrollY > max * 0.2 && !covers)
     }
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)

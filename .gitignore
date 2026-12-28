@@ -20,3 +20,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# browser session logs
+.playwright-mcp/
+
+# internal notes, kept out of the repository
+docs/

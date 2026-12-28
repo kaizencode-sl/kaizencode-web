@@ -232,6 +232,8 @@ const faqSchema = {
           translate="no"
           className="text-[min(15vw,12.5rem)] leading-none font-bold tracking-tighter"
         />
+        <!-- Read as text the two lines would run together: "KaizencodeWebs" -->
+        <span class="sr-only">:</span>
         <span
           class="hero-in mt-2 block max-w-2xl text-xl font-semibold tracking-tight text-foreground/90 sm:text-2xl"
           style="--i: 3"
@@ -239,10 +241,7 @@ const faqSchema = {
           {t("hero.heading")}
         </span>
       </h1>
-      <p
-        class="hero-in mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg"
-        style="--i: 4"
-      >
+      <p class="hero-rise mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
         {t("hero.support")}
       </p>
       <div class="mt-8 flex w-full flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
@@ -309,7 +308,8 @@ const faqSchema = {
         <SectionHeader title={t("section.services.title")} />
       </div>
       <!-- Edge-to-edge panels: each sticks under the header and the next slides
-           over it. Sticky only with room for a whole panel. The scroll-linked
+           over it. Sticky only with room for a whole panel
+           (a 360px phone has none). The scroll-linked
            motion lives in src/lib/animations.ts -->
       <ul class="ml-[calc(50%-50vw)] w-screen">
         {services.map(
@@ -325,7 +325,7 @@ const faqSchema = {
             return (
               <li
                 data-stack-panel
-                class="top-16 min-h-[calc(100svh-4rem)] motion-safe:[@media(min-height:700px)]:sticky motion-safe:[@media(min-height:700px)]:h-[calc(100svh-4rem)]"
+                class="top-16 min-h-[calc(100svh-4rem)] motion-safe:[@media(min-height:700px)_and_(min-width:376px)]:sticky motion-safe:[@media(min-height:700px)_and_(min-width:376px)]:h-[calc(100svh-4rem)]"
               >
                 <div
                   data-stack-inner

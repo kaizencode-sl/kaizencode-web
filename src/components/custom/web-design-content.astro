@@ -1,6 +1,6 @@
 ---
-import { buttonVariants } from "@/components/ui/button"
 import ContactSection from "@/components/custom/contact-section.astro"
+import HeroActions from "@/components/custom/hero-actions.astro"
 import PageHero from "@/components/custom/page-hero.astro"
 import WideSection from "@/components/custom/wide-section.astro"
 import FeatureRows from "@/components/custom/feature-rows.astro"
@@ -194,8 +194,6 @@ const cta = city
       subject: "webdesign.cta.subject",
     } as const)
 
-const mailto = `mailto:contact@kaizencode.es?subject=${encodeURIComponent(t(cta.subject))}`
-
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -255,29 +253,12 @@ const faqSchema = {
           </div>
         </div>
       )}
-      <div class="flex flex-wrap gap-3">
-        <a
-          href={mailto}
-          class={buttonVariants({
-            size: "lg",
-            className: "h-auto min-h-11 px-6 py-2 whitespace-normal shrink",
-          })}
-        >
-          {t(cta.button)}
-          <ArrowRight className="size-4" />
-        </a>
-        <a
-          href="#projects"
-          class={buttonVariants({
-            variant: "outline",
-            size: "lg",
-            className:
-              "h-auto min-h-11 border-foreground/20 px-6 py-2 whitespace-normal shrink",
-          })}
-        >
-          {t("hero.cta.secondary")}
-        </a>
-      </div>
+      <HeroActions
+        lang={lang}
+        button={cta.button}
+        subject={cta.subject}
+        more={{ href: "#projects", label: t("hero.cta.secondary") }}
+      />
     </PageHero>
 
     <FeatureRows

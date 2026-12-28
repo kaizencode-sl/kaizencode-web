@@ -1,6 +1,6 @@
 ---
-import { buttonVariants } from "@/components/ui/button"
 import ContactSection from "@/components/custom/contact-section.astro"
+import HeroActions from "@/components/custom/hero-actions.astro"
 import PageHero from "@/components/custom/page-hero.astro"
 import WideSection from "@/components/custom/wide-section.astro"
 import FeatureRows from "@/components/custom/feature-rows.astro"
@@ -55,8 +55,6 @@ const faqs = [
   { q: t("automation.faq.3.q"), a: t("automation.faq.3.a") },
 ]
 
-const mailto = `mailto:contact@kaizencode.es?subject=${encodeURIComponent(t("automation.cta.subject"))}`
-
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -84,29 +82,12 @@ const faqSchema = {
       heading={t("automation.heading")}
       intro={t("automation.intro")}
     >
-      <div class="flex flex-wrap gap-3">
-        <a
-          href={mailto}
-          class={buttonVariants({
-            size: "lg",
-            className: "h-auto min-h-11 px-6 py-2 whitespace-normal shrink",
-          })}
-        >
-          {t("case.cta.button")}
-          <ArrowRight className="size-4" />
-        </a>
-        <a
-          href="#case"
-          class={buttonVariants({
-            variant: "outline",
-            size: "lg",
-            className:
-              "h-auto min-h-11 border-foreground/20 px-6 py-2 whitespace-normal shrink",
-          })}
-        >
-          {t("automation.case.title")}
-        </a>
-      </div>
+      <HeroActions
+        lang={lang}
+        button="hero.cta.primary"
+        subject="automation.cta.subject"
+        more={{ href: "#case", label: t("automation.case.title") }}
+      />
     </PageHero>
 
     <FeatureRows title={t("automation.includes.title")} items={includes} />

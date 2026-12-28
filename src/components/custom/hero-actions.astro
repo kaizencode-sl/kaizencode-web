@@ -1,0 +1,64 @@
+---
+import { MessageCircle, Mail } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
+import { useTranslations } from "@/i18n/utils"
+import { type Lang, type UiKey } from "@/i18n/ui"
+import { mailtoHref, whatsappHref } from "@/lib/contact"
+
+// The ways forward at the top of every service page. WhatsApp leads: it is
+// the shortest step from a phone, where an email link often opens an app the
+// visitor never set up. Then the email, and a quiet link to the proof
+export interface Props {
+  lang: Lang
+  button: UiKey
+  subject: UiKey
+  // What the WhatsApp chat starts with
+  message?: UiKey
+  more: { href: string; label: string }
+}
+
+const {
+  lang,
+  button,
+  subject,
+  message = "contact.whatsapp.message",
+  more,
+} = Astro.props
+const t = useTranslations(lang)
+---
+
+<div class="flex flex-col items-start gap-4">
+  <div class="flex flex-wrap gap-3">
+    <a
+      href={whatsappHref(t(message))}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={buttonVariants({
+        size: "lg",
+        className: "h-auto min-h-11 shrink px-6 py-2 whitespace-normal",
+      })}
+    >
+      <MessageCircle className="size-4" />
+      {t("contact.whatsapp.button")}
+      <span class="sr-only"> {t("a11y.newTab")}</span>
+    </a>
+    <a
+      href={mailtoHref(t(subject))}
+      class={buttonVariants({
+        variant: "outline",
+        size: "lg",
+        className:
+          "h-auto min-h-11 shrink border-foreground/20 px-6 py-2 whitespace-normal",
+      })}
+    >
+      <Mail className="size-4" />
+      {t(button)}
+    </a>
+  </div>
+  <a
+    href={more.href}
+    class="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
+  >
+    {more.label}
+  </a>
+</div>

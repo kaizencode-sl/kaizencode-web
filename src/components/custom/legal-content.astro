@@ -5,6 +5,7 @@ import SiteFooter from "@/components/custom/site-footer.astro"
 import { localizePath, useTranslations } from "@/i18n/utils"
 import { type Lang, type UiKey } from "@/i18n/ui"
 import { company, companyAddress, email } from "@/lib/contact"
+import { tagsEnabled } from "@/lib/ads"
 import type { LegalPage } from "@/lib/pages"
 
 export interface Props {
@@ -32,12 +33,26 @@ const sections = {
   body: t(`legal.${page}.${id}.body` as UiKey),
 }))
 
+// Keeps the paragraphs that apply right now (see src/i18n/messages/legal.ts)
+const applies: Record<string, boolean> = {
+  tags: tagsEnabled,
+  notags: !tagsEnabled,
+  registry: company.registry !== "",
+}
+const paragraphs = (text: string) =>
+  text.split("\n\n").flatMap((paragraph) => {
+    const [, flag, rest] = paragraph.match(/^\[(\w+)\](.*)$/s) ?? []
+    if (!flag) return [paragraph]
+    return applies[flag] ? [rest] : []
+  })
+
 // Company data comes from one place; the email becomes a link
 const fill = (text: string) =>
   text
     .replaceAll("{name}", company.legalName)
     .replaceAll("{nif}", company.taxId)
     .replaceAll("{address}", companyAddress)
+    .replaceAll("{registry}", company.registry)
     .split(/(\{email\})/)
 ---
 
@@ -50,7 +65,7 @@ const fill = (text: string) =>
       back={{ href: localizePath(lang, "/"), label: t("legal.back") }}
       badge={t("legal.badge")}
       heading={t(`legal.${page}.heading`)}
-      intro={t(`legal.${page}.intro`)}
+      intro={paragraphs(t(`legal.${page}.intro`)).join(" ")}
     />
 
     <article class="flex max-w-2xl flex-col gap-10">
@@ -59,7 +74,7 @@ const fill = (text: string) =>
           <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">
             {title}
           </h2>
-          {body.split("\n\n").map((paragraph) => (
+          {paragraphs(body).map((paragraph) => (
             <p class="text-base text-muted-foreground">
               {fill(paragraph).map((part) =>
                 part === "{email}" ? (

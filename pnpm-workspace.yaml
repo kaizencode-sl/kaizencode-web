@@ -6,9 +6,10 @@ allowBuilds:
   msw: false
 
 minimumReleaseAgeExclude:
-  - astro@7.4.5
+  - astro@7.5.2
 
-# Patched transitive deps (audit): source-map-js DoS, esbuild file read
+# Patched transitive deps (audit): source-map-js DoS, esbuild file read, css-what DoS
 overrides:
   source-map-js: ">=1.2.2"
   esbuild: ">=0.28.1"
+  css-what: ">=8.1.0"

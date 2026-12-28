@@ -25,7 +25,7 @@ Services:
 2. **Custom software and AI**: n8n workflows, custom agents, API integrations.
 3. **Websites for businesses**: fast, custom-coded, built to rank on Google and convert visits into calls, bookings or orders.
 
-Success: a qualified visitor sends an email asking for a quote.
+Success: a qualified visitor asks for a quote, by WhatsApp or email.
 
 ## Positioning
 
@@ -40,7 +40,7 @@ Supporting facts (true, usable, but not mandatory on every page): 10+ years of e
 
 - Visitors arrive mostly from Google searches, including local ones ("diseño web Cuenca"). SEO is a core product requirement, not an add-on: city landing pages exist for Cuenca, Valencia and Málaga (Spanish only).
 - Evaluation is trust-driven: visitors look at past work and case studies, then decide whether to write.
-- Contact is **email only**: `contact@kaizencode.es`. Pricing is never published; every quote is personalised.
+- Contact is by **WhatsApp, email or Instagram message**; there are no forms. WhatsApp leads on service pages, because most visits come from a phone. Pricing is never published; every quote is personalised.
 
 ## Capabilities and Constraints
 
@@ -48,7 +48,7 @@ Supporting facts (true, usable, but not mandatory on every page): 10+ years of e
 - Bilingual: Spanish is the default locale at the root, English under `/en/`. All copy ships in both languages (`src/i18n/ui.ts`); city landings are the one Spanish-only exception.
 - Copy uses sentence case.
 - Light and dark themes are both supported.
-- Pages: home, web design service page, three city landings, case studies (`/proyectos/<slug>/`, `/en/projects/<slug>/`), 404.
+- Pages: home, three service pages (web design, online stores, automation and AI), four sector landings, guides, three city landings, legal pages, case studies (`/proyectos/<slug>/`, `/en/projects/<slug>/`), 404.
 
 ## Brand Commitments
 
@@ -61,7 +61,7 @@ Supporting facts (true, usable, but not mandatory on every page): 10+ years of e
 - **Projects** with screenshots in `public/projects/`: Centauro (B2B SAP Commerce store, 2+ years of support), Ágora Academy (ranks first on Google for maths academies in Cuenca), Farmacia Ortopedia Albiñana in Bétera (bilingual, SEO), Taberna Jovi (cocktail bar in Cuenca since 1977, 3+ years working together).
 - **Case studies**: Centauro and Taberna Jovi (`src/lib/case-studies.ts`); Jovi includes Google Lighthouse scores measured November 2026.
 - **Headline stats**: 10+ years of experience, 20+ projects shipped, 3 developers.
-- **Absent, do not fabricate or display**: testimonials, client logos beyond the projects above, prices or rate cards, WhatsApp, call booking. WhatsApp and call booking are dropped, not pending; the empty stubs in `home-content.astro` can be removed.
+- **Absent, do not fabricate or display**: client logos beyond the projects above, prices or rate cards, call booking (dropped, not pending). Testimonials: only real published reviews; the one so far (Lasercom, Google) is on its case study, and the home page has a block waiting for more (`testimonials` in `home-content.astro`).
 
 ## Product Principles
 

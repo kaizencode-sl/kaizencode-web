@@ -7,6 +7,11 @@ import { initHeroParticles } from "./hero-particles"
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
+// No trigger here uses ScrollTrigger's once: true. It kills the trigger as it
+// fires, and on a page that loads already scrolled (a reload, or Back) that
+// happens while GSAP is walking its list of triggers: it throws, and whatever
+// was still to be set up stays hidden. A tween plays only once anyway
+
 // Under the 4rem sticky header
 const STACK_TOP = "top 64px"
 // Seconds scrubbed animations take to catch up with the scroll. Kept short:
@@ -42,7 +47,7 @@ function animateStatement() {
     duration: 1.8,
     ease: "power1.inOut",
     onUpdate: () => render(state.progress),
-    scrollTrigger: { trigger: track, start: "top 60%", once: true },
+    scrollTrigger: { trigger: track, start: "top 60%" },
   })
   return () => void (el.textContent = text)
 }
@@ -58,7 +63,7 @@ function animateCharTitles() {
       duration: 0.8,
       stagger: 0.025,
       ease: "power3.out",
-      scrollTrigger: { trigger: title, start: "top 85%", once: true },
+      scrollTrigger: { trigger: title, start: "top 85%" },
     })
   })
 }
@@ -70,7 +75,7 @@ function animateRows(track: HTMLElement) {
     .forEach((step) => {
       gsap
         .timeline({
-          scrollTrigger: { trigger: step, start: "top 88%", once: true },
+          scrollTrigger: { trigger: step, start: "top 88%" },
         })
         .from(step.querySelector("[data-process-line]"), {
           scaleX: 0,
@@ -95,9 +100,9 @@ function animateRows(track: HTMLElement) {
 
 // The process (src/components/custom/process-steps.astro): the scroll through
 // its track runs the whole scene, as on the Wine landing. The MacBook comes
-// into the stuck stage shut, its lid opens slowly over about a screen of
-// scroll until the screen lights up, then the four steps play on the screen,
-// a screen of scroll each, under their own caption. With reduced motion
+// into the stuck stage shut, its lid opens as it starts to
+// stick until the screen lights up, then the four steps play on the screen,
+// about a third of a screen of scroll each, under their own caption. With reduced motion
 // nothing scrubs: it is open and shows each step settled
 function initProcess() {
   document
@@ -209,7 +214,6 @@ function initProjectIndex() {
   ScrollTrigger.create({
     trigger: work,
     start: "top 300%",
-    once: true,
     onEnter: () =>
       shots.forEach((shot) => {
         shot.loading = "eager"
@@ -253,7 +257,7 @@ function animateProjectIndex() {
       clipPath: "inset(0 0 100% 0)",
       duration: 1.2,
       ease: "power3.inOut",
-      scrollTrigger: { trigger: preview, start: "top 80%", once: true },
+      scrollTrigger: { trigger: preview, start: "top 80%" },
     })
   }
   const work = document.querySelector<HTMLElement>("[data-work]")
@@ -270,7 +274,6 @@ function animateServicesStack() {
     ScrollTrigger.create({
       trigger: panel,
       start: "top 300%",
-      once: true,
       onEnter: () =>
         panel.querySelectorAll("img").forEach((image) => {
           image.loading = "eager"
@@ -421,11 +424,14 @@ export function initAnimations() {
       ".reveal > :not([data-stagger]), [data-stagger] > *"
     )
     const loadedAt = performance.now()
+    const shown = new Set<Element>()
     gsap.set(blocks, { y: 48, scale: 0.98, transition: "none" })
     ScrollTrigger.batch(blocks, {
       start: "top bottom-=60",
-      once: true,
-      onEnter: (batch) =>
+      onEnter: (entered) => {
+        const batch = entered.filter((block) => !shown.has(block))
+        if (!batch.length) return
+        batch.forEach((block) => shown.add(block))
         gsap.to(batch, {
           opacity: 1,
           y: 0,
@@ -435,7 +441,8 @@ export function initAnimations() {
           stagger: 0.09,
           delay: performance.now() - loadedAt < 500 ? 0.5 : 0,
           clearProps: "transition",
-        }),
+        })
+      },
     })
 
     const restoreOdometers = rollOdometers()
@@ -491,7 +498,9 @@ export function initAnimations() {
     ScrollTrigger.refresh()
     // After a ClientRouter swap the browser's own hash scroll runs before
     // reveal/layout settles, so land on the target once it's stable
-    if (location.hash) document.querySelector(location.hash)?.scrollIntoView()
+    // By id, not as a selector: "#a=1" is a valid hash but not a selector
+    if (location.hash)
+      document.getElementById(location.hash.slice(1))?.scrollIntoView()
   })()
 
   return () => {
